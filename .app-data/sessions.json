@@ -1,0 +1,10 @@
+{
+  "sessions": {
+    "32d093bf02ed234471934c480e2142c2f7e48ab9e049051d7c474f706ee933a5": {
+      "userId": "usr_ec602905008f6949ee0aaf20",
+      "createdAt": 1795961785435,
+      "expiresAt": 1798553785435,
+      "rememberMe": true
+    }
+  }
+}

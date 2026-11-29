@@ -311,7 +311,7 @@
       };
     </script>
     <script src="/qrcode.min.js"></script>
-    <script type="module" crossorigin src="/assets/index-BwPwHqBe.js?v=20261129_committee_pdf_editor_v140"></script>
+    <script type="module" crossorigin src="/assets/index-BwPwHqBe.js?v=20261129_account_auth_pwa_v141"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-B-R_MuBP.css">
     <style>
       html, body, #root {
@@ -349,5 +349,12 @@
   </head>
   <body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
     <div id="root"></div>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js").catch(function () {});
+        });
+      }
+    </script>
   </body>
 </html>

@@ -1,16 +1,27 @@
 import express from "express";
 import fs from "fs";
 import path from "path";
+import crypto from "crypto";
 import { createServer as createViteServer } from "vite";
 
 async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  app.use(express.json({ limit: "15mb" }));
+  app.use(express.json({ limit: "35mb" }));
 
-  // If a student scans a QR code pointing to root /?room=XXXX, route directly to the Tug-of-War room join screen
+  // Block access to private server storage, secrets, and build/server source files
   app.use((req, res, next) => {
+    const reqPath = (req.path || "").toLowerCase();
+    if (
+      reqPath === "/.app-data" ||
+      reqPath.startsWith("/.app-data/") ||
+      reqPath.startsWith("/.env") ||
+      reqPath === "/server.ts" ||
+      reqPath.startsWith("/scripts/")
+    ) {
+      return res.status(404).send("Not found");
+    }
     if ((req.path === "/" || req.path === "/index.html") && req.query && req.query.room) {
       const qs = new URLSearchParams(req.query as Record<string, string>).toString();
       return res.redirect(302, "/science-tug-of-war.html?" + qs);
@@ -128,6 +139,486 @@ async function startServer() {
     commandHistory: any[];
     updatedAt: number;
   }>();
+
+  // =========================================================================
+  // PERSISTENT TEACHER ACCOUNTS & WORKSPACE SYNC (Cross-Browser & PWA Home Screen)
+  // =========================================================================
+  const appDataDir = path.resolve(process.cwd(), ".app-data");
+  const workspacesDir = path.resolve(appDataDir, "workspaces");
+  const accountsFile = path.resolve(appDataDir, "accounts.json");
+  const sessionsFile = path.resolve(appDataDir, "sessions.json");
+  const sessionSecretFile = path.resolve(appDataDir, ".session-secret");
+  const SESSION_COOKIE_NAME = "teacher_session";
+
+  const ensureAppDataDirs = () => {
+    try {
+      if (!fs.existsSync(appDataDir)) fs.mkdirSync(appDataDir, { recursive: true });
+      if (!fs.existsSync(workspacesDir)) fs.mkdirSync(workspacesDir, { recursive: true });
+    } catch (err) {
+      console.error("Failed to create .app-data dirs:", err);
+    }
+  };
+  ensureAppDataDirs();
+
+  const resolveSessionSecret = (): string => {
+    if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
+    try {
+      if (fs.existsSync(sessionSecretFile)) {
+        const stored = fs.readFileSync(sessionSecretFile, "utf8").trim();
+        if (stored.length >= 32) return stored;
+      }
+      const generated = crypto.randomBytes(32).toString("hex");
+      fs.writeFileSync(sessionSecretFile, generated, { encoding: "utf8", mode: 0o600 });
+      return generated;
+    } catch {
+      return crypto.randomBytes(32).toString("hex");
+    }
+  };
+  const SESSION_SECRET = resolveSessionSecret();
+
+  const atomicWriteJson = (filePath: string, data: unknown) => {
+    ensureAppDataDirs();
+    const tmpPath = `${filePath}.${process.pid}.${Date.now()}.${crypto.randomBytes(4).toString("hex")}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf8");
+    fs.renameSync(tmpPath, filePath);
+  };
+
+  interface StoredAccount {
+    id: string;
+    identifier: string;
+    email: string;
+    fullName: string;
+    salt: string;
+    passwordHash: string;
+    createdAt: number;
+    updatedAt: number;
+    lastSyncedAt: number | null;
+  }
+
+  interface StoredSession {
+    userId: string;
+    expiresAt: number;
+    createdAt: number;
+    rememberMe: boolean;
+  }
+
+  const readAccounts = (): StoredAccount[] => {
+    try {
+      if (fs.existsSync(accountsFile)) {
+        const parsed = JSON.parse(fs.readFileSync(accountsFile, "utf8"));
+        if (parsed && Array.isArray(parsed.users)) return parsed.users;
+      }
+    } catch (err) {
+      console.error("Failed to read accounts:", err);
+    }
+    return [];
+  };
+
+  const writeAccounts = (users: StoredAccount[]) => {
+    atomicWriteJson(accountsFile, { users });
+  };
+
+  const readSessions = (): Record<string, StoredSession> => {
+    try {
+      if (fs.existsSync(sessionsFile)) {
+        const parsed = JSON.parse(fs.readFileSync(sessionsFile, "utf8"));
+        if (parsed && typeof parsed.sessions === "object" && parsed.sessions) {
+          const now = Date.now();
+          const cleaned: Record<string, StoredSession> = {};
+          for (const [k, v] of Object.entries(parsed.sessions as Record<string, StoredSession>)) {
+            if (v && typeof v.userId === "string" && Number(v.expiresAt) > now) {
+              cleaned[k] = v;
+            }
+          }
+          return cleaned;
+        }
+      }
+    } catch (err) {
+      console.error("Failed to read sessions:", err);
+    }
+    return {};
+  };
+
+  const writeSessions = (sessions: Record<string, StoredSession>) => {
+    atomicWriteJson(sessionsFile, { sessions });
+  };
+
+  const normalizeIdentifier = (val: unknown): string => String(val ?? "").trim().toLowerCase();
+  const hashPassword = (password: string, salt: string): string =>
+    crypto.scryptSync(password, salt, 64).toString("hex");
+  const verifyPassword = (password: string, salt: string, expectedHash: string): boolean => {
+    try {
+      const derived = Buffer.from(hashPassword(password, salt), "hex");
+      const target = Buffer.from(expectedHash, "hex");
+      if (derived.length !== target.length) return false;
+      return crypto.timingSafeEqual(derived, target);
+    } catch {
+      return false;
+    }
+  };
+  const hashToken = (token: string): string =>
+    crypto.createHmac("sha256", SESSION_SECRET).update(token).digest("hex");
+
+  const sanitizeUser = (u: StoredAccount) => ({
+    id: u.id,
+    identifier: u.identifier,
+    email: u.email,
+    fullName: u.fullName,
+    createdAt: u.createdAt,
+    updatedAt: u.updatedAt,
+    lastSyncedAt: u.lastSyncedAt
+  });
+
+  const getWorkspacePath = (userId: string): string | null => {
+    if (!/^[a-zA-Z0-9_-]{8,64}$/.test(userId)) return null;
+    const resolved = path.resolve(workspacesDir, `${userId}.json`);
+    if (!resolved.startsWith(workspacesDir + path.sep)) return null;
+    return resolved;
+  };
+
+  const readWorkspaceBundle = (userId: string): { bundle: string | null; updatedAt: number | null } => {
+    const wsPath = getWorkspacePath(userId);
+    if (!wsPath || !fs.existsSync(wsPath)) return { bundle: null, updatedAt: null };
+    try {
+      const parsed = JSON.parse(fs.readFileSync(wsPath, "utf8"));
+      return {
+        bundle: typeof parsed?.bundle === "string" ? parsed.bundle : (parsed?.bundle ? JSON.stringify(parsed.bundle) : null),
+        updatedAt: typeof parsed?.updatedAt === "number" ? parsed.updatedAt : null
+      };
+    } catch (err) {
+      console.error("Failed to read workspace bundle:", err);
+      return { bundle: null, updatedAt: null };
+    }
+  };
+
+  const writeWorkspaceBundle = (userId: string, bundleStr: string): number => {
+    const wsPath = getWorkspacePath(userId);
+    if (!wsPath) throw new Error("Invalid user workspace id");
+    const updatedAt = Date.now();
+    atomicWriteJson(wsPath, { userId, bundle: bundleStr, updatedAt });
+    return updatedAt;
+  };
+
+  const parseCookies = (cookieHeader: string | undefined): Record<string, string> => {
+    const out: Record<string, string> = {};
+    if (!cookieHeader) return out;
+    for (const part of cookieHeader.split(";")) {
+      const eq = part.indexOf("=");
+      if (eq > 0) {
+        const k = part.slice(0, eq).trim();
+        const v = part.slice(eq + 1).trim();
+        try {
+          out[k] = decodeURIComponent(v);
+        } catch {
+          out[k] = v;
+        }
+      }
+    }
+    return out;
+  };
+
+  const isHttpsRequest = (req: express.Request): boolean => {
+    const xfProto = String(req.headers["x-forwarded-proto"] || "").toLowerCase();
+    return req.secure || xfProto.includes("https");
+  };
+
+  const setSessionCookie = (req: express.Request, res: express.Response, token: string, rememberMe: boolean) => {
+    const isHttps = isHttpsRequest(req);
+    const parts = [
+      `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}`,
+      "Path=/",
+      "HttpOnly",
+      isHttps ? "Secure" : "",
+      isHttps ? "SameSite=None" : "SameSite=Lax",
+      isHttps ? "Partitioned" : "",
+      rememberMe ? `Max-Age=${30 * 24 * 60 * 60}` : ""
+    ].filter(Boolean);
+    res.setHeader("Set-Cookie", parts.join("; "));
+  };
+
+  const clearSessionCookie = (req: express.Request, res: express.Response) => {
+    const isHttps = isHttpsRequest(req);
+    const parts = [
+      `${SESSION_COOKIE_NAME}=`,
+      "Path=/",
+      "HttpOnly",
+      isHttps ? "Secure" : "",
+      isHttps ? "SameSite=None" : "SameSite=Lax",
+      isHttps ? "Partitioned" : "",
+      "Max-Age=0"
+    ].filter(Boolean);
+    res.setHeader("Set-Cookie", parts.join("; "));
+  };
+
+  const resolveAuthContext = (req: express.Request): {
+    user: StoredAccount;
+    rawToken: string;
+    tokenHash: string;
+    viaCookie: boolean;
+  } | null => {
+    const authHeader = String(req.headers.authorization || "");
+    let rawToken = "";
+    let viaCookie = false;
+    if (authHeader.startsWith("Bearer ")) {
+      rawToken = authHeader.slice(7).trim();
+    }
+    if (!rawToken) {
+      const cookies = parseCookies(req.headers.cookie);
+      if (cookies[SESSION_COOKIE_NAME]) {
+        rawToken = cookies[SESSION_COOKIE_NAME].trim();
+        viaCookie = true;
+      }
+    }
+    if (!rawToken) return null;
+
+    const sessions = readSessions();
+    const candidates = [hashToken(rawToken), rawToken];
+    let matchedKey: string | null = null;
+    let session: StoredSession | undefined;
+    for (const key of candidates) {
+      if (sessions[key]) {
+        matchedKey = key;
+        session = sessions[key];
+        break;
+      }
+    }
+    if (!matchedKey || !session || Number(session.expiresAt) <= Date.now()) {
+      return null;
+    }
+    const users = readAccounts();
+    const user = users.find((u) => u.id === session!.userId);
+    if (!user) return null;
+    return { user, rawToken, tokenHash: matchedKey, viaCookie };
+  };
+
+  const verifyCookieCsrf = (req: express.Request): boolean => {
+    if (String(req.headers["x-requested-with"] || "") === "XMLHttpRequest") return true;
+    const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
+    const origin = String(req.headers.origin || "");
+    if (origin && host) {
+      try {
+        return new URL(origin).host === host;
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  };
+
+  const createSessionForUser = (userId: string, rememberMe: boolean): string => {
+    const rawToken = crypto.randomBytes(32).toString("hex");
+    const tokenKey = hashToken(rawToken);
+    const sessions = readSessions();
+    const now = Date.now();
+    const ttlMs = (rememberMe ? 30 : 1) * 24 * 60 * 60 * 1000;
+    sessions[tokenKey] = {
+      userId,
+      createdAt: now,
+      expiresAt: now + ttlMs,
+      rememberMe
+    };
+    writeSessions(sessions);
+    return rawToken;
+  };
+
+  app.post("/api/auth/register", (req, res) => {
+    try {
+      const { fullName, identifier, password, rememberMe = true, initialBundle } = req.body || {};
+      const cleanName = String(fullName || "").trim().slice(0, 120);
+      const cleanId = normalizeIdentifier(identifier);
+      const cleanPassword = String(password || "");
+
+      if (!cleanName || cleanName.length < 2) {
+        return res.status(400).json({ success: false, error: "សូមបញ្ចូលឈ្មោះពេញឱ្យបានត្រឹមត្រូវ!" });
+      }
+      if (!cleanId || cleanId.length < 3 || cleanId.length > 120) {
+        return res.status(400).json({ success: false, error: "សូមបញ្ចូល Username ឬ Email យ៉ាងតិច ៣ តួអក្សរ!" });
+      }
+      if (cleanPassword.length < 6 || cleanPassword.length > 200) {
+        return res.status(400).json({ success: false, error: "ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ!" });
+      }
+
+      const users = readAccounts();
+      const duplicate = users.find((u) => u.identifier === cleanId || (u.email && u.email === cleanId));
+      if (duplicate) {
+        return res.status(409).json({
+          success: false,
+          error: "គណនីនេះត្រូវបានបង្កើតរួចហើយ! សូមប្រើផ្ទាំង Sign In ដើម្បីចូលប្រើ។"
+        });
+      }
+
+      const now = Date.now();
+      const salt = crypto.randomBytes(16).toString("hex");
+      const newUser: StoredAccount = {
+        id: `usr_${crypto.randomBytes(12).toString("hex")}`,
+        identifier: cleanId,
+        email: cleanId.includes("@") ? cleanId : "",
+        fullName: cleanName,
+        salt,
+        passwordHash: hashPassword(cleanPassword, salt),
+        createdAt: now,
+        updatedAt: now,
+        lastSyncedAt: null
+      };
+
+      let savedBundle: string | null = null;
+      if (initialBundle !== undefined && initialBundle !== null) {
+        const bundleStr = typeof initialBundle === "string" ? initialBundle : JSON.stringify(initialBundle);
+        if (bundleStr.length > 2 && bundleStr.length < 30 * 1024 * 1024) {
+          try {
+            const parsed = JSON.parse(bundleStr);
+            if (parsed && typeof parsed === "object") {
+              if (parsed.bundles && parsed.activeYear && parsed.bundles[parsed.activeYear]?.teacher) {
+                parsed.bundles[parsed.activeYear].teacher.name = cleanName;
+                if (newUser.email) parsed.bundles[parsed.activeYear].teacher.email = newUser.email;
+              }
+              savedBundle = JSON.stringify(parsed, null, 2);
+              newUser.lastSyncedAt = writeWorkspaceBundle(newUser.id, savedBundle);
+            }
+          } catch {}
+        }
+      }
+
+      users.push(newUser);
+      writeAccounts(users);
+
+      const rawToken = createSessionForUser(newUser.id, Boolean(rememberMe));
+      setSessionCookie(req, res, rawToken, Boolean(rememberMe));
+
+      return res.status(201).json({
+        success: true,
+        token: rawToken,
+        user: sanitizeUser(newUser),
+        bundle: savedBundle,
+        lastSyncedAt: newUser.lastSyncedAt
+      });
+    } catch (err) {
+      console.error("Register error:", err);
+      return res.status(500).json({ success: false, error: "មានបញ្ហាក្នុងការបង្កើតគណនី។ សូមព្យាយាមម្តងទៀត!" });
+    }
+  });
+
+  app.post("/api/auth/login", (req, res) => {
+    try {
+      const { identifier, password, rememberMe = true } = req.body || {};
+      const cleanId = normalizeIdentifier(identifier);
+      const cleanPassword = String(password || "");
+      if (!cleanId || !cleanPassword) {
+        return res.status(400).json({ success: false, error: "សូមបញ្ចូលឈ្មោះគណនី និងពាក្យសម្ងាត់!" });
+      }
+
+      const users = readAccounts();
+      let user = users.find((u) => u.identifier === cleanId || (u.email && u.email === cleanId));
+      if (!user) {
+        const nameMatches = users.filter((u) => u.fullName.trim().toLowerCase() === cleanId);
+        if (nameMatches.length === 1) user = nameMatches[0];
+      }
+      if (!user || !verifyPassword(cleanPassword, user.salt, user.passwordHash)) {
+        return res.status(401).json({
+          success: false,
+          error: "ឈ្មោះគណនី / Email ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ!"
+        });
+      }
+
+      const rawToken = createSessionForUser(user.id, Boolean(rememberMe));
+      setSessionCookie(req, res, rawToken, Boolean(rememberMe));
+      const ws = readWorkspaceBundle(user.id);
+
+      return res.json({
+        success: true,
+        token: rawToken,
+        user: sanitizeUser(user),
+        bundle: ws.bundle,
+        lastSyncedAt: ws.updatedAt || user.lastSyncedAt
+      });
+    } catch (err) {
+      console.error("Login error:", err);
+      return res.status(500).json({ success: false, error: "មានបញ្ហាក្នុងការចូលប្រើ។ សូមព្យាយាមម្តងទៀត!" });
+    }
+  });
+
+  app.get("/api/auth/session", (req, res) => {
+    const ctx = resolveAuthContext(req);
+    if (!ctx) {
+      return res.json({ authenticated: false, user: null, token: null });
+    }
+    const ws = readWorkspaceBundle(ctx.user.id);
+    return res.json({
+      authenticated: true,
+      token: ctx.rawToken,
+      user: sanitizeUser(ctx.user),
+      hasBundle: Boolean(ws.bundle),
+      lastSyncedAt: ws.updatedAt || ctx.user.lastSyncedAt
+    });
+  });
+
+  app.post("/api/auth/logout", (req, res) => {
+    const ctx = resolveAuthContext(req);
+    if (ctx) {
+      if (ctx.viaCookie && !verifyCookieCsrf(req)) {
+        return res.status(403).json({ success: false, error: "Invalid request origin" });
+      }
+      const sessions = readSessions();
+      delete sessions[ctx.tokenHash];
+      writeSessions(sessions);
+    }
+    clearSessionCookie(req, res);
+    return res.json({ success: true });
+  });
+
+  app.get("/api/account/data", (req, res) => {
+    const ctx = resolveAuthContext(req);
+    if (!ctx) {
+      return res.status(401).json({ success: false, error: "សូមចូលគណនីជាមុនសិន!" });
+    }
+    const ws = readWorkspaceBundle(ctx.user.id);
+    return res.json({
+      success: true,
+      user: sanitizeUser(ctx.user),
+      bundle: ws.bundle,
+      updatedAt: ws.updatedAt || ctx.user.lastSyncedAt
+    });
+  });
+
+  app.put("/api/account/data", (req, res) => {
+    const ctx = resolveAuthContext(req);
+    if (!ctx) {
+      return res.status(401).json({ success: false, error: "សូមចូលគណនីជាមុនសិន!" });
+    }
+    if (ctx.viaCookie && !verifyCookieCsrf(req)) {
+      return res.status(403).json({ success: false, error: "Invalid request origin" });
+    }
+    try {
+      const { bundle, fullName, email } = req.body || {};
+      if (!bundle) {
+        return res.status(400).json({ success: false, error: "Missing workspace bundle" });
+      }
+      const bundleStr = typeof bundle === "string" ? bundle : JSON.stringify(bundle);
+      const parsed = JSON.parse(bundleStr);
+      if (!parsed || typeof parsed !== "object") {
+        return res.status(400).json({ success: false, error: "Invalid workspace bundle format" });
+      }
+      const updatedAt = writeWorkspaceBundle(ctx.user.id, typeof bundle === "string" ? bundle : JSON.stringify(parsed, null, 2));
+      const users = readAccounts();
+      const idx = users.findIndex((u) => u.id === ctx.user.id);
+      if (idx !== -1) {
+        users[idx].lastSyncedAt = updatedAt;
+        users[idx].updatedAt = updatedAt;
+        if (typeof fullName === "string" && fullName.trim().length >= 2) {
+          users[idx].fullName = fullName.trim().slice(0, 120);
+        }
+        if (typeof email === "string" && email.includes("@")) {
+          users[idx].email = email.trim().toLowerCase().slice(0, 120);
+        }
+        writeAccounts(users);
+        return res.json({ success: true, updatedAt, user: sanitizeUser(users[idx]) });
+      }
+      return res.json({ success: true, updatedAt, user: sanitizeUser(ctx.user) });
+    } catch (err) {
+      console.error("Save workspace data error:", err);
+      return res.status(500).json({ success: false, error: "បរាជ័យក្នុងការរក្សាទុកទិន្នន័យលើ Server" });
+    }
+  });
 
   // API health check
   app.get("/api/health", (req, res) => {
