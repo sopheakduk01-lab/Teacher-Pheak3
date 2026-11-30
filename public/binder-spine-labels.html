@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>កម្មវិធីធ្វើស្លាកចំហៀងសឺមីឯកសារ (Chrono Binder Spine Labels)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Kantumruy Pro"', 'sans-serif'],
+            moul: ['"Moul"', 'serif'],
+            display: ['"Plus Jakarta Sans"', '"Kantumruy Pro"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Print Styling: Only print the label sheet cleanly on A4 */
+    @media print {
+      body {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #printCanvasArea {
+        padding: 5mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: white !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6mm !important;
+        justify-content: flex-start !important;
+      }
+      .spine-label-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    /* Subtle cut-line border */
+    .cut-guide {
+      outline: 1px dashed #94a3b8;
+      outline-offset: 3px;
+    }
+
+    /* Subtle geometric pattern overlay for modern headers */
+    .bg-pattern-dots {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+
+    /* Elegant diagonal stripe texture for modern luxury feel */
+    .bg-diagonal-luxury {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.08) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+
+    /* Soft grid texture for clean minimalist template */
+    .bg-subtle-grid {
+      background-size: 12px 12px;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+
+    /* Decorative subtle waves & gold shimmer accents */
+    .bg-gold-shimmer {
+      background-image: linear-gradient(120deg, rgba(255,255,255,0) 20%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0) 80%);
+    }
+  </style>
+</head>
+<body class="bg-slate-100/90 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toastBanner" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-medium pointer-events-none">
+    <i data-lucide="info" class="w-4 h-4 text-amber-400"></i>
+    <span id="toastMessage">សារជូនដំណឹង</span>
+  </div>
+
+  <!-- Top Bar (Hidden when printing) -->
+  <header class="no-print bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 py-3.5 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-500 text-white flex items-center justify-center shadow-lg shadow-blue-500/25">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg text-slate-900 tracking-tight">ស្លាកចំហៀងសឺមីឯកសារសម្រាប់គ្រូបង្រៀន</h1>
+          <p class="text-xs text-slate-500">រចនាស្លាកសឺមីកិច្ចតែងការបង្រៀន បញ្ជីពិន្ទុ និងឯកសាររដ្ឋបាលសាលារៀន</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="addDuplicateLabel()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-2 transition active:scale-95">
+          <i data-lucide="copy-plus" class="w-4 h-4 text-indigo-600"></i>
+          <span>បន្ថែមស្លាកថ្មី</span>
+        </button>
+        <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-xs sm:text-sm font-semibold shadow-md shadow-indigo-500/25 flex items-center gap-2 transition active:scale-95">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>បោះពុម្ព (Print A4)</span>
+        </button>
+        <button type="button" onclick="if(window.parent && window.parent.closeBinderSpineModal) { window.parent.closeBinderSpineModal(); } else { window.history.back(); }" class="px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span>បិទ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- LEFT PANEL: Editor Controls (Hidden when printing) -->
+    <div class="no-print lg:col-span-5 space-y-5">
+      
+      <!-- Label Selector Tabs -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-600"></i>
+            <span>ជម្រើសស្លាកសឺមី (<span id="labelCountText">10</span>/10)</span>
+          </span>
+          <button type="button" onclick="resetAllLabels()" class="text-xs font-medium text-rose-500 hover:text-rose-600 hover:underline">កំណត់ឡើងវិញ</button>
+        </div>
+        <div id="labelTabsContainer" class="flex flex-wrap gap-2">
+          <!-- Dynamic tabs injected here -->
+        </div>
+      </div>
+
+      <!-- Active Label Form -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-extrabold" id="editingIndexTitle">1</span>
+            <span>កែសម្រួលរចនាបថ និងព័ត៌មាន</span>
+          </h2>
+          <button type="button" id="deleteActiveLabelBtn" onclick="deleteActiveLabel()" class="text-xs font-medium text-rose-500 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>លុបស្លាកនេះ</span>
+          </button>
+        </div>
+
+        <!-- School, Class, Teacher, Academic Year Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputSchool" class="block text-xs font-semibold text-slate-600 mb-1">ឈ្មោះសាលារៀន</label>
+            <input id="inputSchool" type="text" oninput="updateActiveLabel('school', this.value)" placeholder="ឧ. សាលាបឋមសិក្សា..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="inputClass" class="block text-xs font-semibold text-slate-600 mb-1">ថ្នាក់</label>
+            <input id="inputClass" type="text" oninput="updateActiveLabel('className', this.value)" placeholder="ឧ. ថ្នាក់ទី ៦ក" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="inputTitle" class="block text-xs font-semibold text-slate-600 mb-1">ចំណងជើងឯកសារ / សឺមី</label>
+            <input id="inputTitle" type="text" oninput="updateActiveLabel('title', this.value)" placeholder="វាយចំណងជើងឯកសារនៅទីនេះ..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="inputTeacher" class="block text-xs font-semibold text-slate-600 mb-1">ឈ្មោះគ្រូបង្រៀន</label>
+            <input id="inputTeacher" type="text" oninput="updateActiveLabel('teacher', this.value)" placeholder="ឧ. គ្រូបង្រៀន៖ ..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="inputYear" class="block text-xs font-semibold text-slate-600 mb-1">ឆ្នាំសិក្សា</label>
+            <input id="inputYear" type="text" oninput="updateActiveLabel('year', this.value)" placeholder="ឧ. ឆ្នាំសិក្សា ២០២៦-២០២៧" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Spine Size & Color -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="selectWidth" class="block text-xs font-semibold text-slate-600 mb-1">ទទឹងខ្នងសឺមី</label>
+            <select id="selectWidth" onchange="updateActiveLabel('width', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <option value="3.5cm">3.5 cm (តូច)</option>
+              <option value="5cm">5.0 cm (ស្តង់ដារ)</option>
+              <option value="7.5cm">7.5 cm (ធំ)</option>
+            </select>
+          </div>
+          <div>
+            <label for="selectHeight" class="block text-xs font-semibold text-slate-600 mb-1">កម្ពស់ស្លាក</label>
+            <select id="selectHeight" onchange="updateActiveLabel('height', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <option value="16cm">16.0 cm</option>
+              <option value="19cm">19.0 cm (ស្តង់ដារ)</option>
+              <option value="24cm">24.0 cm</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 10 Color Swatches -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">ជ្រើសរើសពណ៌ស្លាក (១០ ពណ៌)</label>
+          <div id="colorPaletteContainer" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Icon & Logo Upload Controls -->
+        <div class="space-y-3 pt-1 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="selectIcon" class="text-xs font-semibold text-slate-600">រូបតំណាងឯកសារ</label>
+            <select id="selectIcon" onchange="updateActiveLabel('icon', this.value)" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+              <option value="book-open">សៀវភៅ (កិច្ចតែងការ / សិក្ខាគារិក)</option>
+              <option value="clipboard-check">បញ្ជីត្រួតពិនិត្យ (វត្តមាន / តាមដាន)</option>
+              <option value="award">ពានរង្វាន់ (ពិន្ទុ / ស្តង់ដាសាលាគំរូ)</option>
+              <option value="file-text">ឯកសារ (វិញ្ញាសា / សន្លឹកកិច្ចការ)</option>
+              <option value="users">បញ្ជីឈ្មោះ (សិស្ស / សៀវភៅទំនាក់ទំនង)</option>
+              <option value="graduation-cap">មួកសិក្សា (កម្មវិធីសិក្សា)</option>
+              <option value="folder">ថតឯកសារ (រដ្ឋបាល / កំណត់ហេតុ)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+              <span>បញ្ចូលរូបឡូហ្គោ (Upload Logo)</span>
+              <input id="customLogoInput" type="file" accept="image/*" onchange="handleCustomLogoUpload(event)" class="hidden" />
+            </label>
+            <button type="button" id="resetLogoBtn" onclick="resetCustomLogo()" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition">
+              ដករូបឡូហ្គោចេញ
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-4 text-xs text-slate-600">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="toggleLogo" type="checkbox" onchange="updateActiveLabel('showMoeysLogo', this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500" />
+              <span>បង្ហាញប្រអប់ឡូហ្គោ</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="toggleHole" type="checkbox" onchange="updateActiveLabel('showHole', this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500" />
+              <span>បង្ហាញរង្វង់ចោះរន្ធសឺមី</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Template Style Selector -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">ម៉ូដរចនាស្លាក (Template Style)</label>
+          <div class="grid grid-cols-3 gap-2" id="templateStyleButtons">
+            <button type="button" onclick="updateActiveLabel('template', 'modern')" data-tpl="modern" class="tpl-btn px-2.5 py-2 rounded-xl border text-xs font-semibold text-center transition">
+              ទំនើប (Modern)
+            </button>
+            <button type="button" onclick="updateActiveLabel('template', 'official')" data-tpl="official" class="tpl-btn px-2.5 py-2 rounded-xl border text-xs font-semibold text-center transition">
+              ផ្លូវការ (Official)
+            </button>
+            <button type="button" onclick="updateActiveLabel('template', 'minimal')" data-tpl="minimal" class="tpl-btn px-2.5 py-2 rounded-xl border text-xs font-semibold text-center transition">
+              សាមញ្ញស្អាត (Clean)
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Teacher Presets -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">គំរូសឺមីគ្រូបង្រៀនរហ័ស (រដ្ឋបាលគ្រូបឋមសិក្សា - ចុចដើម្បីបំពេញ)</label>
+          <div class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1">
+            <button type="button" onclick="applyTeacherPreset('lesson')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 text-[11px] font-semibold transition">
+              + កិច្ចតែងការបង្រៀន
+            </button>
+            <button type="button" onclick="applyTeacherPreset('attendance')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-semibold transition">
+              + បញ្ជីវត្តមានសិស្ស
+            </button>
+            <button type="button" onclick="applyTeacherPreset('scores')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-semibold transition">
+              + តារាងពិន្ទុប្រចាំខែ
+            </button>
+            <button type="button" onclick="applyTeacherPreset('exams')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-800 text-[11px] font-semibold transition">
+              + វិញ្ញាសាប្រឡង
+            </button>
+            <button type="button" onclick="applyTeacherPreset('roster')" class="px-2.5 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-800 text-[11px] font-semibold transition">
+              + បញ្ជីឈ្មោះ និងជីវប្រវត្តិសិស្ស
+            </button>
+            <button type="button" onclick="applyTeacherPreset('remedial')" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-semibold transition">
+              + សៀវភៅតាមដានសិស្សខ្សោយ/ពូកែ
+            </button>
+            <button type="button" onclick="applyTeacherPreset('meeting')" class="px-2.5 py-1 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-800 text-[11px] font-semibold transition">
+              + កំណត់ហេតុប្រជុំក្រុមបច្ចេកទេស
+            </button>
+            <button type="button" onclick="applyTeacherPreset('syllabus')" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-semibold transition">
+              + កម្មវិធីសិក្សា និងផែនការបង្រៀន
+            </button>
+            <button type="button" onclick="applyTeacherPreset('parent')" class="px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-800 text-[11px] font-semibold transition">
+              + លិខិតទំនាក់ទំនងមាតាបិតាសិស្ស
+            </button>
+            <button type="button" onclick="applyTeacherPreset('admin')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-semibold transition">
+              + ឯកសាររដ្ឋបាលប្រចាំថ្នាក់
+            </button>
+            <button type="button" onclick="applyTeacherPreset('contact')" class="px-2.5 py-1 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-800 text-[11px] font-semibold transition">
+              + សៀវភៅទំនាក់ទំនង
+            </button>
+            <button type="button" onclick="applyTeacherPreset('tracking')" class="px-2.5 py-1 rounded-lg bg-lime-50 hover:bg-lime-100 text-lime-800 text-[11px] font-semibold transition">
+              + ការតាមដានការសិក្សា
+            </button>
+            <button type="button" onclick="applyTeacherPreset('librarian')" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 text-[11px] font-semibold transition">
+              + សិក្ខាគារិក
+            </button>
+            <button type="button" onclick="applyTeacherPreset('modelSchool')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 text-[11px] font-semibold transition">
+              + ស្តង់ដាសាលាគំរូ
+            </button>
+            <button type="button" onclick="applyTeacherPreset('worksheet')" class="px-2.5 py-1 rounded-lg bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-800 text-[11px] font-semibold transition">
+              + សន្លឹកកិច្ចការ
+            </button>
+            <button type="button" onclick="applyTeacherPreset('custom')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300/80 text-[11px] font-bold transition">
+              ✎ បំពេញខ្លួនឯង (Custom)
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT PANEL: Live A4 Print Preview -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="no-print flex items-center justify-between mb-3 px-1">
+        <span class="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+          <i data-lucide="eye" class="w-4 h-4 text-indigo-600"></i>
+          <span>ទម្រង់មើលជាមុនពេលបោះពុម្ព (A4 Print Preview)</span>
+        </span>
+        <span class="text-xs text-slate-400">ចុចលើស្លាកដើម្បីកែសម្រួល</span>
+      </div>
+
+      <!-- Sheet Container -->
+      <div class="bg-slate-200/80 rounded-2xl p-4 sm:p-8 flex-1 flex items-start justify-center overflow-auto border border-slate-300/60 shadow-inner">
+        <div id="printCanvasArea" class="bg-white shadow-2xl p-6 sm:p-8 min-h-[29.7cm] w-full max-w-[21cm] flex flex-wrap gap-6 items-start justify-center transition-all">
+          <!-- Spine labels rendered here -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const COLOR_PALETTE = [
+      '#1e3a8a', // 1. ខៀវរាជ
+      '#065f46', // 2. បៃតងចាស់
+      '#991b1b', // 3. ក្រហមឈាមជ្រូក
+      '#b45309', // 4. មាស/ទឹកក្រូចចាស់
+      '#5b21b6', // 5. ស្វាយ
+      '#0f766e', // 6. ខៀវបៃតង
+      '#be185d', // 7. ផ្កាឈូកចាស់
+      '#0369a1', // 8. ខៀវមេឃ
+      '#c2410c', // 9. ទឹកក្រូច
+      '#1e293b'  // 10. ប្រផេះក្រមៅ
+    ];
+
+    function getDefaultTenLabels() {
+      return [
+        {
+          id: 1,
+          template: 'modern',
+          width: '5cm',
+          height: '19cm',
+          color: '#1e3a8a',
+          icon: 'book-open',
+          school: 'សាលាបឋមសិក្សា ហ៊ុន សែន អូរឫស្សីកណ្តាល',
+          className: 'ថ្នាក់ទី ៦ក',
+          title: 'កិច្ចតែងការបង្រៀន',
+          teacher: 'គ្រូបង្រៀន៖ សុខ ដារ៉ា',
+          year: 'ឆ្នាំសិក្សា ២០២៥-២០២៦',
+          showMoeysLogo: true,
+          showHole: true,
+          verticalText: false
+        },
+        {
+          id: 2,
+          template: 'official',
+          width: '5cm',
+          height: '19cm',
+          color: '#065f46',
+          icon: 'clipboard-check',
+          school: 'សាលាបឋមសិក្សា ហ៊ុន សែន អូរឫស្សីកណ្តាល',
+          className: 'ថ្នាក់ទី ៦ក',
+          title: 'បញ្ជីវត្តមានសិស្សប្រចាំខែ',
+          teacher: 'គ្រូបន្ទុកថ្នាក់៖ សុខ ដារ៉ា',
+          year: 'ឆ្នាំសិក្សា ២០២៥-២០២៦',
+          showMoeysLogo: true,
+          showHole: true,
+          verticalText: false
+        },
+        {
+          id: 3,
+          template: 'modern',
+          width: '5cm',
+          height: '19cm',
+          color: '#991b1b',
+          icon: 'award',
+          school: 'សាលាបឋមសិក្សា ហ៊ុន សែន អូរឫស្សីកណ្តាល',
+          className: 'ថ្នាក់ទី ៦ក',
+          title: 'តារាងពិន្ទុ និងចំណាត់ថ្នាក់សិស្ស',
+          teacher: 'គ្រូបន្ទុកថ្នាក់៖ សុខ ដារ៉ា',
+          year: 'ឆ្នាំសិក្សា ២០២៥-២០២៦',
+          showMoeysLogo: true,
+          showHole: true,
+          verticalText: false
+        },
+        {
+          id: 4,
+          template: 'minimal',
+          width: '5cm',
+          height: '19cm',
+          color: '#b45309',
+          icon: 'file-text',
+          school: 'សាលាបឋមសិក្សា ហ៊ុន សែន អូរឫស្សីកណ្តាល',
+          className: 'ថ្នាក់ទី ៦ក',
+          title: 'វិញ្ញាសាប្រឡងប្រចាំខែ និងឆមាស',
+          teacher: 'គ្រូបង្រៀន៖ សុខ ដារ៉ា',
+          year: 'ឆ្នាំសិក្សា ២០២៥-២០២៦',
+          showMoeysLogo: true,
+          showHole: true,
+          verticalText: false
+        },
+        {
+          id: 5,
+          template: 'official',
+          width: '5cm',
+          height: '19cm',
+          color: '#5b21b6',
+          icon: 'users',
+          school: 'សាលាបឋមសិក្សា ហ៊ុន សែន អូរឫស្សីកណ្តាល',
+          className: 'ថ្នាក់ទី ៦ក',
+          title: 'បញ្ជីឈ្មោះ និងជីវប្រវត្តិសិស្ស',
+          teacher: 'គ្រូបន្ទុកថ្នាក់៖ សុខ ដារ៉ា',
+          year: 'ឆ្នាំសិក្សា ២០២៥-២០២៦',
+          showMoeysLogo: true,
+          showHole: true,
+          verticalText: false
+        },
+        {
+          id: 6,
+          template: 'modern',
+          width: '5cm',
+          height: '19cm',
+          color: '#0f766e',
+          icon: 'graduation-cap',
+          school: 'សាលាបឋមសិក្សា ហ៊ុន សែន អូរឫស្សីកណ្តាល',
+          className: 'ថ្នាក់ទី ៦ក',
+          title: 'កម្មវិធីសិក្សាលម្អិតប្រចាំឆ្នាំ',
+          teacher: 'គ្រូបង្រៀន៖ សុខ ដារ៉ា',
+          year: 'ឆ្នាំសិក្សា ២០២៥-២០២៦',
+          showMoeysLogo: true,
+          showHole: true,
+          verticalText: false
+        },
+        {
+          id: 7,
+          template: 'minimal',
+          width: '5cm',
+          height: '19cm',
+          color: '#be185d',
+          icon: 'folder',
+          school: 'សាលាបឋមសិក្សា ហ៊ុន សែន អូរឫស្សីកណ្តាល',
+          className: 'ថ្នាក់ទី ៦ក',
+          title: 'កំណត់ហេតុប្រជុំក្រុមបច្ចេកទេស',
+          teacher: 'ប្រធានក្រុម៖ សុខ ដារ៉ា',
+          year: 'ឆ្នាំសិក្សា ២០២៥-២០២៦',
+          showMoeysLogo: true,
+          showHole: true,
+          verticalText: false
+        },
+        {
+          id: 8,
+          template: 'official',
+          width: '5cm',
+          height: '19cm',
+          color: '#0369a1',
+          icon: 'book-open',
+          school: 'សាលាបឋមសិក្សា ហ៊ុន សែន អូរឫស្សីកណ្តាល',
+          className: 'ថ្នាក់ទី ៦ក',
+          title: 'ឯកសារជំនួយស្មារតី និងលំហាត់',
+          teacher: 'គ្រូបង្រៀន៖ សុខ ដារ៉ា',
+          year: 'ឆ្នាំសិក្សា ២០២៥-២០២៦',
+          showMoeysLogo: true,
+          showHole: true,
+          verticalText: false
+        },
+        {
+          id: 9,
+          template: 'modern',
+          width: '5cm',
+          height: '19cm',
+          color: '#c2410c',
+          icon: 'clipboard-check',
+          school: 'សាលាបឋមសិក្សា ហ៊ុន សែន អូរឫស្សីកណ្តាល',
+          className: 'ថ្នាក់ទី ៦ក',
+          title: 'សៀវភៅតាមដានការសិក្សាសិស្ស',
+          teacher: 'គ្រូបន្ទុកថ្នាក់៖ សុខ ដារ៉ា',
+          year: 'ឆ្នាំសិក្សា ២០២៥-២០២៦',
+          showMoeysLogo: true,
+          showHole: true,
+          verticalText: false
+        },
+        {
+          id: 10,
+          template: 'minimal',
+          width: '5cm',
+          height: '19cm',
+          color: '#1e293b',
+          icon: 'folder',
+          school: 'សាលាបឋមសិក្សា ហ៊ុន សែន អូរឫស្សីកណ្តាល',
+          className: 'ថ្នាក់ទី ៦ក',
+          title: 'លិខិតរដ្ឋបាល និងសេចក្តីជូនដំណឹង',
+          teacher: 'គ្រូបន្ទុកថ្នាក់៖ សុខ ដារ៉ា',
+          year: 'ឆ្នាំសិក្សា ២០២៥-២០២៦',
+          showMoeysLogo: true,
+          showHole: true,
+          verticalText: false
+        }
+      ];
+    }
+
+    // Default 10 sample labels tailored for Teachers with 10 distinct colors
+    let labels = getDefaultTenLabels();
+
+    let activeIndex = 0;
+    let toastTimer = null;
+    let customLogoUrl = null;
+
+    function handleCustomLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (customLogoUrl) {
+        URL.revokeObjectURL(customLogoUrl);
+      }
+      customLogoUrl = URL.createObjectURL(file);
+      document.getElementById('resetLogoBtn').classList.remove('hidden');
+      renderAll();
+      showToast('បានបញ្ចូលរូបឡូហ្គោលើស្លាកសឺមីរួចរាល់!');
+    }
+
+    function resetCustomLogo() {
+      if (customLogoUrl) {
+        URL.revokeObjectURL(customLogoUrl);
+        customLogoUrl = null;
+      }
+      document.getElementById('customLogoInput').value = '';
+      document.getElementById('resetLogoBtn').classList.add('hidden');
+      renderAll();
+      showToast('បានដករូបឡូហ្គោចេញវិញហើយ!');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastMessage');
+      if (!banner || !textEl) return;
+
+      textEl.textContent = msg;
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      banner.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove('translate-y-0', 'opacity-100');
+        banner.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    function selectLabel(idx) {
+      if (idx < 0 || idx >= labels.length) return;
+      activeIndex = idx;
+      syncFormWithActiveLabel();
+      renderAll();
+    }
+
+    function updateActiveLabel(key, value) {
+      if (!labels[activeIndex]) return;
+      labels[activeIndex][key] = value;
+
+      if (key === 'template') {
+        syncFormWithActiveLabel();
+      }
+      renderAll();
+    }
+
+    function applyTeacherPreset(type) {
+      const presets = {
+        lesson: {
+          title: 'កិច្ចតែងការបង្រៀន',
+          icon: 'book-open',
+          color: '#1e3a8a'
+        },
+        attendance: {
+          title: 'បញ្ជីវត្តមានសិស្សប្រចាំខែ',
+          icon: 'clipboard-check',
+          color: '#065f46'
+        },
+        scores: {
+          title: 'តារាងពិន្ទុ និងចំណាត់ថ្នាក់សិស្ស',
+          icon: 'award',
+          color: '#b45309'
+        },
+        exams: {
+          title: 'វិញ្ញាសាប្រឡង និងកំណែ',
+          icon: 'file-text',
+          color: '#991b1b'
+        },
+        roster: {
+          title: 'បញ្ជីឈ្មោះ និងជីវប្រវត្តិសិស្ស',
+          icon: 'users',
+          color: '#5b21b6'
+        },
+        remedial: {
+          title: 'សៀវភៅតាមដានសិស្សខ្សោយ/ពូកែ',
+          icon: 'clipboard-check',
+          color: '#0f766e'
+        },
+        meeting: {
+          title: 'កំណត់ហេតុប្រជុំក្រុមបច្ចេកទេស',
+          icon: 'folder',
+          color: '#be185d'
+        },
+        syllabus: {
+          title: 'កម្មវិធីសិក្សា និងផែនការបង្រៀន',
+          icon: 'graduation-cap',
+          color: '#0369a1'
+        },
+        parent: {
+          title: 'លិខិតទំនាក់ទំនងមាតាបិតាសិស្ស',
+          icon: 'file-text',
+          color: '#c2410c'
+        },
+        admin: {
+          title: 'ឯកសាររដ្ឋបាលប្រចាំថ្នាក់',
+          icon: 'folder',
+          color: '#1e293b'
+        },
+        contact: {
+          title: 'សៀវភៅទំនាក់ទំនង',
+          icon: 'users',
+          color: '#0e7490'
+        },
+        tracking: {
+          title: 'ការតាមដានការសិក្សា',
+          icon: 'clipboard-check',
+          color: '#4d7c0f'
+        },
+        librarian: {
+          title: 'សិក្ខាគារិក',
+          icon: 'book-open',
+          color: '#6d28d9'
+        },
+        modelSchool: {
+          title: 'ស្តង់ដាសាលាគំរូ',
+          icon: 'award',
+          color: '#be123c'
+        },
+        worksheet: {
+          title: 'សន្លឹកកិច្ចការ',
+          icon: 'file-text',
+          color: '#a21caf'
+        },
+        custom: {
+          title: '',
+          icon: 'folder',
+          color: '#1e3a8a'
+        }
+      };
+
+      const chosen = presets[type];
+      if (!chosen || !labels[activeIndex]) return;
+
+      labels[activeIndex] = {
+        ...labels[activeIndex],
+        ...chosen
+      };
+      syncFormWithActiveLabel();
+      renderAll();
+      if (type === 'custom') {
+        const titleInput = document.getElementById('inputTitle');
+        if (titleInput) titleInput.focus();
+        showToast('បានបើកកន្លែងបំពេញខ្លួនឯង! អ្នកអាចវាយបញ្ចូលដោយសេរី។');
+      } else {
+        showToast('បានបំពេញគំរូសឺមីរដ្ឋបាលគ្រូបឋមសិក្សារួចរាល់!');
+      }
+    }
+
+    function addDuplicateLabel() {
+      try {
+        if (labels.length >= 10) {
+          showToast('កំណត់ត្រឹម ១០ ស្លាកប៉ុណ្ណោះក្នុងមួយទំព័រ។');
+          return;
+        }
+        const source = labels[activeIndex] || getDefaultTenLabels()[0];
+        const nextId = labels.reduce((max, item) => Math.max(max, item.id || 0), 0) + 1;
+        const nextColor = COLOR_PALETTE[labels.length % COLOR_PALETTE.length];
+        const newItem = {
+          ...source,
+          id: nextId,
+          color: nextColor
+        };
+        labels.push(newItem);
+        activeIndex = labels.length - 1;
+        syncFormWithActiveLabel();
+        renderAll();
+        showToast(`បានបន្ថែមស្លាកទី ${labels.length} រួចរាល់!`);
+      } catch (err) {
+        showToast('មានបញ្ហាក្នុងการបន្ថែមស្លាកថ្មី។');
+      }
+    }
+
+    function deleteActiveLabel() {
+      try {
+        if (labels.length <= 1) {
+          showToast('ត្រូវមានស្លាកយ៉ាងហោចណាស់ ១ ស្លាក។');
+          return;
+        }
+        labels.splice(activeIndex, 1);
+        if (activeIndex >= labels.length) {
+          activeIndex = labels.length - 1;
+        }
+        syncFormWithActiveLabel();
+        renderAll();
+        showToast('បានលុបស្លាកចេញរួចរាល់។');
+      } catch (err) {
+        showToast('មិនអាចលុបស្លាកបានទេ។');
+      }
+    }
+
+    function resetAllLabels() {
+      try {
+        labels = getDefaultTenLabels();
+        activeIndex = 0;
+        syncFormWithActiveLabel();
+        renderAll();
+        showToast('បានកំណត់ស្លាកទាំង ១០ ឡើងវិញរួចរាល់!');
+      } catch (err) {
+        showToast('មានបញ្ហាក្នុងការកំណត់ឡើងវិញ។');
+      }
+    }
+
+    function syncFormWithActiveLabel() {
+      const current = labels[activeIndex];
+      if (!current) return;
+
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val ?? '';
+      };
+      const setChecked = (id, checked) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = Boolean(checked);
+      };
+
+      setVal('inputSchool', current.school);
+      setVal('inputClass', current.className);
+      setVal('inputTitle', current.title);
+      setVal('inputTeacher', current.teacher);
+      setVal('inputYear', current.year);
+      setVal('selectWidth', current.width || '5cm');
+      setVal('selectHeight', current.height || '19cm');
+      setVal('selectIcon', current.icon || 'folder');
+
+      setChecked('toggleLogo', current.showMoeysLogo !== false);
+      setChecked('toggleHole', current.showHole !== false);
+
+      const idxTitle = document.getElementById('editingIndexTitle');
+      if (idxTitle) idxTitle.textContent = String(activeIndex + 1);
+
+      const countText = document.getElementById('labelCountText');
+      if (countText) countText.textContent = String(labels.length);
+
+      const deleteBtn = document.getElementById('deleteActiveLabelBtn');
+      if (deleteBtn) {
+        deleteBtn.disabled = labels.length <= 1;
+        deleteBtn.classList.toggle('opacity-40', labels.length <= 1);
+      }
+
+      document.querySelectorAll('.tpl-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-tpl') === current.template;
+        btn.className = isSelected
+          ? 'tpl-btn px-2.5 py-2 rounded-xl border border-indigo-600 bg-indigo-600 text-white text-xs font-semibold text-center transition shadow-sm'
+          : 'tpl-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold text-center transition';
+      });
+
+      renderColorPalette(current.color);
+    }
+
+    function renderColorPalette(selectedColor) {
+      const container = document.getElementById('colorPaletteContainer');
+      if (!container) return;
+
+      container.innerHTML = COLOR_PALETTE.map((hex) => {
+        const active = selectedColor && selectedColor.toLowerCase() === hex.toLowerCase();
+        return `
+          <button
+            type="button"
+            onclick="updateActiveLabel('color', '${hex}')"
+            title="${hex}"
+            style="background-color: ${hex};"
+            class="w-7 h-7 rounded-full transition transform hover:scale-105 ${active ? 'ring-2 ring-offset-2 ring-indigo-600 scale-110' : 'border border-black/10'}"
+          ></button>
+        `;
+      }).join('');
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('labelTabsContainer');
+      if (!container) return;
+
+      container.innerHTML = labels.map((item, idx) => {
+        const isActive = idx === activeIndex;
+        const badgeColor = item.color || '#1e3a8a';
+        return `
+          <button
+            type="button"
+            onclick="selectLabel(${idx})"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition ${
+              isActive
+                ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+            }"
+          >
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${badgeColor};"></span>
+            <span>#${idx + 1}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getLogoBoxHtml(item) {
+      if (item.showMoeysLogo === false) return '';
+      if (customLogoUrl) {
+        return `
+          <div class="w-11 h-11 mx-auto mb-1 rounded-lg bg-white/95 border border-slate-200/80 flex items-center justify-center overflow-hidden p-0.5 shadow-xs">
+            <img src="${customLogoUrl}" alt="Logo" class="w-full h-full object-contain" />
+          </div>
+        `;
+      }
+      return `
+        <label
+          for="customLogoInput"
+          title="ចុចដើម្បីបញ្ចូលរូបឡូហ្គោ"
+          class="no-print cursor-pointer w-11 h-11 mx-auto mb-1 rounded-lg bg-white/90 hover:bg-white border border-dashed border-slate-400/70 flex flex-col items-center justify-center text-[9px] font-semibold text-slate-600 transition"
+        >
+          <span>ឡូហ្គោ</span>
+        </label>
+      `;
+    }
+
+    function renderSingleLabel(item, index) {
+      const isSelected = index === activeIndex;
+      const width = item.width || '5cm';
+      const height = item.height || '19cm';
+      const color = item.color || '#1e3a8a';
+      const tpl = item.template || 'modern';
+      const school = escapeHtml(item.school || 'ឈ្មោះសាលារៀន');
+      const className = escapeHtml(item.className || 'ថ្នាក់ទី...');
+      const title = escapeHtml(item.title || 'ចំណងជើងឯកសារ');
+      const teacher = escapeHtml(item.teacher || 'ឈ្មោះគ្រូបង្រៀន');
+      const year = escapeHtml(item.year || 'ឆ្នាំសិក្សា');
+      const iconName = item.icon || 'folder';
+
+      const holeHtml = item.showHole !== false
+        ? `<div class="w-4 h-4 rounded-full border-2 border-white/80 bg-slate-100/90 mx-auto mb-1.5 shadow-inner shrink-0 ring-1 ring-black/15"></div>`
+        : '';
+
+      const logoHtml = getLogoBoxHtml(item);
+
+      let innerContent = '';
+      if (tpl === 'official') {
+        innerContent = `
+          <div class="h-full w-full flex flex-col justify-between p-2 rounded-2xl bg-gradient-to-b from-amber-50/90 via-white to-amber-50/80 relative border-2 shadow-md ring-1 ring-amber-300/60" style="border-color: ${color};">
+            <!-- Four Corner Gold/Color Diamonds -->
+            <span class="w-2.5 h-2.5 rotate-45 absolute top-1.5 left-1.5 border border-amber-300 shadow-xs" style="background-color: ${color};"></span>
+            <span class="w-2.5 h-2.5 rotate-45 absolute top-1.5 right-1.5 border border-amber-300 shadow-xs" style="background-color: ${color};"></span>
+            <span class="w-2.5 h-2.5 rotate-45 absolute bottom-1.5 left-1.5 border border-amber-300 shadow-xs" style="background-color: ${color};"></span>
+            <span class="w-2.5 h-2.5 rotate-45 absolute bottom-1.5 right-1.5 border border-amber-300 shadow-xs" style="background-color: ${color};"></span>
+
+            <!-- Inner Ornate Frame -->
+            <div class="h-full w-full flex flex-col justify-between p-2 rounded-xl border bg-gradient-to-b from-white/70 to-amber-50/40" style="border-color: ${color}55;">
+              <div class="text-center">
+                ${holeHtml}
+                ${logoHtml}
+                <div class="text-[10px] font-extrabold leading-snug text-slate-800 border-b pb-1" style="border-color: ${color}45;">${school}</div>
+                <div class="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold text-amber-100 shadow-sm ring-1 ring-amber-300/70" style="background: linear-gradient(135deg, ${color}, #0f172a);">
+                  <span>${className}</span>
+                </div>
+              </div>
+
+              <!-- Center Emblem & Title Card -->
+              <div class="my-auto py-2.5 px-1.5 text-center rounded-2xl bg-white shadow-sm border relative overflow-hidden" style="border-color: ${color}30;">
+                <div class="absolute inset-x-0 top-0 h-1" style="background: linear-gradient(90deg, transparent, #f59e0b, transparent);"></div>
+                <div class="flex items-center justify-center gap-1 mb-1.5">
+                  <span class="h-[1.5px] w-4 rounded-full opacity-50" style="background-color: ${color};"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 ring-2 ring-amber-200"></span>
+                  <span class="h-[1.5px] w-4 rounded-full opacity-50" style="background-color: ${color};"></span>
+                </div>
+                <div class="w-10 h-10 mx-auto mb-1.5 rounded-full flex items-center justify-center text-white shadow-md ring-2 ring-amber-400" style="background: linear-gradient(135deg, ${color}, ${color}cc);">
+                  <i data-lucide="${iconName}" class="w-4 h-4"></i>
+                </div>
+                <div class="font-moul text-[11px] leading-relaxed text-slate-900 break-words px-0.5">${title}</div>
+                <div class="flex items-center justify-center gap-1 mt-1.5">
+                  <span class="h-[1.5px] w-4 rounded-full opacity-50" style="background-color: ${color};"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 ring-2 ring-amber-200"></span>
+                  <span class="h-[1.5px] w-4 rounded-full opacity-50" style="background-color: ${color};"></span>
+                </div>
+              </div>
+
+              <!-- Footer Info -->
+              <div class="text-center space-y-1">
+                <div class="text-[10px] font-semibold text-slate-700 leading-tight bg-amber-50/90 border border-amber-200/60 py-0.5 px-1.5 rounded-lg">${teacher}</div>
+                <div class="text-[10px] font-extrabold py-1 px-2 rounded-xl text-white shadow-sm border-b-2 border-amber-400" style="background: linear-gradient(90deg, ${color}, ${color}e6);">${year}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tpl === 'minimal') {
+        innerContent = `
+          <div class="h-full w-full flex rounded-2xl border border-slate-200/90 overflow-hidden bg-subtle-grid shadow-md relative" style="background-image: linear-gradient(160deg, #ffffff 0%, ${color}08 55%, ${color}14 100%);">
+            <!-- Left Vertical Color Accent Strip -->
+            <div class="w-3.5 shrink-0 flex flex-col justify-between py-2.5 items-center shadow-inner" style="background: linear-gradient(180deg, ${color}, ${color}bb);">
+              <span class="w-1.5 h-1.5 rounded-full bg-white/80"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/80"></span>
+            </div>
+
+            <div class="flex-1 flex flex-col justify-between p-2.5">
+              <div class="text-center">
+                ${holeHtml}
+                ${logoHtml}
+                <div class="text-[10px] font-extrabold text-slate-800 leading-snug">${school}</div>
+                <div class="mt-1 inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide border shadow-2xs" style="color: ${color}; background-color: ${color}14; border-color: ${color}38;">${className}</div>
+              </div>
+
+              <!-- Soft Elevated Title Box -->
+              <div class="my-auto py-2.5 px-2 text-center rounded-2xl bg-white/95 shadow-sm border relative" style="border-color: ${color}22;">
+                <div class="w-10 h-10 mx-auto mb-1.5 rounded-2xl flex items-center justify-center shadow-xs ring-1" style="background: linear-gradient(135deg, ${color}24, ${color}0d); color: ${color}; ring-color: ${color}25;">
+                  <i data-lucide="${iconName}" class="w-4 h-4"></i>
+                </div>
+                <div class="text-xs font-extrabold text-slate-900 leading-snug break-words">${title}</div>
+              </div>
+
+              <div class="text-center border-t border-slate-200/80 pt-1.5 space-y-1">
+                <div class="text-[10px] font-semibold text-slate-700 leading-tight">${teacher}</div>
+                <div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold text-white shadow-2xs" style="background: linear-gradient(90deg, ${color}, ${color}d9);">${year}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Modern luxury gradient + floating class pill + soft card styling
+        innerContent = `
+          <div class="h-full w-full flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-gradient-to-b from-white via-slate-50/50 to-white overflow-hidden shadow-md relative">
+            <!-- Top Gradient Header -->
+            <div class="p-2.5 pb-4 text-white text-center bg-pattern-dots relative overflow-hidden" style="background: linear-gradient(145deg, ${color}, #0f172a 155%);">
+              <div class="absolute inset-0 bg-gold-shimmer pointer-events-none"></div>
+              <div class="relative z-10">
+                ${holeHtml}
+                ${logoHtml}
+                <div class="text-[10px] font-extrabold leading-snug text-white drop-shadow-xs">${school}</div>
+              </div>
+            </div>
+
+            <!-- Floating Class Badge -->
+            <div class="-mt-3 z-20 mx-auto">
+              <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold text-white shadow-md ring-2 ring-white border border-white/25" style="background: linear-gradient(135deg, ${color}, ${color}cc);">
+                ${className}
+              </span>
+            </div>
+
+            <!-- Middle Title & Icon Area -->
+            <div class="flex-1 flex flex-col items-center justify-center px-2 py-2 text-center bg-diagonal-luxury relative">
+              <div class="w-10 h-10 mb-1.5 rounded-2xl flex items-center justify-center text-white shadow-md ring-2 ring-white" style="background: linear-gradient(135deg, ${color}, #1e293b 185%);">
+                <i data-lucide="${iconName}" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs font-extrabold text-slate-900 leading-snug break-words px-1.5 py-1 rounded-xl bg-white/90 border border-slate-100 shadow-2xs">${title}</div>
+            </div>
+
+            <!-- Bottom Teacher & Academic Year Footer -->
+            <div class="p-2 text-center bg-gradient-to-t from-slate-100 via-slate-50/90 to-white border-t border-slate-200/80">
+              <div class="text-[10px] font-semibold text-slate-700 leading-tight">${teacher}</div>
+              <div class="mt-1 inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold text-white shadow-xs border-b border-amber-300/70" style="background: linear-gradient(90deg, ${color}, ${color}cc);">${year}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div
+          onclick="selectLabel(${index})"
+          style="width: ${width}; height: ${height};"
+          class="spine-label-item cut-guide cursor-pointer transition-all rounded-2xl ${
+            isSelected ? 'ring-2 ring-indigo-600 ring-offset-2 scale-[1.015]' : 'hover:shadow-lg'
+          }"
+        >
+          ${innerContent}
+        </div>
+      `;
+    }
+
+    function renderLabels() {
+      const area = document.getElementById('printCanvasArea');
+      if (!area) return;
+
+      area.innerHTML = labels.map((item, idx) => renderSingleLabel(item, idx)).join('');
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderLabels();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      syncFormWithActiveLabel();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
