@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Reading Starter 1, 2 & 3 · កម្មវិធីអំណានភាសាអង់គ្លេស (IPA · US/UK · រូបភាព)</title>
+  <title>Reading Starter 1, 2 & 3 · កម្មវិធីអំណានភាសាអង់គ្លេស Step-by-Step</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,13 +34,11 @@
     .font-moul { font-family: var(--font-moul); }
     .font-ipa { font-family: var(--font-ipa); }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* Highlighted vocabulary words inside reading stories */
     .story-vocab-hit {
       background: linear-gradient(180deg, transparent 58%, rgba(251, 191, 36, 0.35) 58%);
       border-bottom: 2px dotted #d97706;
@@ -61,7 +59,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-up {
-      animation: fadeSlideUp 0.22s ease-out forwards;
+      animation: fadeSlideUp 0.2s ease-out forwards;
     }
 
     @media print {
@@ -72,41 +70,34 @@
 </head>
 <body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-sky-50/35 to-indigo-50/40 text-slate-900">
 
-  <!-- Vibrant Top Studio Header -->
+  <!-- Top Studio Header -->
   <header id="studioHeader" class="sticky top-0 z-40 text-white shadow-md transition-colors duration-300 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-      <!-- Left: Brand + Mobile Drawer Toggle -->
       <div class="flex items-center gap-2.5">
         <button id="menuToggleBtn" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white cursor-pointer transition" title="បើកបញ្ជីមេរៀន">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
-        <div class="w-10 h-10 rounded-xl bg-white text-blue-700 flex items-center justify-center text-xl font-extrabold shadow-sm shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-white text-blue-700 flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0">
           📖
         </div>
         <div>
-          <h1 class="font-en font-extrabold text-sm sm:text-base md:text-lg leading-tight tracking-tight">
-            Reading Starter Series
+          <h1 class="font-en font-extrabold text-sm sm:text-base leading-tight tracking-tight">
+            Reading Starter Series (Step-by-Step)
           </h1>
           <p class="text-[11px] text-white/90 font-medium">
-            សៀវភៅអំណាន ១–៣ (60 Units) · មាន IPA · សំឡេង US/UK · រូបភាពអត្ថបទ
+            សៀវភៅ ១–៣ (60 Units) · IPA · សំឡេង US/UK · រូបភាពអត្ថបទ
           </p>
         </div>
       </div>
 
-      <!-- Center: Book 1 / Book 2 / Book 3 Switcher -->
+      <!-- Book Switcher -->
       <div class="flex items-center gap-1 bg-black/20 p-1 rounded-xl border border-white/20">
-        <button id="btn-book-1" onclick="switchBook(1)" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en bg-white text-blue-700 shadow-xs">
-          Book 1
-        </button>
-        <button id="btn-book-2" onclick="switchBook(2)" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en text-white/90 hover:bg-white/15">
-          Book 2
-        </button>
-        <button id="btn-book-3" onclick="switchBook(3)" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en text-white/90 hover:bg-white/15">
-          Book 3
-        </button>
+        <button id="btn-book-1" onclick="switchBook(1)" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en bg-white text-blue-700 shadow-xs">Book 1</button>
+        <button id="btn-book-2" onclick="switchBook(2)" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en text-white/90 hover:bg-white/15">Book 2</button>
+        <button id="btn-book-3" onclick="switchBook(3)" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en text-white/90 hover:bg-white/15">Book 3</button>
       </div>
 
-      <!-- Right: Voice Accent, Speed, Khmer Toggle & Progress -->
+      <!-- Voice, Speed, Khmer & Progress -->
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
         <div class="inline-flex items-center bg-black/20 p-0.5 rounded-xl border border-white/20 text-xs font-bold">
           <button id="headerAccUs" onclick="setDefaultAccent('en-US')" class="px-2.5 py-1 rounded-lg bg-white text-blue-700 shadow-xs cursor-pointer transition">🇺🇸 US</button>
@@ -114,9 +105,9 @@
         </div>
 
         <select id="speedSelect" onchange="setSpeed(this.value)" class="bg-black/20 border border-white/20 text-white rounded-xl px-2.5 py-1.5 text-xs font-bold focus:outline-none cursor-pointer">
-          <option value="0.95" class="text-slate-900">🔊 1.0x ធម្មតា</option>
-          <option value="0.80" class="text-slate-900">🚶 0.8x មធ្យម</option>
-          <option value="0.62" class="text-slate-900">🐢 0.6x យឺតច្បាស់</option>
+          <option value="0.95" class="text-slate-900">🔊 1.0x</option>
+          <option value="0.80" class="text-slate-900">🚶 0.8x</option>
+          <option value="0.62" class="text-slate-900">🐢 0.6x</option>
         </select>
 
         <button id="toggleKhmerBtn" onclick="toggleKhmerDisplay()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold cursor-pointer transition">
@@ -125,7 +116,7 @@
 
         <div class="hidden md:flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-xl border border-white/20 text-xs font-bold">
           <span>🏆</span>
-          <span>វឌ្ឍនភាព៖ <strong id="overallProgressText">0%</strong></span>
+          <strong id="overallProgressText">0%</strong>
         </div>
 
         <button id="standaloneBackBtn" onclick="goBackToSelfDev()" class="px-2.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold cursor-pointer shadow-xs transition">
@@ -138,18 +129,15 @@
   <!-- Main Workspace -->
   <div class="flex-1 flex max-w-7xl w-full mx-auto relative">
 
-    <!-- Sidebar: 20 Units per Book -->
-    <aside id="unitSidebar" class="fixed inset-y-0 left-0 transform -translate-x-full lg:relative lg:translate-x-0 transition-transform duration-200 ease-in-out z-30 w-72 bg-white/95 backdrop-blur border-r border-slate-200 flex flex-col h-screen lg:h-[calc(100vh-64px)] lg:sticky lg:top-[64px] shrink-0 no-print">
-      <div class="p-4 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-sky-50/60 flex items-center justify-between gap-2">
+    <!-- Sidebar: 20 Units -->
+    <aside id="unitSidebar" class="fixed inset-y-0 left-0 transform -translate-x-full lg:relative lg:translate-x-0 transition-transform duration-200 ease-in-out z-30 w-72 bg-white/95 backdrop-blur border-r border-slate-200 flex flex-col h-screen lg:h-[calc(100vh-58px)] lg:sticky lg:top-[58px] shrink-0 no-print">
+      <div class="p-3.5 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-sky-50/60 flex items-center justify-between gap-2">
         <div>
           <h2 id="sidebarBookTitle" class="font-en font-extrabold text-slate-800 text-sm tracking-tight">Reading Starter 1</h2>
           <p id="sidebarBookSub" class="text-[11px] text-slate-500 font-semibold mt-0.5">២០ មេរៀន · កម្រិតដំបូង</p>
         </div>
-        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 cursor-pointer">
-          ✕
-        </button>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 cursor-pointer">✕</button>
       </div>
-      <!-- Quick Unit Search -->
       <div class="p-2.5 border-b border-slate-100">
         <input id="unitFilterInput" type="text" oninput="renderSidebar()" placeholder="🔍 ស្វែងរក Unit ឬពាក្យ..." class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500" />
       </div>
@@ -159,107 +147,83 @@
     <!-- Mobile Overlay -->
     <div id="sidebarOverlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/45 z-20 hidden lg:hidden"></div>
 
-    <!-- Main Content Column -->
-    <main class="flex-1 p-3 sm:p-5 lg:p-7 space-y-5 overflow-x-hidden">
+    <!-- Main Step-by-Step Column -->
+    <main class="flex-1 p-3 sm:p-5 lg:p-6 space-y-4 overflow-x-hidden">
 
-      <!-- Vibrant Illustrated Unit Hero Banner -->
-      <section id="unitHeroCard" class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <!-- Left: Unit Info + Controls -->
-          <div class="lg:col-span-7 p-4 sm:p-6 flex flex-col justify-between gap-4">
-            <div class="space-y-2">
-              <div class="flex items-center gap-2 text-xs font-bold text-slate-500 flex-wrap">
-                <span id="unitBookLabel" class="text-blue-700 font-en uppercase tracking-wide">Book 1</span>
-                <span>·</span>
-                <span id="unitNumLabel" class="font-en uppercase tracking-wide text-indigo-700">Unit 1</span>
-                <span>·</span>
-                <span id="unitWordCountLabel">6 ពាក្យគន្លឹះ (IPA US/UK)</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <div id="unitEmojiBox" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 border border-sky-200/80 flex items-center justify-center text-2xl shrink-0 shadow-2xs">
-                  🐍
-                </div>
-                <div>
-                  <h2 id="unitTitleEn" class="font-en text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight">
-                    Mark's New Pet
-                  </h2>
-                  <p id="unitTitleKh" class="text-sm sm:text-base font-bold text-emerald-700 mt-0.5">
-                    សត្វចិញ្ចឹមថ្មីរបស់ Mark
-                  </p>
-                </div>
-              </div>
+      <!-- Compact Unit Header + Step Progress Bar -->
+      <section class="rounded-2xl bg-white border border-slate-200 shadow-2xs p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="unitEmojiBox" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 border border-sky-200/80 flex items-center justify-center text-2xl shrink-0">
+              🐍
             </div>
-
-            <!-- Action Row -->
-            <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-100">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button onclick="speakCurrentStory('en-US')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer transition shadow-2xs inline-flex items-center gap-1.5">
-                  <span>🇺🇸</span>
-                  <span>ស្តាប់អត្ថបទ (US)</span>
-                </button>
-                <button onclick="speakCurrentStory('en-GB')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition shadow-2xs inline-flex items-center gap-1.5">
-                  <span>🇬🇧</span>
-                  <span>ស្តាប់អត្ថបទ (UK)</span>
-                </button>
-                <button onclick="stopSpeech()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer transition">
-                  ⏹️ ឈប់
-                </button>
+            <div>
+              <div class="flex items-center gap-2 text-xs font-bold text-slate-500 flex-wrap">
+                <span id="unitBookLabel" class="text-blue-700 font-en uppercase">Book 1</span>
+                <span>·</span>
+                <span id="unitNumLabel" class="font-en uppercase text-indigo-700">Unit 1</span>
+                <span>·</span>
+                <span id="stepStatusLabel" class="text-emerald-700">ជំហានទី ១ នៃ ៦</span>
               </div>
-
-              <button id="markCompleteBtn" onclick="toggleUnitComplete()" class="px-3.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100">
-                <span>○</span>
-                <span>សម្គាល់ថារៀនចប់</span>
-              </button>
+              <h2 id="unitTitleEn" class="font-en text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight mt-0.5">
+                Mark's New Pet
+              </h2>
+              <p id="unitTitleKh" class="text-xs sm:text-sm font-bold text-emerald-700">
+                សត្វចិញ្ចឹមថ្មីរបស់ Mark
+              </p>
             </div>
           </div>
 
-          <!-- Right: Storybook Artwork Preview -->
-          <div class="lg:col-span-5 relative min-h-[190px] sm:min-h-[220px] bg-slate-100 overflow-hidden">
-            <img id="heroStoryImage" src="/src/assets/images/story_pets_nature_1796048363218.jpg" alt="Story Illustration" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/75 via-slate-900/35 to-transparent p-3.5 text-white flex items-end justify-between gap-2">
-              <div>
-                <div class="text-[11px] font-bold text-amber-300">រូបភាពអំណានប្រចាំមេរៀន</div>
-                <div id="heroCaptionTitle" class="font-en text-xs sm:text-sm font-extrabold leading-snug">Illustrated Story Scene</div>
-              </div>
-              <span id="heroSceneEmoji" class="text-2xl drop-shadow">🐍</span>
-            </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="markCompleteBtn" onclick="toggleUnitComplete()" class="px-3.5 py-2 rounded-xl border text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100">
+              <span>○</span>
+              <span>សម្គាល់ថារៀនចប់</span>
+            </button>
           </div>
         </div>
 
-        <!-- 5 Learning Stage Tabs -->
-        <nav class="grid grid-cols-2 sm:grid-cols-5 border-t border-slate-200 bg-slate-50/70 no-print" aria-label="ផ្នែកទាំង ៥ នៃមេរៀន">
-          <button onclick="switchTab('prereading')" id="tab-prereading" class="stage-tab py-3 px-3 text-xs font-extrabold text-center border-b-2 transition cursor-pointer">
-            ១. ត្រៀមអាន & ពាក្យ (IPA)
-          </button>
-          <button onclick="switchTab('reading')" id="tab-reading" class="stage-tab py-3 px-3 text-xs font-extrabold text-center border-b-2 transition cursor-pointer">
-            ២. អត្ថបទ & រូបភាព
-          </button>
-          <button onclick="switchTab('exercises')" id="tab-exercises" class="stage-tab py-3 px-3 text-xs font-extrabold text-center border-b-2 transition cursor-pointer">
-            ៣. លំហាត់អនុវត្ត
-          </button>
-          <button onclick="switchTab('listening')" id="tab-listening" class="stage-tab py-3 px-3 text-xs font-extrabold text-center border-b-2 transition cursor-pointer">
-            ៤. ស្តាប់ & និយាយ
-          </button>
-          <button onclick="switchTab('review')" id="tab-review" class="stage-tab py-3 px-3 text-xs font-extrabold text-center border-b-2 transition cursor-pointer col-span-2 sm:col-span-1">
-            ៥. សរសេរ & រំលឹកពាក្យ
-          </button>
-        </nav>
+        <!-- 6-Step Stepper Navigation -->
+        <div class="space-y-2 pt-3 border-t border-slate-100 no-print">
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div id="stepProgressBar" class="h-full bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 rounded-full transition-all duration-300" style="width: 16%"></div>
+          </div>
+          <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5" aria-label="ជំហានសិក្សាទាំង ៦">
+            <button onclick="goToStep(1)" id="step-btn-1" class="step-pill p-2 rounded-xl border text-left transition cursor-pointer"></button>
+            <button onclick="goToStep(2)" id="step-btn-2" class="step-pill p-2 rounded-xl border text-left transition cursor-pointer"></button>
+            <button onclick="goToStep(3)" id="step-btn-3" class="step-pill p-2 rounded-xl border text-left transition cursor-pointer"></button>
+            <button onclick="goToStep(4)" id="step-btn-4" class="step-pill p-2 rounded-xl border text-left transition cursor-pointer"></button>
+            <button onclick="goToStep(5)" id="step-btn-5" class="step-pill p-2 rounded-xl border text-left transition cursor-pointer"></button>
+            <button onclick="goToStep(6)" id="step-btn-6" class="step-pill p-2 rounded-xl border text-left transition cursor-pointer"></button>
+          </nav>
+        </div>
       </section>
 
-      <!-- Dynamic Stage Content Container -->
-      <div id="tabContent" class="space-y-5 animate-fade-up"></div>
+      <!-- Focused Single Step Panel -->
+      <div id="stepStageContainer" class="animate-fade-up"></div>
 
-      <!-- Bottom Unit Pagination -->
-      <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3 no-print">
-        <button id="prevUnitBtn" onclick="navigateUnit(-1)" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed shadow-2xs transition">
-          ← មេរៀនមុន
-        </button>
-        <div id="pageIndicator" class="text-xs font-bold text-slate-500 text-center">
-          Book 1 · Unit 1 / 20
+      <!-- Step-by-Step Footer Navigation -->
+      <div class="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 flex items-center justify-between gap-2 flex-wrap no-print shadow-2xs">
+        <div class="flex items-center gap-2">
+          <button id="prevUnitBtn" onclick="navigateUnit(-1)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            ⏮️ Unit មុន
+          </button>
+          <button id="prevStepBtn" onclick="stepMove(-1)" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            ← ផ្ទាំងមុន
+          </button>
         </div>
-        <button id="nextUnitBtn" onclick="navigateUnit(1)" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed shadow-xs transition">
-          មេរៀនបន្ទាប់ →
-        </button>
+
+        <div id="pageIndicator" class="text-xs font-bold text-slate-500 text-center">
+          Book 1 · Unit 1 · Step 1 / 6
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="nextStepBtn" onclick="stepMove(1)" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold cursor-pointer shadow-xs">
+            ផ្ទាំងបន្ទាប់ →
+          </button>
+          <button id="nextUnitBtn" onclick="navigateUnit(1)" class="px-3 py-2 rounded-xl bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 text-indigo-700 text-xs font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            Unit បន្ទាប់ ⏭️
+          </button>
+        </div>
       </div>
     </main>
   </div>
@@ -274,32 +238,35 @@
     const CURRICULUM = window.READING_CURRICULUM || { 1: [], 2: [], 3: [] };
     const IPA_MAP = window.READING_IPA_MAP || {};
     const UNIT_MEDIA = window.READING_UNIT_MEDIA || {};
-    const STORAGE_KEY = "reading_starter_pro_v2";
+    const STORAGE_KEY = "reading_starter_pro_v3_step";
+
+    const STEPS_META = [
+      { id: 1, title: "១. ត្រៀមអាន", sub: "រូបភាព & សំណួរ" },
+      { id: 2, title: "២. ពាក្យគន្លឹះ IPA", sub: "ម្តង ១ ពាក្យ (US/UK)" },
+      { id: 3, title: "៣. អត្ថបទអាន", sub: "សាច់រឿង & ឃ្លា" },
+      { id: 4, title: "៤. លំហាត់អនុវត្ត", sub: "សំណួរម្តង ១ ផ្ទាំង" },
+      { id: 5, title: "៥. ស្តាប់ & និយាយ", sub: "សន្ទនា US/UK" },
+      { id: 6, title: "៦. សរសេរ & រំលឹក", sub: "សំណេរ & តេស្តពាក្យ" }
+    ];
 
     const BOOK_STYLES = {
       1: {
         name: "Reading Starter 1",
         sub: "២០ មេរៀន · កម្រិតដំបូង (Foundation)",
         header: "from-sky-600 via-blue-600 to-indigo-600",
-        accentText: "text-blue-700",
-        accentBg: "bg-blue-600 hover:bg-blue-700",
-        softBg: "bg-sky-50/70 border-sky-200"
+        accentText: "text-blue-700"
       },
       2: {
         name: "Reading Starter 2",
         sub: "២០ មេរៀន · កម្រិតកណ្តាល (Explorer)",
         header: "from-emerald-600 via-teal-600 to-cyan-600",
-        accentText: "text-emerald-700",
-        accentBg: "bg-emerald-600 hover:bg-emerald-700",
-        softBg: "bg-emerald-50/70 border-emerald-200"
+        accentText: "text-emerald-700"
       },
       3: {
         name: "Reading Starter 3",
         sub: "២០ មេរៀន · កម្រិតឈានមុខ (Storyteller)",
         header: "from-violet-600 via-purple-600 to-rose-600",
-        accentText: "text-violet-700",
-        accentBg: "bg-violet-600 hover:bg-violet-700",
-        softBg: "bg-violet-50/70 border-violet-200"
+        accentText: "text-violet-700"
       }
     };
 
@@ -317,7 +284,16 @@
     let state = {
       currentBook: 1,
       currentUnitIndex: 0,
-      currentTab: "prereading",
+      currentStep: 1,
+      vocabStepIdx: 0,
+      vocabViewAll: false,
+      readingParaIdx: 0,
+      readingViewAll: false,
+      exQuestionIdx: 0,
+      exViewAll: false,
+      listenStepPart: "listening", // 'listening' | 'speaking'
+      reviewPart: "writing", // 'writing' | 'review'
+      vrQuestionIdx: 0,
       showKhmer: true,
       defaultAccent: "en-US",
       speed: 0.95,
@@ -340,10 +316,7 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
-        }
+        if (raw) state = { ...state, ...JSON.parse(raw) };
       } catch (e) {}
     }
 
@@ -366,7 +339,7 @@
       window.__rsToastTimer = setTimeout(() => {
         box.classList.add("hidden");
         box.classList.remove("flex");
-      }, 2500);
+      }, 2400);
     }
 
     function pickBestVoice(accent) {
@@ -374,10 +347,7 @@
       const target = accent === "en-GB" ? "en-GB" : "en-US";
       const exactMatches = cachedVoices.filter(v => (v.lang || "").replace("_", "-").toLowerCase() === target.toLowerCase());
       if (exactMatches.length) {
-        return (
-          exactMatches.find(v => /natural|google|samantha|daniel|serena|kate|alex|aria|libby/i.test(v.name)) ||
-          exactMatches[0]
-        );
+        return exactMatches.find(v => /natural|google|samantha|daniel|serena|kate|alex|aria|libby/i.test(v.name)) || exactMatches[0];
       }
       const prefixMatches = cachedVoices.filter(v => (v.lang || "").toLowerCase().startsWith(target.slice(0, 2).toLowerCase()));
       if (accent === "en-GB") {
@@ -405,15 +375,11 @@
         window.speechSynthesis.speak(utter);
         const flag = accent === "en-GB" ? "🇬🇧 UK" : "🇺🇸 US";
         showToast(`កំពុងអាន (${flag})...`, accent === "en-GB" ? "🇬🇧" : "🇺🇸");
-      } catch (e) {
-        showToast("មិនអាចបើកសំឡេងបានទេ", "⚠️");
-      }
+      } catch (e) {}
     }
 
     function stopSpeech() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       showToast("បានផ្អាកសំឡេង", "⏹️");
     }
 
@@ -422,7 +388,6 @@
       const lower = clean.toLowerCase();
       if (IPA_MAP[clean]) return IPA_MAP[clean];
       if (IPA_MAP[lower]) return IPA_MAP[lower];
-      // Word-by-word lookup for multi-word phrases
       const parts = lower.replace(/[.!?,"']/g, "").split(/\s+/).filter(Boolean);
       const found = parts.map(p => IPA_MAP[p]?.us?.replace(/\//g, "")).filter(Boolean);
       if (found.length === parts.length && found.length > 0) {
@@ -433,19 +398,11 @@
     }
 
     function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function escapeJs(str) {
-      return String(str || "")
-        .replace(/\\/g, "\\\\")
-        .replace(/'/g, "\\'")
-        .replace(/"/g, '\\"')
-        .replace(/\n/g, " ");
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, '\\"').replace(/\n/g, " ");
     }
 
     function getCurrentUnit() {
@@ -454,46 +411,33 @@
     }
 
     function getUnitMedia(bookId, unitId) {
-      const key = `${bookId}-${unitId}`;
-      return UNIT_MEDIA[key] || {
+      return UNIT_MEDIA[`${bookId}-${unitId}`] || {
         img: "/src/assets/images/story_school_hobbies_1796048365267.jpg",
         theme: "indigo",
         motif: "school"
       };
     }
 
-    function buildThemedSvgIllustration(unit, media) {
-      const paletteMap = {
-        emerald: { bg1: "#ecfdf5", bg2: "#d1fae5", accent: "#059669", soft: "#a7f3d0" },
-        sky: { bg1: "#f0f9ff", bg2: "#bae6fd", accent: "#0284c7", soft: "#7dd3fc" },
-        amber: { bg1: "#fffbeb", bg2: "#fde68a", accent: "#d97706", soft: "#fcd34d" },
-        violet: { bg1: "#f5f3ff", bg2: "#ddd6fe", accent: "#7c3aed", soft: "#c4b5fd" },
-        rose: { bg1: "#fff1f2", bg2: "#fecdd3", accent: "#e11d48", soft: "#fda4af" },
-        indigo: { bg1: "#eef2ff", bg2: "#c7d2fe", accent: "#4f46e5", soft: "#a5b4fc" },
-        teal: { bg1: "#f0fdfa", bg2: "#99f6e4", accent: "#0d9488", soft: "#5eead4" },
-        coral: { bg1: "#fff7ed", bg2: "#fed7aa", accent: "#ea580c", soft: "#fdba74" }
-      };
-      const pal = paletteMap[media.theme] || paletteMap.indigo;
-      return `
-        <svg viewBox="0 0 240 120" class="w-full h-24 rounded-xl border border-slate-200/80 shadow-2xs" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(unit.title)}">
-          <defs>
-            <linearGradient id="svgGrad-${unit.id}" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${pal.bg1}"/>
-              <stop offset="100%" stop-color="${pal.bg2}"/>
-            </linearGradient>
-          </defs>
-          <rect width="240" height="120" rx="12" fill="url(#svgGrad-${unit.id})"/>
-          <circle cx="205" cy="24" r="24" fill="${pal.soft}" opacity="0.55"/>
-          <circle cx="34" cy="96" r="28" fill="${pal.soft}" opacity="0.45"/>
-          <path d="M0 95 Q60 72 120 92 T240 84 L240 120 L0 120 Z" fill="${pal.accent}" opacity="0.14"/>
-          <rect x="16" y="18" width="52" height="52" rx="14" fill="#ffffff" stroke="${pal.soft}" stroke-width="2"/>
-          <text x="42" y="53" text-anchor="middle" font-size="28">${unit.icon || "📖"}</text>
-          <text x="82" y="38" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" fill="${pal.accent}">BOOK ${state.currentBook} · UNIT ${unit.id}</text>
-          <text x="82" y="56" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#0f172a">${escapeHtml(unit.title.length > 22 ? unit.title.slice(0, 21) + "…" : unit.title)}</text>
-          <text x="82" y="75" font-family="Kantumruy Pro, sans-serif" font-weight="600" font-size="10.5" fill="#475569">${escapeHtml((unit.khTitle || "").length > 24 ? unit.khTitle.slice(0, 23) + "…" : (unit.khTitle || ""))}</text>
-        </svg>
-      `;
+    function highlightVocabInParagraph(text, vocabList) {
+      let safe = escapeHtml(text);
+      const words = (vocabList || []).map(v => v.word).filter(Boolean).sort((a, b) => b.length - a.length);
+      words.forEach(w => {
+        const escapedWord = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(`\\b(${escapedWord}(?:s|es|ed|ing)?)\\b`, "gi");
+        safe = safe.replace(regex, (m) => {
+          const ipa = getIpaForWord(w);
+          const titleTip = ipa ? `${w} · US ${ipa.us} · UK ${ipa.uk}` : w;
+          return `<span class="story-vocab-hit" title="${escapeHtml(titleTip)}" onclick="speakVocabPopup('${escapeJs(w)}')">${m}</span>`;
+        });
+      });
+      return safe;
     }
+
+    window.speakVocabPopup = function(word) {
+      const ipa = getIpaForWord(word);
+      speakText(word, state.defaultAccent);
+      if (ipa) showToast(`${word} · US ${ipa.us} · UK ${ipa.uk}`, "🗣️");
+    };
 
     function setDefaultAccent(acc) {
       state.defaultAccent = acc;
@@ -516,31 +460,25 @@
     }
 
     function updateTopControlsUI() {
-      const usBtn = document.getElementById("headerAccUs");
-      const ukBtn = document.getElementById("headerAccUk");
       const bookStyle = BOOK_STYLES[state.currentBook] || BOOK_STYLES[1];
       const header = document.getElementById("studioHeader");
-      if (header) {
-        header.className = `sticky top-0 z-40 text-white shadow-md transition-colors duration-300 bg-gradient-to-r ${bookStyle.header} no-print`;
-      }
+      if (header) header.className = `sticky top-0 z-40 text-white shadow-md transition-colors duration-300 bg-gradient-to-r ${bookStyle.header} no-print`;
+
+      const usBtn = document.getElementById("headerAccUs");
+      const ukBtn = document.getElementById("headerAccUk");
       if (usBtn && ukBtn) {
-        if (state.defaultAccent === "en-US") {
-          usBtn.className = `px-2.5 py-1 rounded-lg bg-white ${bookStyle.accentText} shadow-xs cursor-pointer transition`;
-          ukBtn.className = "px-2.5 py-1 rounded-lg text-white/90 hover:bg-white/15 cursor-pointer transition";
-        } else {
-          ukBtn.className = `px-2.5 py-1 rounded-lg bg-white ${bookStyle.accentText} shadow-xs cursor-pointer transition`;
-          usBtn.className = "px-2.5 py-1 rounded-lg text-white/90 hover:bg-white/15 cursor-pointer transition";
-        }
+        usBtn.className = state.defaultAccent === "en-US" ? `px-2.5 py-1 rounded-lg bg-white ${bookStyle.accentText} shadow-xs cursor-pointer transition` : "px-2.5 py-1 rounded-lg text-white/90 hover:bg-white/15 cursor-pointer transition";
+        ukBtn.className = state.defaultAccent === "en-GB" ? `px-2.5 py-1 rounded-lg bg-white ${bookStyle.accentText} shadow-xs cursor-pointer transition` : "px-2.5 py-1 rounded-lg text-white/90 hover:bg-white/15 cursor-pointer transition";
       }
+
       [1, 2, 3].forEach(num => {
         const b = document.getElementById(`btn-book-${num}`);
         if (!b) return;
-        if (num === state.currentBook) {
-          b.className = `px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en bg-white ${BOOK_STYLES[num].accentText} shadow-xs`;
-        } else {
-          b.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en text-white/90 hover:bg-white/15";
-        }
+        b.className = num === state.currentBook
+          ? `px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en bg-white ${BOOK_STYLES[num].accentText} shadow-xs`
+          : "px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en text-white/90 hover:bg-white/15";
       });
+
       const speedEl = document.getElementById("speedSelect");
       if (speedEl) speedEl.value = String(state.speed);
       const khLbl = document.getElementById("khmerToggleLabel");
@@ -548,37 +486,79 @@
 
       const params = new URLSearchParams(window.location.search);
       const backBtn = document.getElementById("standaloneBackBtn");
-      if (backBtn && params.get("embed") === "1") {
-        backBtn.style.display = "none";
-      }
+      if (backBtn && params.get("embed") === "1") backBtn.style.display = "none";
     }
 
     function switchBook(bookNum) {
       state.currentBook = bookNum;
       state.currentUnitIndex = 0;
+      resetUnitSubSteps();
       saveState();
-      updateTopControlsUI();
       renderUnit();
       showToast(`បានប្តូរទៅ ${BOOK_STYLES[bookNum].name}`, "📚");
     }
 
-    function switchTab(tabId) {
-      state.currentTab = tabId;
-      saveState();
-      updateStageTabsUI();
-      renderTabContent();
+    function resetUnitSubSteps() {
+      state.currentStep = 1;
+      state.vocabStepIdx = 0;
+      state.readingParaIdx = 0;
+      state.exQuestionIdx = 0;
+      state.vrQuestionIdx = 0;
+      state.listenStepPart = "listening";
+      state.reviewPart = "writing";
     }
 
-    function updateStageTabsUI() {
-      const bookStyle = BOOK_STYLES[state.currentBook] || BOOK_STYLES[1];
-      document.querySelectorAll(".stage-tab").forEach(btn => {
-        const id = btn.id.replace("tab-", "");
-        if (id === state.currentTab) {
-          btn.className = `stage-tab py-3 px-3 text-xs font-extrabold text-center border-b-2 border-blue-600 bg-white ${bookStyle.accentText} transition cursor-pointer` + (id === "review" ? " col-span-2 sm:col-span-1" : "");
-        } else {
-          btn.className = "stage-tab py-3 px-3 text-xs font-bold text-center border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-white/60 transition cursor-pointer" + (id === "review" ? " col-span-2 sm:col-span-1" : "");
-        }
-      });
+    function goToStep(stepNum) {
+      state.currentStep = Math.max(1, Math.min(6, stepNum));
+      saveState();
+      renderUnit();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepMove(delta) {
+      const next = state.currentStep + delta;
+      if (next >= 1 && next <= 6) {
+        goToStep(next);
+      } else if (next > 6) {
+        navigateUnit(1);
+      }
+    }
+
+    function selectUnit(idx) {
+      state.currentUnitIndex = idx;
+      resetUnitSubSteps();
+      saveState();
+      renderUnit();
+      toggleMobileSidebar(false);
+    }
+
+    function navigateUnit(delta) {
+      const list = CURRICULUM[state.currentBook] || [];
+      const nextIdx = state.currentUnitIndex + delta;
+      if (nextIdx >= 0 && nextIdx < list.length) {
+        state.currentUnitIndex = nextIdx;
+        resetUnitSubSteps();
+        saveState();
+        renderUnit();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function toggleUnitComplete() {
+      const unit = getCurrentUnit();
+      if (!unit) return;
+      const key = `${state.currentBook}-${unit.id}`;
+      const set = new Set(state.completedUnits || []);
+      if (set.has(key)) {
+        set.delete(key);
+        showToast(`បានដកការសម្គាល់ចេញពី Unit ${unit.id}`, "ℹ️");
+      } else {
+        set.add(key);
+        showToast(`អបអរសាទរ! អ្នកបានរៀនចប់ Unit ${unit.id}`, "🏆");
+      }
+      state.completedUnits = [...set];
+      saveState();
+      renderUnit();
     }
 
     function renderSidebar() {
@@ -606,13 +586,11 @@
         const isActive = idx === state.currentUnitIndex;
         const isDone = completedSet.has(`${state.currentBook}-${unit.id}`);
         html += `
-          <button onclick="selectUnit(${idx})" class="w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 transition cursor-pointer ${
-            isActive
-              ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-xs"
-              : "text-slate-700 hover:bg-slate-100"
+          <button onclick="selectUnit(${idx})" class="w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-2 transition cursor-pointer ${
+            isActive ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-xs" : "text-slate-700 hover:bg-slate-100"
           }">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="text-lg shrink-0">${unit.icon}</span>
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-base shrink-0">${unit.icon}</span>
               <div class="min-w-0">
                 <div class="text-xs font-extrabold font-en truncate ${isActive ? "text-white" : "text-slate-900"}">
                   <span class="${isActive ? "text-sky-200" : "text-slate-400"} mr-1">U${unit.id}</span>${escapeHtml(unit.title)}
@@ -626,10 +604,6 @@
       });
 
       container.innerHTML = html || `<div class="p-4 text-center text-xs text-slate-400">រកមិនឃើញមេរៀនទេ</div>`;
-      updateOverallProgress();
-    }
-
-    function updateOverallProgress() {
       const total = (CURRICULUM[1]?.length || 0) + (CURRICULUM[2]?.length || 0) + (CURRICULUM[3]?.length || 0);
       const done = (state.completedUnits || []).length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
@@ -637,50 +611,38 @@
       if (el) el.textContent = `${pct}% (${done}/${total})`;
     }
 
-    function selectUnit(idx) {
-      state.currentUnitIndex = idx;
-      saveState();
-      renderUnit();
-      toggleMobileSidebar(false);
-    }
+    function renderStepPills() {
+      const bar = document.getElementById("stepProgressBar");
+      if (bar) bar.style.width = `${Math.round((state.currentStep / 6) * 100)}%`;
 
-    function navigateUnit(delta) {
-      const list = CURRICULUM[state.currentBook] || [];
-      const nextIdx = state.currentUnitIndex + delta;
-      if (nextIdx >= 0 && nextIdx < list.length) {
-        state.currentUnitIndex = nextIdx;
-        saveState();
-        renderUnit();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
-
-    function toggleUnitComplete() {
-      const unit = getCurrentUnit();
-      if (!unit) return;
-      const key = `${state.currentBook}-${unit.id}`;
-      const set = new Set(state.completedUnits || []);
-      if (set.has(key)) {
-        set.delete(key);
-        showToast(`បានដកការសម្គាល់ចេញពី Unit ${unit.id}`, "ℹ️");
-      } else {
-        set.add(key);
-        showToast(`អបអរសាទរ! អ្នកបានរៀនចប់ Unit ${unit.id}`, "🏆");
-      }
-      state.completedUnits = [...set];
-      saveState();
-      renderUnit();
+      STEPS_META.forEach(s => {
+        const btn = document.getElementById(`step-btn-${s.id}`);
+        if (!btn) return;
+        const isCurrent = s.id === state.currentStep;
+        const isPast = s.id < state.currentStep;
+        btn.className = isCurrent
+          ? "step-pill p-2 rounded-xl border border-blue-600 bg-gradient-to-br from-blue-600 to-indigo-600 text-white text-left transition cursor-pointer shadow-xs"
+          : isPast
+            ? "step-pill p-2 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-900 text-left transition cursor-pointer hover:bg-emerald-100/70"
+            : "step-pill p-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-left transition cursor-pointer hover:bg-slate-100";
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-extrabold truncate">${s.title}</span>
+            <span class="text-[10px] font-bold">${isPast ? "✓" : isCurrent ? "●" : ""}</span>
+          </div>
+          <div class="text-[10px] ${isCurrent ? "text-white/85" : "opacity-75"} truncate mt-0.5">${s.sub}</div>
+        `;
+      });
     }
 
     function renderUnit() {
       const list = CURRICULUM[state.currentBook] || [];
       const unit = getCurrentUnit();
       if (!unit) return;
-      const media = getUnitMedia(state.currentBook, unit.id);
 
       document.getElementById("unitBookLabel").textContent = `Book ${state.currentBook}`;
       document.getElementById("unitNumLabel").textContent = `Unit ${unit.id}`;
-      document.getElementById("unitWordCountLabel").textContent = `${(unit.vocab || []).length} ពាក្យ (IPA US/UK)`;
+      document.getElementById("stepStatusLabel").textContent = `ជំហានទី ${state.currentStep} នៃ ៦`;
       document.getElementById("unitEmojiBox").textContent = unit.icon || "📖";
       document.getElementById("unitTitleEn").textContent = unit.title;
 
@@ -688,118 +650,34 @@
       khTitleEl.textContent = unit.khTitle || "";
       khTitleEl.style.display = state.showKhmer ? "block" : "none";
 
-      const heroImg = document.getElementById("heroStoryImage");
-      heroImg.src = media.img;
-      heroImg.alt = unit.title;
-      document.getElementById("heroCaptionTitle").textContent = unit.title;
-      document.getElementById("heroSceneEmoji").textContent = unit.icon || "📖";
-
-      const completeKey = `${state.currentBook}-${unit.id}`;
-      const isDone = (state.completedUnits || []).includes(completeKey);
+      const isDone = (state.completedUnits || []).includes(`${state.currentBook}-${unit.id}`);
       const compBtn = document.getElementById("markCompleteBtn");
       if (isDone) {
-        compBtn.className = "px-3.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 bg-emerald-600 border-emerald-600 text-white shadow-2xs";
+        compBtn.className = "px-3.5 py-2 rounded-xl border text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 bg-emerald-600 border-emerald-600 text-white shadow-2xs";
         compBtn.innerHTML = "<span>✓</span><span>រៀនចប់ហើយ</span>";
       } else {
-        compBtn.className = "px-3.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100";
+        compBtn.className = "px-3.5 py-2 rounded-xl border text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100";
         compBtn.innerHTML = "<span>○</span><span>សម្គាល់ថារៀនចប់</span>";
       }
 
-      document.getElementById("pageIndicator").textContent = `Book ${state.currentBook} · Unit ${unit.id} / ${list.length}`;
+      document.getElementById("pageIndicator").textContent = `Book ${state.currentBook} · Unit ${unit.id}/${list.length} · Step ${state.currentStep}/6`;
       document.getElementById("prevUnitBtn").disabled = state.currentUnitIndex <= 0;
       document.getElementById("nextUnitBtn").disabled = state.currentUnitIndex >= list.length - 1;
+      document.getElementById("prevStepBtn").disabled = state.currentStep <= 1;
+
+      const nextStepBtn = document.getElementById("nextStepBtn");
+      if (state.currentStep < 6) {
+        nextStepBtn.textContent = "ផ្ទាំងបន្ទាប់ →";
+        nextStepBtn.disabled = false;
+      } else {
+        nextStepBtn.textContent = state.currentUnitIndex < list.length - 1 ? "ទៅ Unit បន្ទាប់ →" : "បញ្ចប់សៀវភៅ ✓";
+        nextStepBtn.disabled = state.currentUnitIndex >= list.length - 1;
+      }
 
       updateTopControlsUI();
-      updateStageTabsUI();
+      renderStepPills();
       renderSidebar();
-      renderTabContent();
-    }
-
-    function speakCurrentStory(accent) {
-      const unit = getCurrentUnit();
-      if (!unit || !unit.reading) return;
-      const text = (unit.reading.paragraphs || []).map(p => p.en).join(" ");
-      speakText(text, accent);
-    }
-
-    function highlightVocabInParagraph(text, vocabList) {
-      let safe = escapeHtml(text);
-      const words = (vocabList || []).map(v => v.word).filter(Boolean);
-      words.sort((a, b) => b.length - a.length);
-      words.forEach(w => {
-        const escapedWord = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const regex = new RegExp(`\\b(${escapedWord}(?:s|es|ed|ing)?)\\b`, "gi");
-        safe = safe.replace(regex, (m) => {
-          const ipa = getIpaForWord(w);
-          const titleTip = ipa ? `${w} · US ${ipa.us} · UK ${ipa.uk}` : w;
-          return `<span class="story-vocab-hit" title="${escapeHtml(titleTip)}" onclick="speakVocabPopup('${escapeJs(w)}')">${m}</span>`;
-        });
-      });
-      return safe;
-    }
-
-    window.speakVocabPopup = function(word) {
-      const ipa = getIpaForWord(word);
-      speakText(word, state.defaultAccent);
-      if (ipa) {
-        showToast(`${word} · US ${ipa.us} · UK ${ipa.uk}`, "🗣️");
-      }
-    };
-
-    function buildQuizCardHTML(bookId, unitId, sectionKey, titleEn, titleKh, questions, accentColor = "blue") {
-      const colorMap = {
-        blue: { ring: "hover:border-blue-400", head: "text-blue-700", box: "bg-sky-50/50 border-sky-200/80" },
-        emerald: { ring: "hover:border-emerald-400", head: "text-emerald-700", box: "bg-emerald-50/50 border-emerald-200/80" },
-        violet: { ring: "hover:border-violet-400", head: "text-violet-700", box: "bg-violet-50/50 border-violet-200/80" }
-      };
-      const palette = colorMap[accentColor] || colorMap.blue;
-
-      return `
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
-          <div class="border-b border-slate-100 pb-3">
-            <h3 class="font-en text-base sm:text-lg font-extrabold ${palette.head}">${escapeHtml(titleEn)}</h3>
-            ${state.showKhmer ? `<p class="text-xs font-semibold text-slate-500 mt-0.5">${escapeHtml(titleKh)}</p>` : ""}
-          </div>
-          <div class="space-y-4">
-            ${(questions || []).map((item, qIdx) => {
-              const stateKey = `${bookId}-${unitId}-${sectionKey}-${qIdx}`;
-              const selectedAns = state.quizAnswers[stateKey];
-              const isAnswered = selectedAns !== undefined;
-              return `
-                <div class="p-4 rounded-xl border ${palette.box} space-y-3">
-                  <div class="flex items-start justify-between gap-2">
-                    <p class="font-en font-bold text-sm text-slate-900">${escapeHtml(item.q)}</p>
-                    <button onclick="speakText('${escapeJs(item.q)}')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:text-blue-700 cursor-pointer shrink-0">🔊</button>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    ${(item.options || []).map((opt, optIdx) => {
-                      let btnClass = `bg-white border-slate-200 text-slate-800 ${palette.ring}`;
-                      let mark = "";
-                      if (isAnswered) {
-                        if (optIdx === item.ans) {
-                          btnClass = "bg-emerald-600 border-emerald-600 text-white font-bold";
-                          mark = "✓";
-                        } else if (optIdx === selectedAns) {
-                          btnClass = "bg-rose-600 border-rose-600 text-white font-bold";
-                          mark = "✕";
-                        } else {
-                          btnClass = "bg-white/70 border-slate-200 text-slate-400 opacity-70";
-                        }
-                      }
-                      return `
-                        <button onclick="selectQuizOption('${stateKey}', ${optIdx}, ${item.ans})" class="p-2.5 rounded-xl border text-left text-xs sm:text-sm font-en flex items-center justify-between gap-2 transition cursor-pointer ${btnClass}">
-                          <span><strong class="mr-1.5">${String.fromCharCode(65 + optIdx)}.</strong>${escapeHtml(opt)}</span>
-                          ${mark ? `<span>${mark}</span>` : ""}
-                        </button>
-                      `;
-                    }).join("")}
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      `;
+      renderCurrentStepStage();
     }
 
     window.selectQuizOption = function(key, optIdx, correctIdx) {
@@ -810,7 +688,7 @@
       } else {
         showToast("មិនទាន់ត្រូវទេ សូមពិនិត្យចម្លើយពណ៌បៃតង!", "💡");
       }
-      renderTabContent();
+      renderCurrentStepStage();
     };
 
     window.saveWritingNote = function(key, val) {
@@ -822,311 +700,458 @@
     window.playDialogue = function(accent) {
       const unit = getCurrentUnit();
       if (!unit || !unit.listening) return;
-      const script = (unit.listening.transcript || []).map(l => l.text).join(" ... ");
-      speakText(script, accent);
+      speakText((unit.listening.transcript || []).map(l => l.text).join(" ... "), accent);
     };
 
-    function renderTabContent() {
+    function renderVocabCardHTML(v, idx, total) {
+      const ipa = getIpaForWord(v.word) || { us: "/.../", uk: "/.../" };
+      return `
+        <div class="p-5 sm:p-6 rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-sky-50/30 to-indigo-50/40 shadow-2xs space-y-4">
+          <div class="flex items-start justify-between gap-3 flex-wrap">
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold text-blue-700 font-en">Word ${idx + 1} of ${total} · ${escapeHtml(v.pos)}</div>
+              <h4 class="font-en text-2xl sm:text-3xl font-extrabold text-slate-900">${escapeHtml(v.word)}</h4>
+              <div class="flex items-center gap-2 flex-wrap text-xs sm:text-sm">
+                <span class="font-ipa font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg">🇺🇸 ${escapeHtml(ipa.us)}</span>
+                <span class="font-ipa font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">🇬🇧 ${escapeHtml(ipa.uk)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="speakText('${escapeJs(v.word)}', 'en-US')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-xs">🇺🇸 ស្តាប់ US</button>
+              <button onclick="speakText('${escapeJs(v.word)}', 'en-GB')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-xs">🇬🇧 ស្តាប់ UK</button>
+            </div>
+          </div>
+
+          ${state.showKhmer ? `<div class="text-base sm:text-lg font-extrabold text-emerald-800 bg-emerald-50/70 border border-emerald-200/80 px-4 py-2.5 rounded-xl">អត្ថន័យខ្មែរ៖ ${escapeHtml(v.kh)}</div>` : ""}
+          <div class="text-sm font-en text-slate-700"><strong>Definition:</strong> ${escapeHtml(v.def)}</div>
+
+          <div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold text-slate-400 uppercase font-en">Example Sentence</div>
+              <div class="font-en font-bold text-sm sm:text-base text-slate-900 mt-0.5">"${escapeHtml(v.ex)}"</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="speakText('${escapeJs(v.ex)}', 'en-US')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 text-blue-700 text-xs font-bold cursor-pointer">🇺🇸 ប្រយោគ US</button>
+              <button onclick="speakText('${escapeJs(v.ex)}', 'en-GB')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 text-emerald-700 text-xs font-bold cursor-pointer">🇬🇧 ប្រយោគ UK</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSingleQuestionHTML(item, stateKey, qNumber, totalQ, themeColor = "blue") {
+      const selectedAns = state.quizAnswers[stateKey];
+      const isAnswered = selectedAns !== undefined;
+      return `
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-white to-slate-50 border border-slate-200 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold text-${themeColor}-700 mb-1">សំណួរទី ${qNumber} នៃ ${totalQ}</div>
+              <p class="font-en font-extrabold text-base sm:text-lg text-slate-900">${escapeHtml(item.q)}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="speakText('${escapeJs(item.q)}', 'en-US')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-blue-700 cursor-pointer">🇺🇸</button>
+              <button onclick="speakText('${escapeJs(item.q)}', 'en-GB')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-emerald-700 cursor-pointer">🇬🇧</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${(item.options || []).map((opt, optIdx) => {
+              let cls = "bg-white border-slate-200 text-slate-800 hover:border-blue-400 hover:bg-blue-50/30";
+              let badge = "";
+              if (isAnswered) {
+                if (optIdx === item.ans) {
+                  cls = "bg-emerald-600 border-emerald-600 text-white font-bold";
+                  badge = "✓ ត្រូវ";
+                } else if (optIdx === selectedAns) {
+                  cls = "bg-rose-600 border-rose-600 text-white font-bold";
+                  badge = "✕ ខុស";
+                } else {
+                  cls = "bg-white/70 border-slate-200 text-slate-400 opacity-70";
+                }
+              }
+              return `
+                <button onclick="selectQuizOption('${stateKey}', ${optIdx}, ${item.ans})" class="p-3.5 rounded-xl border text-left text-sm font-en flex items-center justify-between gap-2 transition cursor-pointer ${cls}">
+                  <span><strong class="mr-2">${String.fromCharCode(65 + optIdx)}.</strong>${escapeHtml(opt)}</span>
+                  ${badge ? `<span class="text-xs font-extrabold shrink-0">${badge}</span>` : ""}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCurrentStepStage() {
       const unit = getCurrentUnit();
-      const container = document.getElementById("tabContent");
+      const container = document.getElementById("stepStageContainer");
       if (!unit || !container) return;
       const media = getUnitMedia(state.currentBook, unit.id);
       const cardTint = THEME_CARD_COLORS[media.theme] || THEME_CARD_COLORS.indigo;
-      let html = "";
+      const step = state.currentStep;
 
-      if (state.currentTab === "prereading") {
-        // Pre-Reading Questions + Thematic Vignette Card
-        html += `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
-              <div>
-                <div class="text-xs font-extrabold text-amber-700 font-en uppercase tracking-wide">Warm-Up · Pre-Reading Discussion</div>
-                <h3 class="font-en text-lg font-extrabold text-slate-900 mt-0.5">Pre-Reading Questions</h3>
-                ${state.showKhmer ? `<p class="text-xs text-slate-500 font-semibold">សំណួរត្រៀមគិត និងស្តាប់មុនពេលអានអត្ថបទ</p>` : ""}
-              </div>
-              <div class="w-full md:w-60 shrink-0">
-                ${buildThemedSvgIllustration(unit, media)}
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 gap-3">
-              ${(unit.preReading || []).map((pr, idx) => `
-                <div class="p-3.5 rounded-xl bg-gradient-to-r ${cardTint} border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <p class="font-en font-bold text-sm text-slate-900">${idx + 1}. ${escapeHtml(pr.q)}</p>
-                    ${state.showKhmer ? `<p class="text-xs font-semibold text-slate-600 mt-1">${escapeHtml(pr.kh)}</p>` : ""}
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <button onclick="speakText('${escapeJs(pr.q)}', 'en-US')" class="px-2.5 py-1.5 rounded-lg bg-white border border-blue-200 hover:bg-blue-50 text-blue-700 text-xs font-bold cursor-pointer">🇺🇸 US</button>
-                    <button onclick="speakText('${escapeJs(pr.q)}', 'en-GB')" class="px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-xs font-bold cursor-pointer">🇬🇧 UK</button>
-                  </div>
+      if (step === 1) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <div class="lg:col-span-5 bg-gradient-to-br ${cardTint} p-4 flex flex-col justify-between gap-3 border-b lg:border-b-0 lg:border-r border-slate-200">
+                <div class="rounded-2xl overflow-hidden border border-white shadow-md h-56 sm:h-64 bg-white">
+                  <img src="${media.img}" alt="${escapeHtml(unit.title)}" class="w-full h-full object-cover" />
                 </div>
-              `).join("")}
-            </div>
-          </div>
-        `;
-
-        // Vocabulary Cards with Verified US + UK IPA + Dual Accent Buttons
-        html += `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <div>
-                <div class="text-xs font-extrabold text-blue-700 font-en uppercase tracking-wide">Vocabulary Builder · IPA Phonetics</div>
-                <h3 class="font-en text-lg font-extrabold text-slate-900">Key Vocabulary with US & UK IPA</h3>
-                ${state.showKhmer ? `<p class="text-xs text-slate-500 font-semibold">រៀនពាក្យគន្លឹះទាំង ៦ ជាមួយសទ្ទសញ្ញា IPA និងសំឡេងអាមេរិក (US) ឬអង់គ្លេស (UK)</p>` : ""}
+                <div class="flex items-center justify-between text-xs font-bold text-slate-700 px-1">
+                  <span>រូបភាពប្រចាំអត្ថបទ · ${escapeHtml(unit.title)}</span>
+                  <span class="text-xl">${unit.icon}</span>
+                </div>
               </div>
-              <button onclick="speakText('${escapeJs((unit.vocab || []).map(v => v.word).join(". "))}')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-2xs shrink-0">
-                🔊 អានពាក្យទាំង ៦
-              </button>
-            </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              ${(unit.vocab || []).map(v => {
-                const ipa = getIpaForWord(v.word) || { us: "/.../", uk: "/.../" };
-                const sameIpa = ipa.us === ipa.uk;
-                return `
-                  <div class="p-4 rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-slate-50/40 to-sky-50/40 hover:border-blue-300 transition flex flex-col justify-between gap-3">
-                    <div class="space-y-2">
-                      <div class="flex items-start justify-between gap-2">
-                        <div>
-                          <div class="flex items-baseline gap-2 flex-wrap">
-                            <span class="font-en text-xl font-extrabold text-blue-800">${escapeHtml(v.word)}</span>
-                            <span class="text-xs font-en italic font-semibold text-slate-500">${escapeHtml(v.pos)}</span>
-                          </div>
-                          <!-- IPA Pronunciation Row -->
-                          <div class="mt-1.5 flex items-center gap-2 flex-wrap text-xs">
-                            <span class="font-ipa font-semibold text-indigo-700 bg-indigo-50/90 border border-indigo-200/80 px-2 py-0.5 rounded-md">
-                              🇺🇸 ${escapeHtml(ipa.us)}
-                            </span>
-                            ${!sameIpa ? `
-                              <span class="font-ipa font-semibold text-emerald-700 bg-emerald-50/90 border border-emerald-200/80 px-2 py-0.5 rounded-md">
-                                🇬🇧 ${escapeHtml(ipa.uk)}
-                              </span>
-                            ` : `
-                              <span class="font-ipa font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
-                                🇬🇧 ${escapeHtml(ipa.uk)}
-                              </span>
-                            `}
-                          </div>
-                        </div>
-
-                        <div class="flex items-center gap-1 shrink-0">
-                          <button onclick="speakText('${escapeJs(v.word)}', 'en-US')" class="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-2xs" title="ស្តាប់សំឡេង US">
-                            🇺🇸
-                          </button>
-                          <button onclick="speakText('${escapeJs(v.word)}', 'en-GB')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-2xs" title="ស្តាប់សំឡេង UK">
-                            🇬🇧
-                          </button>
-                        </div>
+              <div class="lg:col-span-7 p-4 sm:p-6 space-y-4">
+                <div>
+                  <div class="text-xs font-extrabold text-amber-700 font-en uppercase">Step 1 · Pre-Reading Warm-Up</div>
+                  <h3 class="font-en text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Look at the picture & answer before reading</h3>
+                  ${state.showKhmer ? `<p class="text-xs font-semibold text-slate-500 mt-0.5">សង្កេតរូបភាព និងស្តាប់សំណួរត្រៀមមុនចូលដល់ពាក្យគន្លឹះ</p>` : ""}
+                </div>
+                <div class="space-y-3">
+                  ${(unit.preReading || []).map((pr, idx) => `
+                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <div>
+                        <div class="font-en font-bold text-sm text-slate-900">${idx + 1}. ${escapeHtml(pr.q)}</div>
+                        ${state.showKhmer ? `<div class="text-xs font-semibold text-slate-600 mt-1">${escapeHtml(pr.kh)}</div>` : ""}
                       </div>
-
-                      ${state.showKhmer ? `<div class="text-sm font-extrabold text-emerald-700 pt-0.5">${escapeHtml(v.kh)}</div>` : ""}
-                      <div class="text-xs font-en text-slate-600">${escapeHtml(v.def)}</div>
-                    </div>
-
-                    <div class="pt-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2">
-                      <span class="text-xs font-en font-medium text-slate-700 italic">"${escapeHtml(v.ex)}"</span>
-                      <div class="flex items-center gap-1 shrink-0">
-                        <button onclick="speakText('${escapeJs(v.ex)}', 'en-US')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-blue-400 text-[11px] font-bold text-blue-700 cursor-pointer">🇺🇸</button>
-                        <button onclick="speakText('${escapeJs(v.ex)}', 'en-GB')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 text-[11px] font-bold text-emerald-700 cursor-pointer">🇬🇧</button>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="speakText('${escapeJs(pr.q)}', 'en-US')" class="px-2.5 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 text-xs font-bold cursor-pointer">🇺🇸 US</button>
+                        <button onclick="speakText('${escapeJs(pr.q)}', 'en-GB')" class="px-2.5 py-1.5 rounded-lg bg-white border border-emerald-200 text-emerald-700 text-xs font-bold cursor-pointer">🇬🇧 UK</button>
                       </div>
                     </div>
-                  </div>
-                `;
-              }).join("")}
+                  `).join("")}
+                </div>
+              </div>
             </div>
           </div>
         `;
       }
-      else if (state.currentTab === "reading") {
-        const fullText = (unit.reading?.paragraphs || []).map(p => p.en).join(" ");
-        html += `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-            <!-- Story Illustration Showcase -->
-            <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 bg-gradient-to-br ${cardTint}">
-              <div class="md:col-span-5 p-3 sm:p-4">
-                <div class="rounded-2xl overflow-hidden border border-white/80 shadow-md h-48 sm:h-56 bg-white">
-                  <img src="${media.img}" alt="${escapeHtml(unit.title)}" class="w-full h-full object-cover" />
-                </div>
+      else if (step === 2) {
+        const vocab = unit.vocab || [];
+        const safeIdx = Math.max(0, Math.min(vocab.length - 1, state.vocabStepIdx));
+        state.vocabStepIdx = safeIdx;
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+              <div>
+                <div class="text-xs font-extrabold text-blue-700 font-en uppercase">Step 2 · Key Vocabulary with US & UK IPA</div>
+                <h3 class="font-en text-lg font-extrabold text-slate-900">រៀនពាក្យគន្លឹះម្តង ១ ផ្ទាំង (មាន IPA និងសំឡេង US/UK)</h3>
               </div>
-              <div class="md:col-span-7 p-4 sm:p-6 flex flex-col justify-between gap-3">
-                <div class="space-y-1.5">
-                  <div class="text-xs font-extrabold text-indigo-700 font-en uppercase tracking-wide">Illustrated Reading Story</div>
-                  <h3 class="font-en text-xl sm:text-2xl font-extrabold text-slate-900">${unit.icon} ${escapeHtml(unit.title)}</h3>
-                  ${state.showKhmer ? `<p class="text-sm font-bold text-emerald-800">${escapeHtml(unit.khTitle || "")}</p>` : ""}
-                  <p class="text-xs text-slate-600 pt-1">
-                    💡 គន្លឹះ៖ ចុចលើពាក្យដែលមានគូសបន្ទាត់ពណ៌មាសក្នុងអត្ថបទ ដើម្បីស្តាប់សំឡេង និងមើល IPA ភ្លាមៗ!
-                  </p>
-                </div>
-                <div class="flex items-center gap-2 flex-wrap pt-2">
-                  <button onclick="speakText('${escapeJs(fullText)}', 'en-US')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-xs">
-                    🇺🇸 អានអត្ថបទពេញ (US)
-                  </button>
-                  <button onclick="speakText('${escapeJs(fullText)}', 'en-GB')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-xs">
-                    🇬🇧 អានអត្ថបទពេញ (UK)
-                  </button>
-                  <button onclick="stopSpeech()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold cursor-pointer">
-                    ⏹️ បញ្ឈប់
-                  </button>
-                </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="state.vocabViewAll=!state.vocabViewAll;renderCurrentStepStage();" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                  ${state.vocabViewAll ? "🎯 មើលម្តង ១ ពាក្យ" : "📋 មើលទាំង ៦ ពាក្យ"}
+                </button>
+                <button onclick="speakText('${escapeJs(vocab.map(v => v.word).join(". "))}')" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer">🔊 ស្តាប់ទាំងអស់</button>
               </div>
             </div>
 
-            <!-- Story Paragraphs -->
-            <div class="p-4 sm:p-6 space-y-4">
-              ${(unit.reading?.paragraphs || []).map((p, idx) => `
-                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3">
-                  <div class="flex items-start justify-between gap-3">
-                    <p class="font-en text-base sm:text-lg leading-relaxed text-slate-900 font-medium">
-                      ${highlightVocabInParagraph(p.en, unit.vocab)}
-                    </p>
-                    <div class="flex flex-col sm:flex-row items-center gap-1 shrink-0">
-                      <button onclick="speakText('${escapeJs(p.en)}', 'en-US')" class="px-2.5 py-1.5 rounded-lg bg-white border border-blue-200 hover:bg-blue-50 text-blue-700 text-xs font-bold cursor-pointer shadow-2xs" title="ស្តាប់កថាខណ្ឌ US">🇺🇸</button>
-                      <button onclick="speakText('${escapeJs(p.en)}', 'en-GB')" class="px-2.5 py-1.5 rounded-lg bg-white border border-emerald-200 hover:bg-emerald-50 text-emerald-700 text-xs font-bold cursor-pointer shadow-2xs" title="ស្តាប់កថាខណ្ឌ UK">🇬🇧</button>
-                    </div>
-                  </div>
-                  ${state.showKhmer ? `
-                    <div class="pt-3 border-t border-slate-200/80 text-sm sm:text-base text-slate-700 leading-relaxed">
-                      ${escapeHtml(p.kh)}
-                    </div>
-                  ` : ""}
+            ${state.vocabViewAll ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${vocab.map((v, i) => renderVocabCardHTML(v, i, vocab.length)).join("")}
+              </div>
+            ` : `
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${vocab.map((v, i) => `
+                    <button onclick="state.vocabStepIdx=${i};renderCurrentStepStage();" class="px-3 py-1.5 rounded-xl text-xs font-extrabold font-en border cursor-pointer transition ${
+                      i === safeIdx ? "bg-blue-600 border-blue-600 text-white shadow-2xs" : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                    }">
+                      ${i + 1}. ${escapeHtml(v.word)}
+                    </button>
+                  `).join("")}
                 </div>
-              `).join("")}
-            </div>
+              </div>
+
+              ${renderVocabCardHTML(vocab[safeIdx], safeIdx, vocab.length)}
+
+              <div class="flex items-center justify-between pt-2">
+                <button ${safeIdx <= 0 ? "disabled" : ""} onclick="state.vocabStepIdx=${safeIdx - 1};renderCurrentStepStage();" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer disabled:opacity-40">← ពាក្យមុន</button>
+                <span class="text-xs font-bold text-slate-500">ពាក្យទី ${safeIdx + 1} / ${vocab.length}</span>
+                <button ${safeIdx >= vocab.length - 1 ? "disabled" : ""} onclick="state.vocabStepIdx=${safeIdx + 1};renderCurrentStepStage();" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer disabled:opacity-40">ពាក្យបន្ទាប់ →</button>
+              </div>
+            `}
           </div>
         `;
+      }
+      else if (step === 3) {
+        const paras = unit.reading?.paragraphs || [];
+        const fullText = paras.map(p => p.en).join(" ");
+        const safeP = Math.max(0, Math.min(paras.length - 1, state.readingParaIdx));
+        state.readingParaIdx = safeP;
 
-        // Phrases Section with US/UK Audio + IPA
-        html += `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
-            <div class="border-b border-slate-100 pb-3">
-              <div class="text-xs font-extrabold text-violet-700 font-en uppercase tracking-wide">Expressions & Idioms</div>
-              <h3 class="font-en text-lg font-extrabold text-slate-900">Words and Phrases</h3>
-              ${state.showKhmer ? `<p class="text-xs text-slate-500 font-semibold">ឃ្លា និងកន្សោមពាក្យប្រើប្រាស់ញឹកញាប់ក្នុងអត្ថបទ</p>` : ""}
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+              <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 bg-gradient-to-br ${cardTint}">
+                <div class="md:col-span-5 p-3 sm:p-4">
+                  <div class="rounded-2xl overflow-hidden border border-white shadow-md h-48 sm:h-56 bg-white">
+                    <img src="${media.img}" alt="${escapeHtml(unit.title)}" class="w-full h-full object-cover" />
+                  </div>
+                </div>
+                <div class="md:col-span-7 p-4 sm:p-6 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="text-xs font-extrabold text-indigo-700 font-en uppercase">Step 3 · Illustrated Reading Story</div>
+                    <h3 class="font-en text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">${unit.icon} ${escapeHtml(unit.title)}</h3>
+                    ${state.showKhmer ? `<p class="text-sm font-bold text-emerald-800 mt-0.5">${escapeHtml(unit.khTitle || "")}</p>` : ""}
+                    <p class="text-xs text-slate-600 mt-2">💡 ចុចលើពាក្យគូសបន្ទាត់ពណ៌មាសដើម្បីស្តាប់សំឡេង និងមើល IPA</p>
+                  </div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="speakText('${escapeJs(fullText)}', 'en-US')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer">🇺🇸 ស្តាប់ទាំងមូល (US)</button>
+                    <button onclick="speakText('${escapeJs(fullText)}', 'en-GB')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">🇬🇧 ស្តាប់ទាំងមូល (UK)</button>
+                    <button onclick="stopSpeech()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold cursor-pointer">⏹️ ឈប់</button>
+                    <button onclick="state.readingViewAll=!state.readingViewAll;renderCurrentStepStage();" class="px-3 py-2 rounded-xl bg-white border border-indigo-200 text-indigo-700 text-xs font-bold cursor-pointer">
+                      ${state.readingViewAll ? "🎯 អានម្តង ១ កថាខណ្ឌ" : "📋 មើលកថាខណ្ឌទាំងអស់"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 sm:p-6 space-y-4">
+                ${state.readingViewAll ? paras.map((p, idx) => `
+                  <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                      <div>
+                        <div class="text-[11px] font-bold text-indigo-600 mb-1">កថាខណ្ឌទី ${idx + 1}</div>
+                        <p class="font-en text-base sm:text-lg leading-relaxed text-slate-900 font-medium">${highlightVocabInParagraph(p.en, unit.vocab)}</p>
+                      </div>
+                      <div class="flex flex-col sm:flex-row gap-1 shrink-0">
+                        <button onclick="speakText('${escapeJs(p.en)}', 'en-US')" class="px-2.5 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 text-xs font-bold cursor-pointer">🇺🇸</button>
+                        <button onclick="speakText('${escapeJs(p.en)}', 'en-GB')" class="px-2.5 py-1.5 rounded-lg bg-white border border-emerald-200 text-emerald-700 text-xs font-bold cursor-pointer">🇬🇧</button>
+                      </div>
+                    </div>
+                    ${state.showKhmer ? `<div class="pt-3 border-t border-slate-200 text-sm sm:text-base text-slate-700 leading-relaxed">${escapeHtml(p.kh)}</div>` : ""}
+                  </div>
+                `).join("") : `
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-1.5">
+                      ${paras.map((_, i) => `
+                        <button onclick="state.readingParaIdx=${i};renderCurrentStepStage();" class="px-3 py-1 rounded-xl text-xs font-bold border cursor-pointer ${
+                          i === safeP ? "bg-indigo-600 border-indigo-600 text-white" : "bg-slate-50 border-slate-200 text-slate-700"
+                        }">កថាខណ្ឌទី ${i + 1}</button>
+                      `).join("")}
+                    </div>
+                    <span class="text-xs font-bold text-slate-500">ផ្ទាំង ${safeP + 1} / ${paras.length}</span>
+                  </div>
+
+                  <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                      <p class="font-en text-lg sm:text-xl leading-relaxed text-slate-900 font-medium">${highlightVocabInParagraph(paras[safeP].en, unit.vocab)}</p>
+                      <div class="flex flex-col gap-1.5 shrink-0">
+                        <button onclick="speakText('${escapeJs(paras[safeP].en)}', 'en-US')" class="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 text-xs font-bold cursor-pointer">🇺🇸 US</button>
+                        <button onclick="speakText('${escapeJs(paras[safeP].en)}', 'en-GB')" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-200 text-emerald-700 text-xs font-bold cursor-pointer">🇬🇧 UK</button>
+                      </div>
+                    </div>
+                    ${state.showKhmer ? `<div class="pt-3 border-t border-slate-200 text-sm sm:text-base text-slate-700 leading-relaxed">${escapeHtml(paras[safeP].kh)}</div>` : ""}
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <button ${safeP <= 0 ? "disabled" : ""} onclick="state.readingParaIdx=${safeP - 1};renderCurrentStepStage();" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer disabled:opacity-40">← កថាខណ្ឌមុន</button>
+                    <button ${safeP >= paras.length - 1 ? "disabled" : ""} onclick="state.readingParaIdx=${safeP + 1};renderCurrentStepStage();" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer disabled:opacity-40">កថាខណ្ឌបន្ទាប់ →</button>
+                  </div>
+                `}
+              </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              ${(unit.phrases || []).map(ph => {
-                const phIpa = getIpaForWord(ph.phrase);
-                return `
-                  <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-50/70 to-violet-50/60 border border-indigo-200/80 flex flex-col justify-between gap-2.5">
-                    <div class="space-y-1.5">
+
+            <!-- Phrases Box -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-5 space-y-3">
+              <div class="text-xs font-extrabold text-violet-700 font-en uppercase">Words & Phrases in this story</div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                ${(unit.phrases || []).map(ph => {
+                  const phIpa = getIpaForWord(ph.phrase);
+                  return `
+                    <div class="p-3.5 rounded-xl bg-gradient-to-br from-indigo-50/70 to-violet-50/60 border border-indigo-200/80 space-y-1.5">
                       <div class="flex items-start justify-between gap-2">
-                        <span class="font-en font-extrabold text-sm sm:text-base text-indigo-800">${escapeHtml(ph.phrase)}</span>
-                        <div class="flex items-center gap-1 shrink-0">
-                          <button onclick="speakText('${escapeJs(ph.phrase)}', 'en-US')" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-[11px] font-bold text-blue-700 cursor-pointer">🇺🇸</button>
-                          <button onclick="speakText('${escapeJs(ph.phrase)}', 'en-GB')" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-[11px] font-bold text-emerald-700 cursor-pointer">🇬🇧</button>
+                        <span class="font-en font-extrabold text-sm text-indigo-900">${escapeHtml(ph.phrase)}</span>
+                        <div class="flex gap-1 shrink-0">
+                          <button onclick="speakText('${escapeJs(ph.phrase)}', 'en-US')" class="px-1.5 py-0.5 rounded bg-white border border-indigo-200 text-[11px] font-bold text-blue-700 cursor-pointer">🇺🇸</button>
+                          <button onclick="speakText('${escapeJs(ph.phrase)}', 'en-GB')" class="px-1.5 py-0.5 rounded bg-white border border-indigo-200 text-[11px] font-bold text-emerald-700 cursor-pointer">🇬🇧</button>
                         </div>
                       </div>
                       ${phIpa ? `<div class="font-ipa text-[11px] text-indigo-700">${escapeHtml(phIpa.us)}</div>` : ""}
                       ${state.showKhmer ? `<div class="text-xs font-bold text-slate-800">${escapeHtml(ph.kh)}</div>` : ""}
+                      <div class="text-[11px] font-en italic text-slate-600">"${escapeHtml(ph.ex)}"</div>
                     </div>
-                    <div class="pt-2 border-t border-indigo-200/60 flex items-center justify-between gap-2">
-                      <span class="text-xs font-en italic text-slate-600">"${escapeHtml(ph.ex)}"</span>
-                      <button onclick="speakText('${escapeJs(ph.ex)}')" class="text-xs font-bold text-indigo-700 hover:text-indigo-900 cursor-pointer shrink-0">🔊</button>
-                    </div>
-                  </div>
-                `;
-              }).join("")}
+                  `;
+                }).join("")}
+              </div>
             </div>
           </div>
         `;
       }
-      else if (state.currentTab === "exercises") {
-        html += buildQuizCardHTML(state.currentBook, unit.id, "wp", "Word Practice", "លំហាត់ជ្រើសរើសពាក្យបំពេញចន្លោះឱ្យបានត្រឹមត្រូវ", unit.wordPractice, "emerald");
-        html += buildQuizCardHTML(state.currentBook, unit.id, "rc", "Reading Comprehension", "សំណួរវាស់ស្ទង់ការយល់ដឹងអំពីខ្លឹមសារអត្ថបទ", unit.comprehension, "blue");
-      }
-      else if (state.currentTab === "listening") {
-        const lis = unit.listening || { title: "", transcript: [], questions: [] };
-        html += `
+      else if (step === 4) {
+        const combined = [
+          ...(unit.wordPractice || []).map((q, i) => ({ ...q, section: "wp", secTitle: "Word Practice · លំហាត់ពាក្យ", key: `${state.currentBook}-${unit.id}-wp-${i}` })),
+          ...(unit.comprehension || []).map((q, i) => ({ ...q, section: "rc", secTitle: "Reading Comprehension · យល់ដឹងអត្ថបទ", key: `${state.currentBook}-${unit.id}-rc-${i}` }))
+        ];
+        const safeQ = Math.max(0, Math.min(combined.length - 1, state.exQuestionIdx));
+        state.exQuestionIdx = safeQ;
+        const curItem = combined[safeQ];
+
+        container.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
               <div>
-                <div class="text-xs font-extrabold text-violet-700 font-en uppercase tracking-wide">Listening Practice</div>
-                <h3 class="font-en text-lg font-extrabold text-slate-900">${escapeHtml(lis.title)}</h3>
-                ${state.showKhmer ? `<p class="text-xs text-slate-500 font-semibold">ស្តាប់ការសន្ទនាជាសំឡេង US ឬ UK រួចឆ្លើយសំណួរខាងក្រោម</p>` : ""}
+                <div class="text-xs font-extrabold text-emerald-700 font-en uppercase">Step 4 · Exercises (Step-by-Step)</div>
+                <h3 class="font-en text-lg font-extrabold text-slate-900">លំហាត់អនុវត្តម្តង ១ សំណួរ</h3>
               </div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <button onclick="playDialogue('en-US')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-xs">🇺🇸 ស្តាប់សន្ទនា (US)</button>
-                <button onclick="playDialogue('en-GB')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-xs">🇬🇧 ស្តាប់សន្ទនា (UK)</button>
+              <button onclick="state.exViewAll=!state.exViewAll;renderCurrentStepStage();" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer self-start">
+                ${state.exViewAll ? "🎯 មើលម្តង ១ សំណួរ" : `📋 មើលទាំង ${combined.length} សំណួរ`}
+              </button>
+            </div>
+
+            ${state.exViewAll ? `
+              <div class="space-y-4">
+                ${combined.map((item, idx) => renderSingleQuestionHTML(item, item.key, idx + 1, combined.length, "blue")).join("")}
+              </div>
+            ` : `
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${combined.map((item, idx) => {
+                  const ans = state.quizAnswers[item.key];
+                  const answered = ans !== undefined;
+                  const right = ans === item.ans;
+                  let pillCls = idx === safeQ
+                    ? "bg-blue-600 border-blue-600 text-white"
+                    : answered
+                      ? (right ? "bg-emerald-50 border-emerald-300 text-emerald-800" : "bg-rose-50 border-rose-300 text-rose-800")
+                      : "bg-slate-50 border-slate-200 text-slate-700";
+                  return `<button onclick="state.exQuestionIdx=${idx};renderCurrentStepStage();" class="w-8 h-8 rounded-xl border text-xs font-extrabold cursor-pointer transition ${pillCls}">${idx + 1}</button>`;
+                }).join("")}
+              </div>
+
+              <div class="text-xs font-bold text-indigo-700">${escapeHtml(curItem.secTitle)}</div>
+              ${renderSingleQuestionHTML(curItem, curItem.key, safeQ + 1, combined.length, "blue")}
+
+              <div class="flex items-center justify-between pt-2">
+                <button ${safeQ <= 0 ? "disabled" : ""} onclick="state.exQuestionIdx=${safeQ - 1};renderCurrentStepStage();" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold cursor-pointer disabled:opacity-40">← សំណួរមុន</button>
+                <span class="text-xs font-bold text-slate-500">សំណួរទី ${safeQ + 1} / ${combined.length}</span>
+                <button ${safeQ >= combined.length - 1 ? "disabled" : ""} onclick="state.exQuestionIdx=${safeQ + 1};renderCurrentStepStage();" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer disabled:opacity-40">សំណួរបន្ទាប់ →</button>
+              </div>
+            `}
+          </div>
+        `;
+      }
+      else if (step === 5) {
+        const lis = unit.listening || { title: "", transcript: [], questions: [] };
+        const isLis = state.listenStepPart !== "speaking";
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+              <div>
+                <div class="text-xs font-extrabold text-violet-700 font-en uppercase">Step 5 · Listening & Speaking</div>
+                <h3 class="font-en text-lg font-extrabold text-slate-900">${isLis ? escapeHtml(lis.title) : "Speaking Roleplay Practice"}</h3>
+              </div>
+              <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <button onclick="state.listenStepPart='listening';renderCurrentStepStage();" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${isLis ? "bg-white text-violet-700 shadow-2xs" : "text-slate-600"}">🎧 ជំហាន ៥.១ ស្តាប់</button>
+                <button onclick="state.listenStepPart='speaking';renderCurrentStepStage();" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${!isLis ? "bg-white text-teal-700 shadow-2xs" : "text-slate-600"}">🗣️ ជំហាន ៥.២ និយាយ</button>
               </div>
             </div>
 
-            <details class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-              <summary class="text-xs sm:text-sm font-bold text-slate-700 cursor-pointer select-none">
-                📄 បង្ហាញ / លាក់ អត្ថបទសន្ទនា (Transcript)
-              </summary>
-              <div class="mt-3 pt-3 border-t border-slate-200 space-y-2">
-                ${(lis.transcript || []).map(line => `
-                  <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-white border border-slate-100">
-                    <div class="flex items-start gap-2.5 text-xs sm:text-sm font-en">
-                      <span class="px-2 py-0.5 rounded-md font-extrabold ${line.speaker === "G" ? "bg-rose-100 text-rose-700" : "bg-blue-100 text-blue-700"}">${escapeHtml(line.speaker)}</span>
-                      <span class="text-slate-800 font-medium">${escapeHtml(line.text)}</span>
+            ${isLis ? `
+              <div class="space-y-4">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button onclick="playDialogue('en-US')" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer">🇺🇸 ស្តាប់សន្ទនា (US)</button>
+                  <button onclick="playDialogue('en-GB')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">🇬🇧 ស្តាប់សន្ទនា (UK)</button>
+                  <button onclick="stopSpeech()" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">⏹️ ឈប់</button>
+                </div>
+
+                <details class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                  <summary class="text-xs sm:text-sm font-bold text-slate-700 cursor-pointer select-none">📄 បង្ហាញ / លាក់ អត្ថបទសន្ទនា (Transcript)</summary>
+                  <div class="mt-3 pt-3 border-t border-slate-200 space-y-2">
+                    ${(lis.transcript || []).map(line => `
+                      <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-white border border-slate-100">
+                        <div class="flex items-start gap-2.5 text-xs sm:text-sm font-en">
+                          <span class="px-2 py-0.5 rounded-md font-extrabold ${line.speaker === "G" ? "bg-rose-100 text-rose-700" : "bg-blue-100 text-blue-700"}">${escapeHtml(line.speaker)}</span>
+                          <span class="text-slate-800 font-medium">${escapeHtml(line.text)}</span>
+                        </div>
+                        <div class="flex gap-1 shrink-0">
+                          <button onclick="speakText('${escapeJs(line.text)}', 'en-US')" class="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-[11px] cursor-pointer">🇺🇸</button>
+                          <button onclick="speakText('${escapeJs(line.text)}', 'en-GB')" class="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-[11px] cursor-pointer">🇬🇧</button>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </details>
+
+                <div class="space-y-3">
+                  ${(lis.questions || []).map((q, idx) => renderSingleQuestionHTML(q, `${state.currentBook}-${unit.id}-lis-${idx}`, idx + 1, (lis.questions || []).length, "violet")).join("")}
+                </div>
+                <div class="flex justify-end">
+                  <button onclick="state.listenStepPart='speaking';renderCurrentStepStage();" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold cursor-pointer">បន្តទៅ ៥.២ ហាត់និយាយ →</button>
+                </div>
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${(unit.speaking || []).map(line => `
+                  <div class="p-3.5 rounded-xl bg-gradient-to-r from-teal-50/70 to-emerald-50/50 border border-teal-200/80 flex items-center justify-between gap-3">
+                    <div class="flex items-start gap-3 font-en">
+                      <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${line.speaker === "A" ? "bg-teal-600 text-white" : "bg-slate-800 text-white"}">${escapeHtml(line.speaker)}</span>
+                      <p class="text-sm sm:text-base font-semibold text-slate-900">${escapeHtml(line.text)}</p>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
-                      <button onclick="speakText('${escapeJs(line.text)}', 'en-US')" class="px-2 py-1 rounded-md bg-slate-50 border border-slate-200 text-[11px] cursor-pointer">🇺🇸</button>
-                      <button onclick="speakText('${escapeJs(line.text)}', 'en-GB')" class="px-2 py-1 rounded-md bg-slate-50 border border-slate-200 text-[11px] cursor-pointer">🇬🇧</button>
+                      <button onclick="speakText('${escapeJs(line.text)}', 'en-US')" class="px-2.5 py-1.5 rounded-lg bg-white border border-teal-200 text-xs font-bold text-blue-700 cursor-pointer">🇺🇸 US</button>
+                      <button onclick="speakText('${escapeJs(line.text)}', 'en-GB')" class="px-2.5 py-1.5 rounded-lg bg-white border border-teal-200 text-xs font-bold text-emerald-700 cursor-pointer">🇬🇧 UK</button>
                     </div>
                   </div>
                 `).join("")}
               </div>
-            </details>
-
-            ${buildQuizCardHTML(state.currentBook, unit.id, "lis", "Listening Comprehension", "ជ្រើសរើសចម្លើយឱ្យត្រូវតាមការស្តាប់", lis.questions, "violet")}
-          </div>
-
-          <!-- Speaking Practice -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
-            <div class="border-b border-slate-100 pb-3">
-              <div class="text-xs font-extrabold text-teal-700 font-en uppercase tracking-wide">Speaking Roleplay</div>
-              <h3 class="font-en text-lg font-extrabold text-slate-900">Speaking Practice</h3>
-              ${state.showKhmer ? `<p class="text-xs text-slate-500 font-semibold">ហាត់និយាយតាមគំរូសន្ទនាជាមួយសំឡេង US និង UK</p>` : ""}
-            </div>
-            <div class="space-y-2.5">
-              ${(unit.speaking || []).map(line => `
-                <div class="p-3.5 rounded-xl bg-gradient-to-r from-teal-50/70 to-emerald-50/50 border border-teal-200/80 flex items-center justify-between gap-3">
-                  <div class="flex items-start gap-3 font-en">
-                    <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${line.speaker === "A" ? "bg-teal-600 text-white" : "bg-slate-800 text-white"}">${escapeHtml(line.speaker)}</span>
-                    <p class="text-sm sm:text-base font-semibold text-slate-900">${escapeHtml(line.text)}</p>
-                  </div>
-                  <div class="flex items-center gap-1 shrink-0">
-                    <button onclick="speakText('${escapeJs(line.text)}', 'en-US')" class="px-2.5 py-1.5 rounded-lg bg-white border border-teal-200 text-xs font-bold text-blue-700 cursor-pointer">🇺🇸 US</button>
-                    <button onclick="speakText('${escapeJs(line.text)}', 'en-GB')" class="px-2.5 py-1.5 rounded-lg bg-white border border-teal-200 text-xs font-bold text-emerald-700 cursor-pointer">🇬🇧 UK</button>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
+            `}
           </div>
         `;
       }
-      else if (state.currentTab === "review") {
-        html += `
+      else {
+        const isWriting = state.reviewPart !== "review";
+        const vrList = unit.vocabReview || [];
+        const safeVr = Math.max(0, Math.min(vrList.length - 1, state.vrQuestionIdx));
+        state.vrQuestionIdx = safeVr;
+
+        container.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
-            <div class="border-b border-slate-100 pb-3">
-              <div class="text-xs font-extrabold text-rose-700 font-en uppercase tracking-wide">Guided Writing</div>
-              <h3 class="font-en text-lg font-extrabold text-slate-900">Writing Practice</h3>
-              ${state.showKhmer ? `<p class="text-xs text-slate-500 font-semibold">សរសេរចម្លើយផ្ទាល់ខ្លួនរបស់អ្នកជាភាសាអង់គ្លេស (ប្រព័ន្ធរក្សាទុកស្វ័យប្រវត្តិ)</p>` : ""}
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+              <div>
+                <div class="text-xs font-extrabold text-rose-700 font-en uppercase">Step 6 · Writing & Vocabulary Review</div>
+                <h3 class="font-en text-lg font-extrabold text-slate-900">${isWriting ? "Writing Practice · ហាត់សរសេរប្រយោគ" : "Vocabulary Review · រំលឹកពាក្យគន្លឹះ"}</h3>
+              </div>
+              <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <button onclick="state.reviewPart='writing';renderCurrentStepStage();" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${isWriting ? "bg-white text-rose-700 shadow-2xs" : "text-slate-600"}">✍️ ជំហាន ៦.១ សំណេរ</button>
+                <button onclick="state.reviewPart='review';renderCurrentStepStage();" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${!isWriting ? "bg-white text-indigo-700 shadow-2xs" : "text-slate-600"}">🧠 ជំហាន ៦.២ រំលឹកពាក្យ</button>
+              </div>
             </div>
-            <div class="space-y-4">
-              ${(unit.writing || []).map((wq, wIdx) => {
-                const wKey = `${state.currentBook}-${unit.id}-w-${wIdx}`;
-                const savedVal = state.writingNotes[wKey] || "";
-                return `
-                  <div class="space-y-1.5">
-                    <div class="flex items-center justify-between gap-2">
-                      <label class="text-sm font-bold text-slate-800 font-en">${escapeHtml(wq)}</label>
-                      <button onclick="speakText('${escapeJs(wq)}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">🔊</button>
+
+            ${isWriting ? `
+              <div class="space-y-4">
+                ${(unit.writing || []).map((wq, wIdx) => {
+                  const wKey = `${state.currentBook}-${unit.id}-w-${wIdx}`;
+                  const savedVal = state.writingNotes[wKey] || "";
+                  return `
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <label class="text-sm font-bold text-slate-800 font-en">${escapeHtml(wq)}</label>
+                        <button onclick="speakText('${escapeJs(wq)}')" class="px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">🔊</button>
+                      </div>
+                      <input type="text" value="${escapeHtml(savedVal)}" onchange="saveWritingNote('${wKey}', this.value)" placeholder="សរសេរចម្លើយរបស់អ្នកនៅទីនេះ..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:outline-none text-sm font-en font-medium text-slate-900 bg-slate-50/40" />
                     </div>
-                    <input type="text" value="${escapeHtml(savedVal)}" onchange="saveWritingNote('${wKey}', this.value)" placeholder="សរសេរចម្លើយរបស់អ្នកនៅទីនេះ..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:outline-none text-sm font-en font-medium text-slate-900 bg-slate-50/40" />
-                  </div>
-                `;
-              }).join("")}
-            </div>
+                  `;
+                }).join("")}
+                <div class="flex justify-end pt-2">
+                  <button onclick="state.reviewPart='review';renderCurrentStepStage();" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">បន្តទៅ ៦.២ រំលឹកពាក្យ →</button>
+                </div>
+              </div>
+            ` : `
+              <div class="space-y-4">
+                ${vrList.length ? renderSingleQuestionHTML(vrList[safeVr], `${state.currentBook}-${unit.id}-vr-${safeVr}`, safeVr + 1, vrList.length, "violet") : ""}
+                <div class="flex items-center justify-between">
+                  <button ${safeVr <= 0 ? "disabled" : ""} onclick="state.vrQuestionIdx=${safeVr - 1};renderCurrentStepStage();" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer disabled:opacity-40">← សំណួរមុន</button>
+                  <span class="text-xs font-bold text-slate-500">សំណួរទី ${safeVr + 1} / ${vrList.length}</span>
+                  <button ${safeVr >= vrList.length - 1 ? "disabled" : ""} onclick="state.vrQuestionIdx=${safeVr + 1};renderCurrentStepStage();" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer disabled:opacity-40">សំណួរបន្ទាប់ →</button>
+                </div>
+              </div>
+            `}
           </div>
         `;
-        html += buildQuizCardHTML(state.currentBook, unit.id, "vr", "Vocabulary Review", "លំហាត់រំលឹកពាក្យគន្លឹះឡើងវិញ", unit.vocabReview, "violet");
       }
-
-      container.innerHTML = html;
     }
 
     function toggleMobileSidebar(open) {

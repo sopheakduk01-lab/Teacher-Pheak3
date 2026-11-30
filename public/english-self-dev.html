@@ -153,70 +153,45 @@
   <!-- Main Workspace (Locked 100% Width, Clean White Cards) -->
   <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 space-y-4">
 
-    <!-- Modern Hero Progress & Instant Pronouncer Banner -->
-    <section class="pro-card p-4 sm:p-5 bg-gradient-to-br from-white via-white to-blue-50/40 space-y-3.5 no-print">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3">
-        <div class="space-y-1">
-          <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-blue-700">
-            <span>✨</span>
-            <span>កម្មវិធីសិក្សាភាសាអង់គ្លេសពេញលេញសម្រាប់គ្រូបង្រៀន និងសិស្សានុសិស្ស (បន្ថែមខ្លឹមសារ x10 + លំហាត់ QCM ២០សំណួរគ្រប់ចំណុចរង)</span>
-          </div>
-          <p class="text-xs text-slate-600">
-            រួមមាន៖ អក្ខរក្រម ២៦តួ (៧៨ពាក្យ) • ក្បួនប្រកបសូរ ២២ក្បួន • ៤៥ប្រយោគក្នុងថ្នាក់ • ២៤ឃ្លាសង្គម & ៨សន្ទនាដើរតួ • ៦០វាក្យសព្ទ & V1-V3 • ១២មេរៀនវេយ្យាករណ៍ • ៦អត្ថបទអំណាន • ៦គំរូលិខិត និងលំហាត់ QCM ២០សំណួរសម្រាប់គ្រប់ចំណុចរងទាំង ២៥ (សរុប ៥០០ សំណួរ QCM)។
-          </p>
+    <!-- Compact Hero Progress & Instant Pronouncer Banner -->
+    <section class="pro-card p-3.5 sm:p-4 bg-gradient-to-br from-white via-white to-blue-50/40 space-y-3 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 border-b border-slate-100 pb-2.5">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="text-xs sm:text-sm font-extrabold text-blue-700">✨ មេរៀនភាសាអង់គ្លេសតាមលំដាប់ Step-by-Step (៨ ជំហានធំ + Reading Starter 1–3)</span>
         </div>
-        <!-- Quick Mastery Progress Bar -->
-        <div class="w-full lg:w-64 bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 shrink-0">
-          <div class="flex items-center justify-between text-[11px] font-bold text-slate-700 mb-1">
-            <span>វឌ្ឍនភាពការសិក្សារបស់អ្នក</span>
-            <span id="progressPercentText" class="text-blue-700">0%</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-            <div id="progressBarFill" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 5%"></div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="switchTab('readingstarter')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-600 to-violet-600 hover:opacity-95 text-white font-extrabold text-xs cursor-pointer shadow-xs transition">
+            📚 Reading Starter 1–3 (60 Units · IPA)
+          </button>
+          <div class="w-48 sm:w-56 bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-1.5 shrink-0">
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-700 mb-1">
+              <span>វឌ្ឍនភាព</span>
+              <span id="progressPercentText" class="text-blue-700">0%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
+              <div id="progressBarFill" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 5%"></div>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Instant Search & Text-to-Speech Bar -->
-      <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
+      <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2">
         <div class="flex-1 relative">
           <input
             type="text"
             id="globalSearchInput"
             oninput="handleGlobalSearch(this.value)"
-            placeholder="🔍 វាយពាក្យ ឬប្រយោគអង់គ្លេស/ខ្មែរណាមួយ ដើម្បីស្វែងរកក្នុងឃ្លាំងមេរៀន ឬឱ្យប្រព័ន្ធអានសំឡេង..."
-            class="w-full pl-3.5 pr-8 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 shadow-2xs"
+            placeholder="🔍 វាយពាក្យ ឬប្រយោគអង់គ្លេស/ខ្មែរណាមួយ ដើម្បីស្វែងរក ឬឱ្យប្រព័ន្ធអានសំឡេង..."
+            class="w-full pl-3.5 pr-8 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 shadow-2xs"
           />
           <button onclick="clearGlobalSearch()" id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer">✕</button>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap shrink-0">
-          <button onclick="speakCustomInput(0.92)" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer inline-flex items-center gap-1.5 shadow-2xs">
-            <span>🔊</span>
-            <span>អានធម្មតា</span>
-          </button>
-          <button onclick="speakCustomInput(0.58)" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs cursor-pointer inline-flex items-center gap-1.5">
-            <span>🐢</span>
-            <span>អានយឺតៗច្បាស់ៗ</span>
-          </button>
+          <button onclick="speakCustomInput(0.92, 'en-US')" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer inline-flex items-center gap-1 shadow-2xs">🇺🇸 US</button>
+          <button onclick="speakCustomInput(0.92, 'en-GB')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer inline-flex items-center gap-1 shadow-2xs">🇬🇧 UK</button>
+          <button onclick="speakCustomInput(0.58)" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs cursor-pointer inline-flex items-center gap-1">🐢 យឺតៗ</button>
         </div>
-      </div>
-
-      <!-- Featured Reading Starter Series Launch Strip -->
-      <div class="rounded-2xl bg-gradient-to-r from-sky-600 via-indigo-600 to-violet-600 p-3.5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">📚</div>
-          <div>
-            <div class="font-en font-extrabold text-xs sm:text-sm tracking-tight">
-              Reading Starter Series (Book 1 · Book 2 · Book 3 — 60 Units)
-            </div>
-            <div class="text-[11px] text-white/90 font-medium">
-              អភិវឌ្ឍការអានភាសាអង់គ្លេសតាមសៀវភៅ ១–៣ · មានសទ្ទសញ្ញា IPA · សំឡេង 🇺🇸 US & 🇬🇧 UK · រូបភាពអត្ថបទស្រស់ស្អាត
-            </div>
-          </div>
-        </div>
-        <button onclick="switchTab('readingstarter')" class="px-4 py-2 rounded-xl bg-white text-indigo-700 hover:bg-sky-50 font-extrabold text-xs cursor-pointer shadow-xs shrink-0 transition">
-          📖 បើកមេរៀន Reading Starter 1–3 →
-        </button>
       </div>
 
       <!-- Instant Search / Breakdown Results -->
@@ -351,6 +326,27 @@
       introGrade: "Grade 5",
       introYears: "8",
       dialogueIndex: 0,
+      socialPhraseIdx: 0,
+      classroomItemIdx: 0,
+      classroomStepMode: "main", // 'main' | 'qcm'
+      classroomViewAll: false,
+      phonicsRuleIdx: 0,
+      phonicsAlphaIdx: 0,
+      phonicsNumIdx: 0,
+      phonicsViewAll: false,
+      dialogueStep: "phrases", // 'phrases' | 'roleplay' | 'qcm'
+      vocabStep: "cards", // 'cards' | 'flip' | 'game' | 'qcm'
+      vocabItemIdx: 0,
+      vocabViewAll: false,
+      grammarStep: "pronouns", // 'pronouns' | 'wh' | 'tenses' | 'puzzle' | 'qcm'
+      whIdx: 0,
+      grammarLessonIdx: 0,
+      speakingStep: "coach", // 'coach' | 'intro' | 'qcm'
+      quizStep: "reading", // 'reading' | 'letters' | 'assess' | 'qcm'
+      letterIdx: 0,
+      assessIdx: 0,
+      qcmIndexBySub: {},
+      qcmViewAllBySub: {},
       puzzleIndex: 0,
       puzzleSelected: [],
       readingIndex: 0,
@@ -475,18 +471,21 @@
       saveState();
     }
 
-    function speakEnglish(text, customRate, onEndCallback) {
+    function speakEnglish(text, customRate, onEndCallback, accentOverride) {
       if (!text) return;
+      const targetAccent = accentOverride || state.accent || "en-US";
       try {
         if (window.speechSynthesis) {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = state.accent || "en-US";
+          utter.lang = targetAccent;
           utter.rate = customRate || state.speed || 0.92;
-          utter.pitch = 1.0;
+          utter.pitch = targetAccent === "en-GB" ? 1.02 : 1.0;
           const voices = window.speechSynthesis.getVoices() || [];
-          const preferred = voices.find(v => v.lang === state.accent && (v.name.includes("Natural") || v.name.includes("Google") || v.name.includes("Samantha") || v.name.includes("Daniel"))) ||
-                            voices.find(v => v.lang && v.lang.startsWith(state.accent.slice(0, 2)));
+          const preferred =
+            voices.find(v => (v.lang || "").replace("_", "-").toLowerCase() === targetAccent.toLowerCase() && /natural|google|samantha|daniel|serena|kate|libby/i.test(v.name)) ||
+            voices.find(v => (v.lang || "").replace("_", "-").toLowerCase() === targetAccent.toLowerCase()) ||
+            voices.find(v => v.lang && v.lang.toLowerCase().startsWith(targetAccent.slice(0, 2).toLowerCase()));
           if (preferred) utter.voice = preferred;
           if (onEndCallback) utter.onend = onEndCallback;
           window.speechSynthesis.speak(utter);
@@ -496,10 +495,10 @@
       }
     }
 
-    function speakCustomInput(rate) {
+    function speakCustomInput(rate, accentOverride) {
       const inp = document.getElementById("globalSearchInput");
       const val = inp && inp.value.trim() ? inp.value.trim() : "Good morning everyone! Welcome to our modern English self-development center.";
-      speakEnglish(val, rate);
+      speakEnglish(val, rate, null, accentOverride);
     }
 
     function renderClickableWordPills(sentence) {
@@ -693,6 +692,37 @@
       renderActiveModule();
     }
 
+    function buildStepNavBar(steps, activeId, onSelectFnName) {
+      return `
+        <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-slate-100">
+          ${steps.map((s, idx) => {
+            const isAct = s.id === activeId;
+            return `
+              <button onclick="${onSelectFnName}('${s.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer inline-flex items-center gap-1.5 ${
+                isAct ? 'bg-blue-600 border-blue-600 text-white shadow-2xs' : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
+              }">
+                <span>ជំហាន ${idx + 1}៖ ${s.label}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function buildItemPager(idx, total, stateField, labelUnit = "ផ្ទាំង") {
+      return `
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 flex-wrap">
+          <button ${idx <= 0 ? 'disabled' : ''} onclick="state.${stateField}=${Math.max(0, idx - 1)};saveState();renderActiveModule();" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            ← ${labelUnit}មុន
+          </button>
+          <span class="text-xs font-extrabold text-slate-600">${labelUnit}ទី ${idx + 1} / ${total}</span>
+          <button ${idx >= total - 1 ? 'disabled' : ''} onclick="state.${stateField}=${Math.min(total - 1, idx + 1)};saveState();renderActiveModule();" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-2xs">
+            ${labelUnit}បន្ទាប់ →
+          </button>
+        </div>
+      `;
+    }
+
     function renderSubSectionQcmBox(moduleKey) {
       const catalog = (window.SUBSECTION_QCM_CATALOG && window.SUBSECTION_QCM_CATALOG[moduleKey]) || [];
       if (!catalog.length || typeof window.getSubSectionQCM !== "function") return "";
@@ -700,6 +730,8 @@
       if (!state.qcmSubKeyByModule) state.qcmSubKeyByModule = {};
       if (!state.qcmAnswersBySub) state.qcmAnswersBySub = {};
       if (!state.qcmSubmittedBySub) state.qcmSubmittedBySub = {};
+      if (!state.qcmIndexBySub) state.qcmIndexBySub = {};
+      if (!state.qcmViewAllBySub) state.qcmViewAllBySub = {};
 
       let activeSubId = state.qcmSubKeyByModule[moduleKey];
       if (!activeSubId || !catalog.some(c => c.id === activeSubId)) {
@@ -711,6 +743,9 @@
       const questions = qcmData.questions || [];
       const ansMap = state.qcmAnswersBySub[activeSubId] || {};
       const isSubmitted = !!state.qcmSubmittedBySub[activeSubId];
+      const viewAll = !!state.qcmViewAllBySub[activeSubId];
+      const safeQ = Math.max(0, Math.min(questions.length - 1, state.qcmIndexBySub[activeSubId] || 0));
+      state.qcmIndexBySub[activeSubId] = safeQ;
 
       let answeredCount = Object.keys(ansMap).length;
       let correctCount = 0;
@@ -719,15 +754,58 @@
         if (ansMap[idx] === rightAns) correctCount++;
       });
 
+      const renderQCard = (item, qIdx) => {
+        const opts = item.options || item.opts || [];
+        const rightAns = item.correct !== undefined ? item.correct : item.ans;
+        const pickedIdx = ansMap[qIdx];
+        const isAnswered = pickedIdx !== undefined;
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border ${isSubmitted ? (pickedIdx === rightAns ? 'border-emerald-300' : 'border-rose-300') : isAnswered ? 'border-indigo-300' : 'border-slate-200'} space-y-3 shadow-2xs">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200/60 text-xs font-extrabold shrink-0">
+                សំណួរទី ${qIdx + 1} / ${questions.length}
+              </span>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="speakEnglish('${escapeJs(opts[rightAns] || '')}', 0.88, null, 'en-US')" class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-bold cursor-pointer">🇺🇸</button>
+                <button onclick="speakEnglish('${escapeJs(opts[rightAns] || '')}', 0.88, null, 'en-GB')" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold cursor-pointer">🇬🇧</button>
+              </div>
+            </div>
+
+            <div class="font-extrabold text-sm sm:text-base text-slate-900 leading-relaxed break-anywhere">${item.q}</div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${opts.map((opt, oIdx) => {
+                const picked = pickedIdx === oIdx;
+                let btnStyle = picked
+                  ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+                  : "bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200";
+                if (isSubmitted) {
+                  if (oIdx === rightAns) btnStyle = "bg-emerald-600 text-white border-emerald-600";
+                  else if (picked && oIdx !== rightAns) btnStyle = "bg-rose-600 text-white border-rose-600";
+                }
+                return `
+                  <button onclick="answerSubQcm('${activeSubId}', ${qIdx}, ${oIdx})" class="p-3 rounded-xl border text-left font-semibold text-xs sm:text-sm font-en transition cursor-pointer break-anywhere ${btnStyle}">
+                    <span class="font-extrabold mr-1">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${(isSubmitted || isAnswered) ? `
+              <div class="text-xs ${pickedIdx === rightAns ? 'text-emerald-900 bg-emerald-50 border-emerald-200' : 'text-amber-900 bg-amber-50 border-amber-200'} p-3 rounded-xl border leading-relaxed">
+                <strong>${pickedIdx === rightAns ? '✅ ត្រឹមត្រូវ!' : '💡 ចម្លើយត្រឹមត្រូវគឺ ' + String.fromCharCode(65 + rightAns) + '៖'}</strong> ${item.exp || ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      };
+
       return `
         <div id="subSectionQcmAnchor" class="pro-card p-4 sm:p-5 space-y-4 border-2 border-indigo-200/80 bg-gradient-to-br from-white via-white to-indigo-50/30">
-          <!-- Top Header -->
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200/80 pb-3.5">
             <div class="space-y-1">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">
-                <span>📝 លំហាត់ QCM ២០ សំណួរប្រចាំចំណុចរង</span>
-                <span>•</span>
-                <span>បានឆ្លើយ ${answeredCount}/${questions.length} សំណួរ</span>
+              <div class="text-xs font-extrabold text-indigo-700">
+                📝 លំហាត់ QCM ម្តង ១ សំណួរ · បានឆ្លើយ ${answeredCount}/${questions.length} សំណួរ
               </div>
               <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${qcmData.title}</h3>
               <p class="text-xs text-slate-600">${qcmData.subtitle}</p>
@@ -739,97 +817,57 @@
                   🏆 ពិន្ទុ៖ ${correctCount} / ${questions.length} (${Math.round((correctCount / (questions.length || 1)) * 100)}%)
                 </div>
               ` : ''}
-              <button onclick="resetSubQcm('${activeSubId}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
-                🔄 ធ្វើម្តងទៀត
+              <button onclick="state.qcmViewAllBySub['${activeSubId}']=!state.qcmViewAllBySub['${activeSubId}'];renderActiveModule();" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
+                ${viewAll ? "🎯 ម្តង ១ សំណួរ" : "📋 មើលទាំង ២០"}
               </button>
-              <button onclick="submitSubQcm('${activeSubId}', ${questions.length})" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer shadow-2xs">
-                ✅ ពិនិត្យចម្លើយទាំង ២០ សំណួរ
-              </button>
+              <button onclick="resetSubQcm('${activeSubId}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">🔄 ធ្វើម្តងទៀត</button>
+              <button onclick="submitSubQcm('${activeSubId}', ${questions.length})" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer shadow-2xs">✅ បញ្ជូនទាំង ២០</button>
             </div>
           </div>
 
-          <!-- Sub-section Selector Pills -->
-          <div class="space-y-1.5">
-            <div class="text-xs font-bold text-slate-600">ជ្រើសរើសចំណុចរងដើម្បីធ្វើលំហាត់ QCM (ចំណុចរងនីមួយៗមាន ២០ សំណួរដាច់ដោយឡែក)៖</div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              ${catalog.map(sub => {
-                const subAns = state.qcmAnswersBySub[sub.id] || {};
-                const subDone = !!state.qcmSubmittedBySub[sub.id];
-                const cnt = Object.keys(subAns).length;
-                const isAct = sub.id === activeSubId;
-                return `
-                  <button onclick="selectSubQcm('${moduleKey}', '${sub.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer inline-flex items-center gap-1.5 ${isAct ? 'bg-indigo-600 border-indigo-600 text-white shadow-2xs' : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'}">
-                    <span>${sub.label}</span>
-                    <span class="px-1.5 py-0.2 rounded-md text-[10px] ${isAct ? 'bg-indigo-800 text-white' : subDone ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
-                      ${subDone ? '✓ 20/20' : `${cnt}/20`}
-                    </span>
-                  </button>
-                `;
-              }).join("")}
-            </div>
-          </div>
-
-          <!-- 20 QCM Question Cards Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            ${questions.map((item, qIdx) => {
-              const opts = item.options || item.opts || [];
-              const rightAns = item.correct !== undefined ? item.correct : item.ans;
-              const pickedIdx = ansMap[qIdx];
-              const isAnswered = pickedIdx !== undefined;
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${catalog.map(sub => {
+              const subAns = state.qcmAnswersBySub[sub.id] || {};
+              const subDone = !!state.qcmSubmittedBySub[sub.id];
+              const cnt = Object.keys(subAns).length;
+              const isAct = sub.id === activeSubId;
               return `
-                <div class="p-4 rounded-2xl bg-white border ${isSubmitted ? (pickedIdx === rightAns ? 'border-emerald-300' : 'border-rose-300') : isAnswered ? 'border-indigo-300' : 'border-slate-200'} space-y-2.5 flex flex-col justify-between shadow-2xs">
-                  <div class="space-y-2.5">
-                    <div class="flex items-start justify-between gap-2">
-                      <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200/60 text-xs font-extrabold shrink-0">
-                        សំណួរទី ${qIdx + 1} / ${questions.length}
-                      </span>
-                      <button onclick="speakEnglish('${escapeJs(opts[rightAns] || '')}', 0.88)" class="text-xs font-bold text-blue-600 hover:text-blue-800 cursor-pointer shrink-0" title="ស្តាប់សំឡេងអង់គ្លេស">
-                        🔊 ស្តាប់សូរ
-                      </button>
-                    </div>
-
-                    <div class="font-extrabold text-xs sm:text-sm text-slate-900 leading-relaxed break-anywhere">
-                      ${item.q}
-                    </div>
-
-                    <div class="grid grid-cols-1 gap-1.5">
-                      ${opts.map((opt, oIdx) => {
-                        const picked = pickedIdx === oIdx;
-                        let btnStyle = picked
-                          ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-                          : "bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200";
-                        if (isSubmitted) {
-                          if (oIdx === rightAns) btnStyle = "bg-emerald-600 text-white border-emerald-600";
-                          else if (picked && oIdx !== rightAns) btnStyle = "bg-rose-600 text-white border-rose-600";
-                        }
-                        return `
-                          <button onclick="answerSubQcm('${activeSubId}', ${qIdx}, ${oIdx})" class="p-2.5 rounded-xl border text-left font-semibold text-xs font-en transition cursor-pointer break-anywhere ${btnStyle}">
-                            <span class="font-extrabold mr-1">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
-                          </button>
-                        `;
-                      }).join("")}
-                    </div>
-                  </div>
-
-                  ${(isSubmitted || isAnswered) ? `
-                    <div class="text-xs ${pickedIdx === rightAns ? 'text-emerald-900 bg-emerald-50 border-emerald-200' : 'text-amber-900 bg-amber-50 border-amber-200'} p-2.5 rounded-xl border mt-2 leading-relaxed">
-                      <strong>${pickedIdx === rightAns ? '✅ ត្រឹមត្រូវ!' : '💡 ចម្លើយត្រឹមត្រូវគឺ ' + String.fromCharCode(65 + rightAns) + '៖'}</strong> ${item.exp || ''}
-                    </div>
-                  ` : ''}
-                </div>
+                <button onclick="selectSubQcm('${moduleKey}', '${sub.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer inline-flex items-center gap-1.5 ${isAct ? 'bg-indigo-600 border-indigo-600 text-white shadow-2xs' : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'}">
+                  <span>${sub.label}</span>
+                  <span class="px-1.5 py-0.2 rounded-md text-[10px] ${isAct ? 'bg-indigo-800 text-white' : subDone ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+                    ${subDone ? '✓ 20/20' : `${cnt}/20`}
+                  </span>
+                </button>
               `;
             }).join("")}
           </div>
 
-          <!-- Bottom Action Bar -->
-          <div class="flex items-center justify-between pt-3 border-t border-slate-200/80 flex-wrap gap-2">
-            <button onclick="resetSubQcm('${activeSubId}')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
-              🔄 សម្អាតចម្លើយធ្វើម្តងទៀត
-            </button>
-            <button onclick="submitSubQcm('${activeSubId}', ${questions.length})" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer shadow-xs">
-              ✅ បញ្ជូនចម្លើយ និងមើលពិន្ទុសរុប (${answeredCount}/${questions.length})
-            </button>
-          </div>
+          ${viewAll ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${questions.map((item, qIdx) => renderQCard(item, qIdx)).join("")}
+            </div>
+          ` : `
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${questions.map((item, qIdx) => {
+                const picked = ansMap[qIdx] !== undefined;
+                const rightAns = item.correct !== undefined ? item.correct : item.ans;
+                let cls = qIdx === safeQ
+                  ? "bg-indigo-600 border-indigo-600 text-white"
+                  : picked
+                    ? (isSubmitted ? (ansMap[qIdx] === rightAns ? "bg-emerald-100 border-emerald-300 text-emerald-800" : "bg-rose-100 border-rose-300 text-rose-800") : "bg-indigo-50 border-indigo-300 text-indigo-800")
+                    : "bg-white border-slate-200 text-slate-700";
+                return `<button onclick="state.qcmIndexBySub['${activeSubId}']=${qIdx};saveState();renderActiveModule();" class="w-8 h-8 rounded-xl border text-xs font-extrabold cursor-pointer ${cls}">${qIdx + 1}</button>`;
+              }).join("")}
+            </div>
+
+            ${questions.length ? renderQCard(questions[safeQ], safeQ) : ''}
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200/80 flex-wrap gap-2">
+              <button ${safeQ <= 0 ? 'disabled' : ''} onclick="state.qcmIndexBySub['${activeSubId}']=${Math.max(0, safeQ - 1)};saveState();renderActiveModule();" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer disabled:opacity-40">← សំណួរមុន</button>
+              <span class="text-xs font-bold text-slate-600">សំណួរទី ${safeQ + 1} / ${questions.length}</span>
+              <button ${safeQ >= questions.length - 1 ? 'disabled' : ''} onclick="state.qcmIndexBySub['${activeSubId}']=${Math.min(questions.length - 1, safeQ + 1)};saveState();renderActiveModule();" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs cursor-pointer disabled:opacity-40">សំណួរបន្ទាប់ →</button>
+            </div>
+          `}
         </div>
       `;
     }
@@ -837,160 +875,227 @@
     // ------------------------------------------
     // LESSON 1: ALPHABET A-Z (3 EXAMPLES EACH), 22 PHONICS RULES & NUMBERS/TIME
     // ------------------------------------------
+    function selectPhonicsStep(stepId) {
+      state.phonicsSection = stepId;
+      if (stepId === "rules") state.qcmSubKeyByModule["phonics"] = "phonics_rules";
+      else if (stepId === "alphabet") state.qcmSubKeyByModule["phonics"] = "phonics_alphabet";
+      else if (stepId === "numbers") state.qcmSubKeyByModule["phonics"] = "phonics_numbers";
+      saveState();
+      renderActiveModule();
+    }
+
     function renderPhonicsModule(container) {
+      const steps = [
+        { id: "rules", label: "ក្បួនអាន (២២)" },
+        { id: "alphabet", label: "អក្ខរក្រម A–Z" },
+        { id: "numbers", label: "ថ្ងៃខែ & លេខ" },
+        { id: "qcm", label: "លំហាត់ QCM" }
+      ];
+      const activeStep = state.phonicsSection || "rules";
       let subContent = "";
 
-      if (state.phonicsSection === "alphabet") {
+      if (activeStep === "qcm") {
+        subContent = renderSubSectionQcmBox("phonics");
+      } else if (activeStep === "alphabet") {
+        const safeA = Math.max(0, Math.min(ALPHABET_DATA.length - 1, state.phonicsAlphaIdx || 0));
+        state.phonicsAlphaIdx = safeA;
+        const renderAlphaCard = (item) => {
+          const exList = item.examples || [];
+          const allWordsSpeech = item.l.split(' ')[0] + '. ' + exList.map(x => x.en).join(', ');
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between border-b border-slate-200/70 pb-3 flex-wrap gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="w-12 h-12 rounded-2xl bg-blue-600 text-white font-en font-extrabold text-xl flex items-center justify-center shadow-xs">${item.l}</span>
+                  <div>
+                    <div class="text-sm font-extrabold text-slate-900">អានថា៖ [${item.name}] <span class="text-indigo-700 font-en ml-1">${item.ipa || ''}</span></div>
+                    <div class="text-xs font-bold text-emerald-700 mt-0.5">${item.sound}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="speakEnglish('${escapeJs(allWordsSpeech)}', 0.82, null, 'en-US')" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer">🇺🇸 US</button>
+                  <button onclick="speakEnglish('${escapeJs(allWordsSpeech)}', 0.82, null, 'en-GB')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">🇬🇧 UK</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                ${exList.map(ex => `
+                  <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-col justify-between gap-2">
+                    <div>
+                      <div class="font-extrabold text-base text-slate-900 font-en">${ex.en}</div>
+                      <div class="text-xs text-blue-700 font-semibold">[${ex.ph}]</div>
+                      <div class="text-xs font-bold text-emerald-800 mt-0.5">${ex.kh}</div>
+                    </div>
+                    <div class="flex items-center gap-1 pt-1">
+                      <button onclick="speakEnglish('${escapeJs(ex.en)}', 0.80, null, 'en-US')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 text-[11px] font-bold cursor-pointer">🇺🇸</button>
+                      <button onclick="speakEnglish('${escapeJs(ex.en)}', 0.80, null, 'en-GB')" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold cursor-pointer">🇬🇧</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        };
+
         subContent = `
           <div class="pro-card p-4 sm:p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">តារាងអក្ខរក្រមភាសាអង់គ្លេសទាំង ២៦ តួ (A–Z) រួមជាមួយពាក្យគំរូ ៧៨ ពាក្យ</h3>
-                <p class="text-xs text-slate-600">ចុចលើតួអក្សរ ឬពាក្យគំរូនីមួយៗដើម្បីស្តាប់សំឡេងបញ្ចេញសូរច្បាស់ៗ។</p>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">អក្ខរក្រម A–Z (ម្តង ១ តួអក្សរ · ៧៨ ពាក្យគំរូ)</h3>
+                <p class="text-xs text-slate-600">ចុចលើអក្សរខាងក្រោមដើម្បីរៀនម្តងមួយផ្ទាំង ឬប្តូរមើលទាំងអស់</p>
               </div>
-              <button onclick="speakEnglish('A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z', 0.8)" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer self-start">
-                🔊 ស្តាប់អាន A ដល់ Z ទាំងអស់
+              <button onclick="state.phonicsViewAll=!state.phonicsViewAll;renderActiveModule();" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer self-start">
+                ${state.phonicsViewAll ? "🎯 មើលម្តង ១ តួ" : "📋 មើលទាំង ២៦ តួ"}
               </button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              ${ALPHABET_DATA.map(item => {
-                const exList = item.examples || [];
-                const allWordsSpeech = item.l.split(' ')[0] + '. ' + exList.map(x => x.en).join(', ');
-                return `
-                  <div class="p-3.5 rounded-2xl bg-slate-50/80 hover:bg-blue-50/40 border border-slate-200 hover:border-blue-300 transition flex flex-col justify-between gap-2.5">
-                    <div class="flex items-center justify-between border-b border-slate-200/70 pb-2">
-                      <div class="flex items-center gap-2">
-                        <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-en font-extrabold text-base flex items-center justify-center">${item.l}</span>
-                        <div>
-                          <div class="text-xs font-extrabold text-slate-900">អានថា៖ [${item.name}] <span class="text-slate-500 font-en">${item.ipa || ''}</span></div>
-                          <div class="text-[11px] font-bold text-emerald-700">${item.sound}</div>
-                        </div>
-                      </div>
-                      <button onclick="speakEnglish('${escapeJs(allWordsSpeech)}', 0.82)" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold cursor-pointer">🔊 ស្តាប់</button>
-                    </div>
-                    <div class="space-y-1.5">
-                      ${exList.map(ex => `
-                        <button onclick="speakEnglish('${escapeJs(ex.en)}', 0.80)" class="w-full p-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200/80 flex items-center justify-between text-left text-xs cursor-pointer">
-                          <div>
-                            <span class="font-extrabold text-slate-900 font-en">${ex.en}</span>
-                            <span class="text-blue-700 font-semibold ml-1">[${ex.ph}]</span>
-                          </div>
-                          <span class="font-bold text-emerald-800">${ex.kh} 🔊</span>
-                        </button>
-                      `).join("")}
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
+            ${state.phonicsViewAll ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${ALPHABET_DATA.map(renderAlphaCard).join("")}</div>
+            ` : `
+              <div class="flex items-center gap-1 flex-wrap">
+                ${ALPHABET_DATA.map((it, idx) => `
+                  <button onclick="state.phonicsAlphaIdx=${idx};renderActiveModule();" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold font-en border cursor-pointer ${
+                    idx === safeA ? "bg-blue-600 border-blue-600 text-white" : "bg-slate-50 border-slate-200 text-slate-700"
+                  }">${it.l.split(' ')[0]}</button>
+                `).join("")}
+              </div>
+              ${ALPHABET_DATA.length ? renderAlphaCard(ALPHABET_DATA[safeA]) : ""}
+              ${buildItemPager(safeA, ALPHABET_DATA.length, "phonicsAlphaIdx", "តួអក្សរ")}
+            `}
           </div>
         `;
-      } else if (state.phonicsSection === "numbers") {
+      } else if (activeStep === "numbers") {
+        const safeN = Math.max(0, Math.min(DAYS_MONTHS_NUMBERS.length - 1, state.phonicsNumIdx || 0));
+        state.phonicsNumIdx = safeN;
+        const d = DAYS_MONTHS_NUMBERS[safeN];
         subContent = `
           <div class="pro-card p-4 sm:p-5 space-y-4">
-            <div class="border-b border-slate-100 pb-3">
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">ថ្ងៃទាំង ៧ ខែទាំង ១២ លេខរាប់ លេខលំដាប់ និងការប្រាប់ម៉ោង</h3>
-              <p class="text-xs text-slate-600">ចុចលើប្រអប់នីមួយៗដើម្បីស្តាប់ការបញ្ចេញសំឡេងត្រឹមត្រូវ។</p>
+            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3 flex-wrap">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">ថ្ងៃទាំង ៧ ខែទាំង ១២ លេខរាប់ និងម៉ោង</h3>
+                <p class="text-xs text-slate-600">បង្ហាញម្តង ១ ផ្ទាំង ងាយស្រួលស្តាប់ និងអានតាម</p>
+              </div>
+              <button onclick="state.phonicsViewAll=!state.phonicsViewAll;renderActiveModule();" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
+                ${state.phonicsViewAll ? "🎯 មើលម្តង ១ ផ្ទាំង" : "📋 មើលទាំងអស់"}
+              </button>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              ${DAYS_MONTHS_NUMBERS.map(d => `
-                <button onclick="speakEnglish('${escapeJs(d.en.replace(/•/g, ','))}', 0.82)" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-400 text-left flex items-start justify-between gap-2 cursor-pointer transition">
-                  <div class="space-y-1">
-                    <div class="font-extrabold text-sm text-slate-900 font-en break-anywhere">${d.en}</div>
-                    <div class="text-xs text-blue-800 font-semibold">សូរអានខ្មែរ៖ ${d.pro}</div>
-                    <div class="text-xs font-bold text-emerald-800">អត្ថន័យ៖ ${d.kh}</div>
+            ${state.phonicsViewAll ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${DAYS_MONTHS_NUMBERS.map(item => `
+                  <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="font-extrabold text-sm text-slate-900 font-en">${item.en}</div>
+                    <div class="text-xs text-blue-800 font-semibold">សូរអាន៖ ${item.pro}</div>
+                    <div class="text-xs font-bold text-emerald-800">${item.kh}</div>
+                    <div class="flex gap-1.5 pt-1">
+                      <button onclick="speakEnglish('${escapeJs(item.en.replace(/•/g, ','))}', 0.82, null, 'en-US')" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold cursor-pointer">🇺🇸 US</button>
+                      <button onclick="speakEnglish('${escapeJs(item.en.replace(/•/g, ','))}', 0.82, null, 'en-GB')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold cursor-pointer">🇬🇧 UK</button>
+                    </div>
                   </div>
-                  <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">🔊</span>
-                </button>
-              `).join("")}
-            </div>
+                `).join("")}
+              </div>
+            ` : `
+              ${d ? `
+                <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-50 to-sky-50/60 border border-slate-200 space-y-3">
+                  <div class="font-extrabold text-lg text-slate-900 font-en leading-relaxed">${d.en}</div>
+                  <div class="text-sm text-blue-800 font-semibold">សូរអានខ្មែរ៖ ${d.pro}</div>
+                  <div class="text-sm font-extrabold text-emerald-800">អត្ថន័យ៖ ${d.kh}</div>
+                  <div class="flex gap-2 pt-2">
+                    <button onclick="speakEnglish('${escapeJs(d.en.replace(/•/g, ','))}', 0.82, null, 'en-US')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer">🇺🇸 ស្តាប់ US</button>
+                    <button onclick="speakEnglish('${escapeJs(d.en.replace(/•/g, ','))}', 0.82, null, 'en-GB')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">🇬🇧 ស្តាប់ UK</button>
+                  </div>
+                </div>
+              ` : ""}
+              ${buildItemPager(safeN, DAYS_MONTHS_NUMBERS.length, "phonicsNumIdx", "ផ្ទាំង")}
+            `}
           </div>
         `;
       } else {
         const groups = [
-          { id: "all", label: `ទាំងអស់ (${PHONICS_RULES.length} ក្បួន)` },
-          { id: "vowels", label: "១. ស្រៈខ្លី, ស្រៈវែង & ស្រៈផ្សំ (Vowels)" },
-          { id: "digraphs", label: "២. ព្យញ្ជនៈផ្សំ (th, sh, ch, ph, wh, ng)" },
-          { id: "silent", label: "៣. អក្សរស្ងាត់មិនបញ្ចេញសំឡេង (Silent Letters)" },
-          { id: "suffixes", label: "៤. កន្ទុយពាក្យ (-tion, -ture, -ous, -ed)" }
+          { id: "all", label: `ទាំងអស់ (${PHONICS_RULES.length})` },
+          { id: "vowels", label: "ស្រៈ (Vowels)" },
+          { id: "digraphs", label: "ព្យញ្ជនៈផ្សំ" },
+          { id: "silent", label: "អក្សរស្ងាត់" },
+          { id: "suffixes", label: "កន្ទុយពាក្យ" }
         ];
-        const filtered = state.phonicsFilter === "all"
-          ? PHONICS_RULES
-          : PHONICS_RULES.filter(r => r.group === state.phonicsFilter);
+        const filtered = state.phonicsFilter === "all" ? PHONICS_RULES : PHONICS_RULES.filter(r => r.group === state.phonicsFilter);
+        const safeR = Math.max(0, Math.min(filtered.length - 1, state.phonicsRuleIdx || 0));
+        state.phonicsRuleIdx = safeR;
+
+        const renderRuleCard = (rule) => `
+          <div class="pro-card p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5 flex-wrap">
+                <div>
+                  <div class="text-base sm:text-lg font-extrabold text-blue-700 font-en">${rule.symbol}</div>
+                  <div class="text-xs font-bold text-slate-600 mt-0.5">ទម្រង់អក្សរ៖ <span class="font-en text-slate-900">${rule.pattern}</span></div>
+                </div>
+                <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">${rule.khSound}</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${rule.words.map(w => `
+                  <button onclick="speakEnglish('${escapeJs(w.en)}', 0.8)" class="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-left transition flex items-center justify-between gap-1 cursor-pointer">
+                    <div>
+                      <div class="font-extrabold text-xs sm:text-sm text-slate-900 font-en">${w.en}</div>
+                      <div class="text-[11px] text-blue-700 font-semibold">[${w.khPro}]</div>
+                      <div class="text-[11px] text-slate-600">${w.kh}</div>
+                    </div>
+                    <span class="text-blue-600 text-xs shrink-0">🔊</span>
+                  </button>
+                `).join("")}
+              </div>
+              <div class="p-3 rounded-xl bg-blue-50/50 border border-blue-200/70 space-y-1">
+                <div class="text-xs sm:text-sm font-bold text-slate-900 font-en">"${rule.sentence}"</div>
+                <div class="text-xs text-slate-700">${rule.sentenceKh}</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="speakEnglish('${escapeJs(rule.words.map(w => w.en).join(', ') + '. ' + rule.sentence)}', 0.90, null, 'en-US')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs cursor-pointer">🇺🇸 ស្តាប់ US</button>
+                <button onclick="speakEnglish('${escapeJs(rule.words.map(w => w.en).join(', ') + '. ' + rule.sentence)}', 0.90, null, 'en-GB')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs cursor-pointer">🇬🇧 ស្តាប់ UK</button>
+                <button onclick="speakEnglish('${escapeJs(rule.words.map(w => w.en).join(', ') + '. ' + rule.sentence)}', 0.58)" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">🐢 យឺតៗ</button>
+              </div>
+              <button onclick="toggleMastered('${rule.id}', '${escapeJs(rule.symbol)}')" class="px-3 py-1.5 rounded-lg font-bold text-xs border cursor-pointer ${state.masteredIds.includes(rule.id) ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-200 text-slate-600'}">
+                ${state.masteredIds.includes(rule.id) ? '✓ ចេះហើយ' : '○ កត់ថាចេះ'}
+              </button>
+            </div>
+          </div>
+        `;
 
         subContent = `
-          <div class="space-y-4">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              ${groups.map(g => `
-                <button onclick="state.phonicsFilter='${g.id}';renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${state.phonicsFilter === g.id ? 'bg-blue-600 border-blue-600 text-white shadow-2xs' : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'}">
-                  ${g.label}
-                </button>
-              `).join("")}
+          <div class="pro-card p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${groups.map(g => `
+                  <button onclick="state.phonicsFilter='${g.id}';state.phonicsRuleIdx=0;renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${state.phonicsFilter === g.id ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-slate-200 text-slate-700'}">${g.label}</button>
+                `).join("")}
+              </div>
+              <button onclick="state.phonicsViewAll=!state.phonicsViewAll;renderActiveModule();" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
+                ${state.phonicsViewAll ? "🎯 ម្តង ១ ក្បួន" : "📋 មើលទាំងអស់"}
+              </button>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              ${filtered.map(rule => `
-                <div class="pro-card pro-card-hover p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
-                  <div class="space-y-3">
-                    <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5 flex-wrap">
-                      <div>
-                        <div class="text-sm sm:text-base font-extrabold text-blue-700 font-en">${rule.symbol}</div>
-                        <div class="text-xs font-bold text-slate-600 mt-0.5">ទម្រង់អក្សរ៖ <span class="font-en text-slate-900">${rule.pattern}</span></div>
-                      </div>
-                      <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">${rule.khSound}</span>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                      ${rule.words.map(w => `
-                        <button onclick="speakEnglish('${escapeJs(w.en)}', 0.8)" class="p-2 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-left transition flex items-center justify-between gap-1 cursor-pointer">
-                          <div>
-                            <div class="font-extrabold text-xs sm:text-sm text-slate-900 font-en">${w.en}</div>
-                            <div class="text-[11px] text-blue-700 font-semibold">[${w.khPro}]</div>
-                            <div class="text-[11px] text-slate-600">${w.kh}</div>
-                          </div>
-                          <span class="text-blue-600 text-xs shrink-0">🔊</span>
-                        </button>
-                      `).join("")}
-                    </div>
-
-                    <div class="p-3 rounded-xl bg-blue-50/50 border border-blue-200/70 space-y-1">
-                      <div class="text-xs font-bold text-slate-900 font-en">"${rule.sentence}"</div>
-                      <div class="text-xs text-slate-700">${rule.sentenceKh}</div>
-                    </div>
-                  </div>
-
-                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 flex-wrap">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <button onclick="speakEnglish('${escapeJs(rule.words.map(w => w.en).join(', ') + '. ' + rule.sentence)}', 0.90)" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer">🔊 ស្តាប់ធម្មតា</button>
-                      <button onclick="speakEnglish('${escapeJs(rule.words.map(w => w.en).join(', ') + '. ' + rule.sentence)}', 0.58)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer">🐢 ស្តាប់យឺតៗ</button>
-                    </div>
-                    <button onclick="toggleMastered('${rule.id}', '${escapeJs(rule.symbol)}')" class="px-3 py-1.5 rounded-lg font-bold text-xs border cursor-pointer ${state.masteredIds.includes(rule.id) ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-200 text-slate-600'}">
-                      ${state.masteredIds.includes(rule.id) ? '✓ ចេះហើយ' : '○ កត់ថាចេះ'}
-                    </button>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
+            ${state.phonicsViewAll ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${filtered.map(renderRuleCard).join("")}</div>
+            ` : `
+              <div class="flex items-center gap-1 flex-wrap">
+                ${filtered.map((r, i) => `
+                  <button onclick="state.phonicsRuleIdx=${i};renderActiveModule();" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border cursor-pointer ${
+                    i === safeR ? "bg-blue-600 border-blue-600 text-white" : "bg-slate-50 border-slate-200 text-slate-700"
+                  }">${i + 1}</button>
+                `).join("")}
+              </div>
+              ${filtered.length ? renderRuleCard(filtered[safeR]) : ""}
+              ${buildItemPager(safeR, filtered.length, "phonicsRuleIdx", "ក្បួន")}
+            `}
           </div>
         `;
       }
 
       container.innerHTML = `
         <div class="space-y-4">
-          <div class="pro-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-bold text-blue-700">មេរៀនទី ១ • មូលដ្ឋានគ្រឹះនៃការអាន និងប្រកបសូរភាសាអង់គ្លេស (Phonics Mastery)</div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">ក្បួនអានប្រកបសូរទាំង ២២ ក្បួន, អក្ខរក្រម A–Z (៧៨ពាក្យ) និងលេខថ្ងៃខែម៉ោង</h2>
-            </div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <button onclick="state.phonicsSection='rules';state.qcmSubKeyByModule['phonics']='phonics_rules';renderActiveModule();" class="px-3.5 py-2 rounded-xl text-xs font-bold border cursor-pointer ${state.phonicsSection === 'rules' ? 'bg-blue-600 border-blue-600 text-white shadow-2xs' : 'bg-slate-50 border-slate-200 text-slate-700'}">📘 ក្បួនអានទាំង ២២</button>
-              <button onclick="state.phonicsSection='alphabet';state.qcmSubKeyByModule['phonics']='phonics_alphabet';renderActiveModule();" class="px-3.5 py-2 rounded-xl text-xs font-bold border cursor-pointer ${state.phonicsSection === 'alphabet' ? 'bg-blue-600 border-blue-600 text-white shadow-2xs' : 'bg-slate-50 border-slate-200 text-slate-700'}">🔤 អក្ខរក្រម A–Z (៧៨ពាក្យ)</button>
-              <button onclick="state.phonicsSection='numbers';state.qcmSubKeyByModule['phonics']='phonics_numbers';renderActiveModule();" class="px-3.5 py-2 rounded-xl text-xs font-bold border cursor-pointer ${state.phonicsSection === 'numbers' ? 'bg-blue-600 border-blue-600 text-white shadow-2xs' : 'bg-slate-50 border-slate-200 text-slate-700'}">📅 ថ្ងៃខែ លេខ & ម៉ោង</button>
-              <button onclick="scrollToModuleQcm()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">📝 លំហាត់ QCM (20 សំណួរ)</button>
-            </div>
+          <div class="pro-card p-4 sm:p-5 space-y-2.5">
+            <div class="text-xs font-bold text-blue-700">មេរៀនទី ១ • ក្បួនអានប្រកបសូរ អក្ខរក្រម & លេខ (Step-by-Step)</div>
+            ${buildStepNavBar(steps, activeStep, "selectPhonicsStep")}
           </div>
           ${subContent}
-          ${renderSubSectionQcmBox('phonics')}
         </div>
       `;
     }
@@ -1001,6 +1106,12 @@
     let autoPlayTimer = null;
     let isAutoPlayingClassroom = false;
 
+    function selectClassroomStep(stepId) {
+      state.classroomStepMode = stepId;
+      saveState();
+      renderActiveModule();
+    }
+
     function stopClassroomAutoPlay() {
       isAutoPlayingClassroom = false;
       clearTimeout(autoPlayTimer);
@@ -1009,22 +1120,21 @@
     }
 
     function startClassroomAutoPlay() {
-      const list = state.classroomFilter === "all"
-        ? CLASSROOM_PHRASES
-        : CLASSROOM_PHRASES.filter(p => p.cat === state.classroomFilter);
+      const list = state.classroomFilter === "all" ? CLASSROOM_PHRASES : CLASSROOM_PHRASES.filter(p => p.cat === state.classroomFilter);
       if (!list.length) return;
       isAutoPlayingClassroom = true;
       renderActiveModule();
-      let idx = 0;
+      let idx = state.classroomItemIdx || 0;
+      if (idx >= list.length) idx = 0;
       function nextItem() {
         if (!isAutoPlayingClassroom || idx >= list.length) {
           isAutoPlayingClassroom = false;
           renderActiveModule();
           return;
         }
+        state.classroomItemIdx = idx;
+        renderActiveModule();
         const item = list[idx++];
-        const cardEl = document.getElementById(`cp-card-${item.id}`);
-        if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
         speakEnglish(item.en, state.speed, () => {
           autoPlayTimer = setTimeout(nextItem, 1100);
         });
@@ -1033,105 +1143,103 @@
     }
 
     function renderClassroomModule(container) {
-      const cats = [
-        { id: "all", label: `ទាំងអស់ (${CLASSROOM_PHRASES.length} ប្រយោគ)` },
-        { id: "start", label: "១. ចាប់ផ្តើមម៉ោងរៀន (8)" },
-        { id: "manage", label: "២. គ្រប់គ្រងថ្នាក់រៀន (10)" },
-        { id: "praise", label: "៣. សរសើរលើកទឹកចិត្តសិស្ស (9)" },
-        { id: "check", label: "៤. ពិនិត្យការយល់ដឹង & ប្រឡង (8)" },
-        { id: "plc", label: "៥. ប្រជុំ PLC & មាតាបិតាសិស្ស (5)" },
-        { id: "end", label: "៦. បញ្ចប់មេរៀន & កិច្ចការផ្ទះ (5)" }
+      const steps = [
+        { id: "main", label: "ប្រយោគក្នុងថ្នាក់ (ម្តង ១ ផ្ទាំង)" },
+        { id: "qcm", label: "លំហាត់ QCM (២០ សំណួរ)" }
       ];
-      const filtered = CLASSROOM_PHRASES.filter(p => {
-        const matchCat = state.classroomFilter === "all" || p.cat === state.classroomFilter;
-        const q = (state.classroomSearch || "").trim().toLowerCase();
-        const matchQ = !q || p.en.toLowerCase().includes(q) || p.kh.toLowerCase().includes(q) || p.khPhonetic.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
+      const activeStep = state.classroomStepMode || "main";
+      const cats = [
+        { id: "all", label: `ទាំងអស់ (${CLASSROOM_PHRASES.length})` },
+        { id: "start", label: "ចាប់ផ្តើមម៉ោង (8)" },
+        { id: "manage", label: "គ្រប់គ្រងថ្នាក់ (10)" },
+        { id: "praise", label: "សរសើរសិស្ស (9)" },
+        { id: "check", label: "ពិនិត្យយល់ដឹង (8)" },
+        { id: "plc", label: "ប្រជុំ PLC (5)" },
+        { id: "end", label: "បញ្ចប់ម៉ោង (5)" }
+      ];
+      const filtered = CLASSROOM_PHRASES.filter(p => state.classroomFilter === "all" || p.cat === state.classroomFilter);
+      const safeIdx = Math.max(0, Math.min(filtered.length - 1, state.classroomItemIdx || 0));
+      state.classroomItemIdx = safeIdx;
 
-      container.innerHTML = `
-        <div class="space-y-4">
-          <div class="pro-card p-4 sm:p-5 space-y-3.5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="text-xs font-bold text-blue-700">មេរៀនទី ២ • ភាសាអង់គ្លេសសម្រាប់គ្រូបង្រៀនក្នុងថ្នាក់ (Classroom English Mastery)</div>
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${CLASSROOM_PHRASES.length} ប្រយោគសំខាន់បំផុតសម្រាប់ប្រើប្រាស់ក្នុងថ្នាក់រៀនប្រចាំថ្ងៃ</h2>
-                <p class="text-xs text-slate-600 mt-0.5">មានសូរអានខ្មែរ អត្ថន័យ គន្លឹះគរុកោសល្យ និងប៊ូតុងចុចស្តាប់មួយពាក្យៗ។</p>
+      const renderCard = (item, idx) => {
+        const isMastered = state.masteredIds.includes(item.id);
+        return `
+          <div id="cp-card-${item.id}" class="pro-card ${isMastered ? 'border-emerald-400' : ''} p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                <span class="px-2.5 py-0.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-200/60">ប្រយោគទី ${idx + 1} / ${filtered.length}</span>
+                <span class="${isMastered ? 'text-emerald-700' : 'text-slate-500'}">${isMastered ? '✅ ចេះចាំហើយ' : '👩‍🏫 អនុវត្តក្នុងថ្នាក់'}</span>
               </div>
-              <div class="shrink-0">
-                ${isAutoPlayingClassroom ? `
-                  <button onclick="stopClassroomAutoPlay()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer">
-                    <span>⏹</span>
-                    <span>បញ្ឈប់ការចាក់បន្តគ្នា</span>
-                  </button>
-                ` : `
-                  <button onclick="startClassroomAutoPlay()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-2xs">
-                    <span>▶</span>
-                    <span>ចាក់សំឡេងរៀនបន្តគ្នាស្វ័យប្រវត្តិ</span>
-                  </button>
-                `}
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 font-en leading-snug break-anywhere">"${item.en}"</h3>
+              <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs sm:text-sm leading-relaxed">
+                <strong class="text-blue-900">សូរអានខ្មែរ៖</strong>
+                <span class="font-semibold text-blue-950 ml-1">${item.khPhonetic}</span>
+              </div>
+              <div class="text-sm font-bold text-emerald-800">អត្ថន័យខ្មែរ៖ ${item.kh}</div>
+              ${item.tip ? `<div class="text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/70">💡 <strong>គន្លឹះប្រើប្រាស់៖</strong> ${item.tip}</div>` : ''}
+              <div class="flex items-center gap-1 flex-wrap pt-1">
+                <span class="text-[11px] font-bold text-slate-500 mr-1">ចុចស្តាប់មួយពាក្យៗ៖</span>
+                ${renderClickableWordPills(item.en)}
               </div>
             </div>
-
-            <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-slate-100">
-              ${cats.map(c => `
-                <button onclick="state.classroomFilter='${c.id}';state.qcmSubKeyByModule['classroom']='classroom_${c.id}';renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${state.classroomFilter === c.id ? 'bg-blue-600 border-blue-600 text-white shadow-2xs' : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'}">
-                  ${c.label}
-                </button>
-              `).join("")}
-              <button onclick="scrollToModuleQcm()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
-                📝 លំហាត់ QCM (20 សំណួរ)
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="speakEnglish('${escapeJs(item.en)}', 0.92, null, 'en-US')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs cursor-pointer">🇺🇸 US</button>
+                <button onclick="speakEnglish('${escapeJs(item.en)}', 0.92, null, 'en-GB')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs cursor-pointer">🇬🇧 UK</button>
+                <button onclick="speakEnglish('${escapeJs(item.en)}', 0.58)" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">🐢 យឺតៗ</button>
+                <button onclick="practicePhraseInSpeakingLab('${escapeJs(item.en)}', '${escapeJs(item.khPhonetic)}', '${escapeJs(item.kh)}')" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 font-bold text-xs cursor-pointer">🎙️ ហាត់និយាយ</button>
+              </div>
+              <button onclick="toggleMastered('${item.id}', '${escapeJs(item.en.slice(0, 22))}')" class="px-2.5 py-1.5 rounded-lg font-bold text-xs border cursor-pointer ${isMastered ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-200 text-slate-600'}">
+                ${isMastered ? '✓ ចេះហើយ' : '○ កត់ថាចេះ'}
               </button>
             </div>
           </div>
+        `;
+      };
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            ${filtered.map((item, idx) => {
-              const isMastered = state.masteredIds.includes(item.id);
-              return `
-                <div id="cp-card-${item.id}" class="pro-card pro-card-hover ${isMastered ? 'border-emerald-400' : ''} p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
-                  <div class="space-y-2.5">
-                    <div class="flex items-center justify-between text-xs font-bold text-slate-500">
-                      <span class="px-2.5 py-0.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-200/60">ប្រយោគទី ${idx + 1}</span>
-                      <span class="${isMastered ? 'text-emerald-700' : 'text-slate-500'}">${isMastered ? '✅ ចេះចាំហើយ' : '👩‍🏫 អនុវត្តក្នុងថ្នាក់'}</span>
-                    </div>
-
-                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 font-en leading-snug break-anywhere">
-                      "${item.en}"
-                    </h3>
-
-                    <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs leading-relaxed">
-                      <strong class="text-blue-900">សូរអានខ្មែរ៖</strong>
-                      <span class="font-semibold text-blue-950 ml-1">${item.khPhonetic}</span>
-                    </div>
-
-                    <div class="text-xs sm:text-sm font-bold text-emerald-800">
-                      អត្ថន័យខ្មែរ៖ ${item.kh}
-                    </div>
-
-                    ${item.tip ? `<div class="text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/70">💡 <strong>គន្លឹះប្រើប្រាស់៖</strong> ${item.tip}</div>` : ''}
-
-                    <div class="flex items-center gap-1 flex-wrap pt-1">
-                      <span class="text-[11px] font-bold text-slate-500 mr-1">ចុចស្តាប់មួយពាក្យៗ៖</span>
-                      ${renderClickableWordPills(item.en)}
-                    </div>
-                  </div>
-
-                  <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 flex-wrap">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <button onclick="speakEnglish('${escapeJs(item.en)}', 0.92)" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer">🔊 ធម្មតា</button>
-                      <button onclick="speakEnglish('${escapeJs(item.en)}', 0.58)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer">🐢 យឺតៗ</button>
-                      <button onclick="practicePhraseInSpeakingLab('${escapeJs(item.en)}', '${escapeJs(item.khPhonetic)}', '${escapeJs(item.kh)}')" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs cursor-pointer">🎙️ ហាត់និយាយ</button>
-                    </div>
-                    <button onclick="toggleMastered('${item.id}', '${escapeJs(item.en.slice(0, 22))}')" class="px-2.5 py-1.5 rounded-lg font-bold text-xs border cursor-pointer ${isMastered ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-200 text-slate-600'}">
-                      ${isMastered ? '✓ ចេះហើយ' : '○ កត់ថាចេះ'}
-                    </button>
-                  </div>
-                </div>
-              `;
-            }).join("")}
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="pro-card p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="text-xs font-bold text-blue-700">មេរៀនទី ២ • ភាសាអង់គ្លេសសម្រាប់គ្រូបង្រៀន (${CLASSROOM_PHRASES.length} ប្រយោគ)</div>
+              <div class="flex items-center gap-2 flex-wrap">
+                ${isAutoPlayingClassroom ? `
+                  <button onclick="stopClassroomAutoPlay()" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold text-xs cursor-pointer">⏹ បញ្ឈប់ចាក់បន្ត</button>
+                ` : `
+                  <button onclick="startClassroomAutoPlay()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs cursor-pointer">▶ ចាក់រៀនបន្តគ្នា</button>
+                `}
+              </div>
+            </div>
+            ${buildStepNavBar(steps, activeStep, "selectClassroomStep")}
           </div>
-          ${renderSubSectionQcmBox('classroom')}
+
+          ${activeStep === "qcm" ? renderSubSectionQcmBox("classroom") : `
+            <div class="pro-card p-4 sm:p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${cats.map(c => `
+                    <button onclick="state.classroomFilter='${c.id}';state.classroomItemIdx=0;state.qcmSubKeyByModule['classroom']='classroom_${c.id}';renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${state.classroomFilter === c.id ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-700'}">${c.label}</button>
+                  `).join("")}
+                </div>
+                <button onclick="state.classroomViewAll=!state.classroomViewAll;renderActiveModule();" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
+                  ${state.classroomViewAll ? "🎯 ម្តង ១ ប្រយោគ" : "📋 មើលទាំងអស់"}
+                </button>
+              </div>
+              ${state.classroomViewAll ? `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${filtered.map(renderCard).join("")}</div>
+              ` : `
+                <div class="flex items-center gap-1 flex-wrap">
+                  ${filtered.map((_, i) => `
+                    <button onclick="state.classroomItemIdx=${i};renderActiveModule();" class="w-7 h-7 rounded-lg text-[11px] font-extrabold border cursor-pointer ${
+                      i === safeIdx ? "bg-blue-600 border-blue-600 text-white" : "bg-slate-50 border-slate-200 text-slate-700"
+                    }">${i + 1}</button>
+                  `).join("")}
+                </div>
+                ${filtered.length ? renderCard(filtered[safeIdx], safeIdx) : ""}
+                ${buildItemPager(safeIdx, filtered.length, "classroomItemIdx", "ប្រយោគ")}
+              `}
+            </div>
+          `}
         </div>
       `;
     }
@@ -1139,6 +1247,7 @@
     function practicePhraseInSpeakingLab(en, ph, kh) {
       SPEAKING_DRILLS.unshift({ id: "custom_drill", level: "ឃ្លាជ្រើសរើសពីមេរៀន", en, ph, kh });
       state.speakingIndex = 0;
+      state.speakingStep = "coach";
       state.lastSpeechScore = null;
       switchTab("speaking");
     }
@@ -1146,6 +1255,12 @@
     // ------------------------------------------
     // LESSON 3: 24 DAILY SOCIAL PHRASES & 8 MULTI-TURN ROLEPLAY DIALOGUES
     // ------------------------------------------
+    function selectDialogueStep(stepId) {
+      state.dialogueStep = stepId;
+      saveState();
+      renderActiveModule();
+    }
+
     function playFullDialogue() {
       const dlg = DIALOGUES[state.dialogueIndex % DIALOGUES.length];
       if (!dlg) return;
@@ -1161,90 +1276,85 @@
     }
 
     function renderDialogueModule(container) {
-      const dlg = DIALOGUES[state.dialogueIndex % DIALOGUES.length] || DIALOGUES[0];
+      const steps = [
+        { id: "phrases", label: "ឃ្លាសង្គម (ម្តង ១ ឃ្លា)" },
+        { id: "roleplay", label: "សន្ទនាដើរតួ (១ ប្រធានបទ)" },
+        { id: "qcm", label: "លំហាត់ QCM (២០ សំណួរ)" }
+      ];
+      const activeStep = state.dialogueStep || "phrases";
       const socialCats = ["all", ...new Set(DAILY_SOCIAL_PHRASES.map(p => p.cat))];
-      const filteredSocial = state.dialogueCatFilter === "all"
-        ? DAILY_SOCIAL_PHRASES
-        : DAILY_SOCIAL_PHRASES.filter(p => p.cat === state.dialogueCatFilter);
+      const filteredSocial = state.dialogueCatFilter === "all" ? DAILY_SOCIAL_PHRASES : DAILY_SOCIAL_PHRASES.filter(p => p.cat === state.dialogueCatFilter);
+      const safeP = Math.max(0, Math.min(filteredSocial.length - 1, state.socialPhraseIdx || 0));
+      state.socialPhraseIdx = safeP;
+      const curPhrase = filteredSocial[safeP];
+      const dlg = DIALOGUES[state.dialogueIndex % DIALOGUES.length] || DIALOGUES[0];
 
       container.innerHTML = `
-        <div class="space-y-5">
-          <!-- Part A: 24 Essential Daily Social Phrases -->
-          <div class="pro-card p-4 sm:p-5 space-y-4">
-            <div class="border-b border-slate-100 pb-3 space-y-2">
-              <div>
-                <div class="text-xs font-bold text-blue-700">មេរៀនទី ៣ (ផ្នែក ក) • ឃ្លាទំនាក់ទំនងគួរសមប្រចាំថ្ងៃ និងកិច្ចប្រជុំការងារ (${DAILY_SOCIAL_PHRASES.length} ឃ្លា)</div>
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">ប្រយោគសន្ទនាទូទៅសម្រាប់ការងារ សិក្ខាសាលា និងការប្រាស្រ័យទាក់ទង</h2>
+        <div class="space-y-4">
+          <div class="pro-card p-4 sm:p-5 space-y-2.5">
+            <div class="text-xs font-bold text-blue-700">មេរៀនទី ៣ • ឃ្លាទំនាក់ទំនងប្រចាំថ្ងៃ និងកិច្ចសន្ទនាដើរតួ (Step-by-Step)</div>
+            ${buildStepNavBar(steps, activeStep, "selectDialogueStep")}
+          </div>
+
+          ${activeStep === "qcm" ? renderSubSectionQcmBox("dialogue") : activeStep === "roleplay" ? `
+            <div class="pro-card p-4 sm:p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                  <div class="text-xs font-bold text-blue-700">កិច្ចសន្ទនាទី ${(state.dialogueIndex % DIALOGUES.length) + 1} / ${DIALOGUES.length}</div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${dlg.title}</h3>
+                  <p class="text-xs text-slate-600">${dlg.context}</p>
+                </div>
+                <button onclick="playFullDialogue()" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer self-start">▶ ស្តាប់សន្ទនាទាំងមូល</button>
               </div>
-              <div class="flex items-center gap-1.5 flex-wrap pt-1">
-                ${socialCats.map(c => `
-                  <button onclick="state.dialogueCatFilter='${escapeJs(c)}';renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${state.dialogueCatFilter === c ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-700'}">
-                    ${c === 'all' ? `ទាំងអស់ (${DAILY_SOCIAL_PHRASES.length} ឃ្លា)` : c}
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${DIALOGUES.map((d, idx) => `
+                  <button onclick="state.dialogueIndex=${idx};renderActiveModule();" class="p-2.5 rounded-xl text-xs font-bold border text-left transition cursor-pointer ${state.dialogueIndex === idx ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+                    <div class="truncate">${idx + 1}. ${d.title}</div>
                   </button>
                 `).join("")}
               </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              ${filteredSocial.map((p, idx) => `
-                <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200 flex flex-col justify-between gap-2.5">
-                  <div class="space-y-1">
-                    <div class="text-[11px] font-bold text-indigo-700">${p.cat}</div>
-                    <div class="font-extrabold text-sm sm:text-base text-slate-900 font-en">${idx + 1}. "${p.en}"</div>
-                    <div class="text-xs font-semibold text-blue-800">សូរអាន៖ ${p.ph}</div>
-                    <div class="text-xs font-bold text-emerald-800">ប្រែខ្មែរ៖ ${p.kh}</div>
-                  </div>
-                  <div class="flex items-center gap-1.5 pt-1">
-                    <button onclick="speakEnglish('${escapeJs(p.en)}', 0.92)" class="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-xs cursor-pointer">🔊 ធម្មតា</button>
-                    <button onclick="speakEnglish('${escapeJs(p.en)}', 0.58)" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-xs cursor-pointer">🐢 យឺតៗ</button>
-                    <button onclick="practicePhraseInSpeakingLab('${escapeJs(p.en)}', '${escapeJs(p.ph)}', '${escapeJs(p.kh)}')" class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-bold text-xs cursor-pointer">🎙️ ហាត់និយាយ</button>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-
-          <!-- Part B: 8 Multi-Turn Roleplay Dialogues -->
-          <div class="pro-card p-4 sm:p-5 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
-              <div>
-                <div class="text-xs font-bold text-blue-700">មេរៀនទី ៣ (ផ្នែក ខ) • កិច្ចសន្ទនាដើរតួក្នុងស្ថានភាពជាក់ស្តែងទាំង ${DIALOGUES.length} ប្រធានបទ</div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${dlg.title}</h3>
-                <p class="text-xs text-slate-600">${dlg.context}</p>
-              </div>
-              <button onclick="playFullDialogue()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer self-start shadow-2xs">
-                <span>▶</span>
-                <span>ស្តាប់ការសន្ទនាទាំងមូល</span>
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-              ${DIALOGUES.map((d, idx) => `
-                <button onclick="state.dialogueIndex=${idx};renderActiveModule();" class="p-2.5 rounded-xl text-xs font-bold border text-left transition cursor-pointer ${state.dialogueIndex === idx ? 'bg-blue-600 border-blue-600 text-white shadow-2xs' : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'}">
-                  <div class="truncate">${d.title}</div>
-                </button>
-              `).join("")}
-            </div>
-
-            <div class="space-y-3">
-              ${dlg.lines.map(ln => `
-                <div class="p-4 rounded-2xl ${ln.role === 'A' ? 'bg-blue-50/40 border-blue-200/80' : 'bg-emerald-50/40 border-emerald-200/80'} border flex flex-col sm:flex-row items-start justify-between gap-3">
-                  <div class="space-y-1 flex-1">
-                    <div class="text-xs font-extrabold ${ln.role === 'A' ? 'text-blue-700' : 'text-emerald-700'}">
-                      ${ln.role === 'A' ? '👨‍🏫' : '👩‍💼'} ${ln.speaker}
+              <div class="space-y-3">
+                ${dlg.lines.map(ln => `
+                  <div class="p-4 rounded-2xl ${ln.role === 'A' ? 'bg-blue-50/40 border-blue-200/80' : 'bg-emerald-50/40 border-emerald-200/80'} border flex flex-col sm:flex-row items-start justify-between gap-3">
+                    <div class="space-y-1 flex-1">
+                      <div class="text-xs font-extrabold ${ln.role === 'A' ? 'text-blue-700' : 'text-emerald-700'}">${ln.role === 'A' ? '👨‍🏫' : '👩‍💼'} ${ln.speaker}</div>
+                      <div class="text-sm sm:text-base font-extrabold text-slate-900 font-en">${ln.en}</div>
+                      <div class="text-xs font-semibold text-blue-800">សូរអាន៖ ${ln.ph || ln.khPro}</div>
+                      <div class="text-xs font-bold text-slate-700">អត្ថន័យ៖ ${ln.kh}</div>
                     </div>
-                    <div class="text-sm sm:text-base font-extrabold text-slate-900 font-en">${ln.en}</div>
-                    <div class="text-xs font-semibold text-blue-800">សូរអានខ្មែរ៖ ${ln.ph || ln.khPro}</div>
-                    <div class="text-xs font-bold text-slate-700">អត្ថន័យ៖ ${ln.kh}</div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button onclick="speakEnglish('${escapeJs(ln.en)}', 0.92, null, 'en-US')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs cursor-pointer">🇺🇸 US</button>
+                      <button onclick="speakEnglish('${escapeJs(ln.en)}', 0.92, null, 'en-GB')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs cursor-pointer">🇬🇧 UK</button>
+                    </div>
                   </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <button onclick="speakEnglish('${escapeJs(ln.en)}', 0.92)" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs cursor-pointer">🔊 ធម្មតា</button>
-                    <button onclick="speakEnglish('${escapeJs(ln.en)}', 0.58)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-xs cursor-pointer">🐢 យឺតៗ</button>
+                `).join("")}
+              </div>
+              ${buildItemPager(state.dialogueIndex % DIALOGUES.length, DIALOGUES.length, "dialogueIndex", "សន្ទនា")}
+            </div>
+          ` : `
+            <div class="pro-card p-4 sm:p-5 space-y-4">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${socialCats.map(c => `
+                  <button onclick="state.dialogueCatFilter='${escapeJs(c)}';state.socialPhraseIdx=0;renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${state.dialogueCatFilter === c ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-700'}">${c === 'all' ? `ទាំងអស់ (${DAILY_SOCIAL_PHRASES.length})` : c}</button>
+                `).join("")}
+              </div>
+              ${curPhrase ? `
+                <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-50 to-indigo-50/40 border border-slate-200 space-y-3">
+                  <div class="text-xs font-bold text-indigo-700">${curPhrase.cat} · ឃ្លាទី ${safeP + 1} / ${filteredSocial.length}</div>
+                  <div class="font-extrabold text-lg sm:text-xl text-slate-900 font-en">"${curPhrase.en}"</div>
+                  <div class="text-sm font-semibold text-blue-800">សូរអាន៖ ${curPhrase.ph}</div>
+                  <div class="text-sm font-bold text-emerald-800">ប្រែខ្មែរ៖ ${curPhrase.kh}</div>
+                  <div class="flex items-center gap-2 pt-2 flex-wrap">
+                    <button onclick="speakEnglish('${escapeJs(curPhrase.en)}', 0.92, null, 'en-US')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">🇺🇸 ស្តាប់ US</button>
+                    <button onclick="speakEnglish('${escapeJs(curPhrase.en)}', 0.92, null, 'en-GB')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs cursor-pointer">🇬🇧 ស្តាប់ UK</button>
+                    <button onclick="speakEnglish('${escapeJs(curPhrase.en)}', 0.58)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-xs cursor-pointer">🐢 យឺតៗ</button>
+                    <button onclick="practicePhraseInSpeakingLab('${escapeJs(curPhrase.en)}', '${escapeJs(curPhrase.ph)}', '${escapeJs(curPhrase.kh)}')" class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-bold text-xs cursor-pointer">🎙️ ហាត់និយាយ</button>
                   </div>
                 </div>
-              `).join("")}
+              ` : ""}
+              ${buildItemPager(safeP, filteredSocial.length, "socialPhraseIdx", "ឃ្លា")}
             </div>
-          </div>
-          ${renderSubSectionQcmBox('dialogue')}
+          `}
         </div>
       `;
     }
@@ -1255,175 +1365,170 @@
     let matchGameSelected = null;
     let matchGameSolved = [];
 
+    function selectVocabStep(stepId) {
+      state.vocabStep = stepId;
+      saveState();
+      renderActiveModule();
+    }
+
     function renderVocabModule(container) {
-      const cats = [
-        { id: "all", label: `ទាំងអស់ (${VOCAB_DECK.length} ពាក្យ/ឃ្លា)` },
-        { id: "edu", label: "១. គរុកោសល្យ & ការអប់រំ (10)" },
-        { id: "self", label: "២. អភិវឌ្ឍន៍ខ្លួន & ភាពជាអ្នកដឹកនាំ (10)" },
-        { id: "stem", label: "៣. គណិត វិទ្យាសាស្ត្រ & ឌីជីថល (10)" },
-        { id: "verbs", label: "៤. កិរិយាសព្ទ ៣ ទម្រង់ V1-V2-V3 (10)" },
-        { id: "idiom", label: "៥. សុភាសិត & Phrasal Verbs (10)" },
-        { id: "admin", label: "៦. រដ្ឋបាលសាលា & គោលការណ៍ (10)" }
+      const steps = [
+        { id: "cards", label: "រៀនពាក្យ (ម្តង ១ ពាក្យ)" },
+        { id: "flip", label: "ប័ណ្ណត្រឡប់ 3D" },
+        { id: "game", label: "ល្បែងផ្គូផ្គង" },
+        { id: "qcm", label: "លំហាត់ QCM (២០ សំណួរ)" }
       ];
-      const filtered = state.vocabCat === "all"
-        ? VOCAB_DECK
-        : VOCAB_DECK.filter(v => v.cat === state.vocabCat);
+      const activeStep = state.vocabStep || "cards";
+      const cats = [
+        { id: "all", label: `ទាំងអស់ (${VOCAB_DECK.length})` },
+        { id: "edu", label: "គរុកោសល្យ (10)" },
+        { id: "self", label: "អភិវឌ្ឍន៍ខ្លួន (10)" },
+        { id: "stem", label: "STEM & ឌីជីថល (10)" },
+        { id: "verbs", label: "V1-V2-V3 (10)" },
+        { id: "idiom", label: "សុភាសិត (10)" },
+        { id: "admin", label: "រដ្ឋបាលសាលា (10)" }
+      ];
+      const filtered = state.vocabCat === "all" ? VOCAB_DECK : VOCAB_DECK.filter(v => v.cat === state.vocabCat);
+      const safeV = Math.max(0, Math.min(filtered.length - 1, state.vocabItemIdx || 0));
+      state.vocabItemIdx = safeV;
 
-      let modeContent = "";
-
-      if (state.vocabMode === "cards_list") {
-        modeContent = `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            ${filtered.map((v, i) => {
-              const mastered = state.masteredIds.includes(v.id);
-              const khPro = v.khPhonetic || v.khPro || "";
-              return `
-                <div class="pro-card pro-card-hover ${mastered ? 'border-emerald-400' : ''} p-4 sm:p-5 flex flex-col justify-between space-y-3">
-                  <div class="space-y-1.5">
-                    <div class="flex items-start justify-between gap-2 flex-wrap">
-                      <div>
-                        <span class="text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">#${i + 1} • ${v.pos} ${v.ipa ? `• ${v.ipa}` : ''}</span>
-                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 font-en mt-1">${v.word}</h3>
-                      </div>
-                      <span class="text-xs font-bold text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200">[${khPro}]</span>
-                    </div>
-                    <div class="text-sm font-extrabold text-emerald-800">ប្រែខ្មែរ៖ ${v.kh}</div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
-                      <div class="font-bold text-slate-900 font-en">"${v.exEn}"</div>
-                      <div class="text-slate-600">${v.exKh}</div>
-                    </div>
-                  </div>
-                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 flex-wrap">
-                    <div class="flex items-center gap-1.5">
-                      <button onclick="speakEnglish('${escapeJs(v.word + '. ' + v.exEn)}', 0.90)" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs cursor-pointer">🔊 ស្តាប់ពាក្យ & ប្រយោគ</button>
-                      <button onclick="speakEnglish('${escapeJs(v.word)}', 0.58)" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">🐢 យឺតៗ</button>
-                    </div>
-                    <button onclick="toggleMastered('${v.id}', '${escapeJs(v.word)}')" class="px-2.5 py-1.5 rounded-lg border font-bold text-xs cursor-pointer ${mastered ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-200 text-slate-600'}">
-                      ${mastered ? '✓ ចេះហើយ' : '○ កត់ថាចេះ'}
-                    </button>
-                  </div>
+      const renderVocabCard = (v, i) => {
+        const mastered = state.masteredIds.includes(v.id);
+        const khPro = v.khPhonetic || v.khPro || "";
+        return `
+          <div class="pro-card ${mastered ? 'border-emerald-400' : ''} p-4 sm:p-5 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2 flex-wrap">
+                <div>
+                  <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md">#${i + 1} · ${v.pos} ${v.ipa ? `· ${v.ipa}` : ''}</span>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-en mt-1.5">${v.word}</h3>
                 </div>
-              `;
-            }).join("")}
+                <span class="text-xs sm:text-sm font-bold text-indigo-800 bg-indigo-50 px-3 py-1 rounded-lg border border-indigo-200">[${khPro}]</span>
+              </div>
+              <div class="text-sm sm:text-base font-extrabold text-emerald-800">ប្រែខ្មែរ៖ ${v.kh}</div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1">
+                <div class="font-bold text-slate-900 font-en">"${v.exEn}"</div>
+                <div class="text-slate-600">${v.exKh}</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <button onclick="speakEnglish('${escapeJs(v.word + '. ' + v.exEn)}', 0.90, null, 'en-US')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs cursor-pointer">🇺🇸 US</button>
+                <button onclick="speakEnglish('${escapeJs(v.word + '. ' + v.exEn)}', 0.90, null, 'en-GB')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs cursor-pointer">🇬🇧 UK</button>
+                <button onclick="speakEnglish('${escapeJs(v.word)}', 0.58)" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">🐢 យឺតៗ</button>
+              </div>
+              <button onclick="toggleMastered('${v.id}', '${escapeJs(v.word)}')" class="px-2.5 py-1.5 rounded-lg border font-bold text-xs cursor-pointer ${mastered ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-200 text-slate-600'}">
+                ${mastered ? '✓ ចេះហើយ' : '○ កត់ថាចេះ'}
+              </button>
+            </div>
           </div>
         `;
-      } else if (state.vocabMode === "flip") {
+      };
+
+      let body = "";
+      if (activeStep === "qcm") {
+        body = renderSubSectionQcmBox("vocab");
+      } else if (activeStep === "flip") {
         const card = filtered[state.vocabCardIndex % filtered.length] || VOCAB_DECK[0];
         const khPro = card.khPhonetic || card.khPro || "";
         const mastered = state.masteredIds.includes(card.id);
-        modeContent = `
-          <div class="max-w-xl mx-auto space-y-4">
-            <div class="flex items-center justify-between text-xs font-bold text-slate-600">
-              <span>ប័ណ្ណពាក្យទី ${(state.vocabCardIndex % filtered.length) + 1} នៃ ${filtered.length}</span>
-              <span>👆 ចុចលើប័ណ្ណដើម្បីត្រឡប់មើលអត្ថន័យខ្មែរ</span>
-            </div>
-
-            <div onclick="state.vocabFlipped=!state.vocabFlipped;renderActiveModule();" class="perspective-1000 h-72 sm:h-80 cursor-pointer select-none">
-              <div class="flip-card-inner ${state.vocabFlipped ? 'flipped' : ''}">
-                <div class="flip-card-front bg-white border-2 border-slate-200 p-6 flex flex-col items-center justify-center text-center space-y-2.5 shadow-sm">
-                  <span class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">${card.pos} • ${card.ipa || ''}</span>
-                  <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-en">${card.word}</h3>
-                  <div class="text-sm font-bold text-indigo-700">សូរអានខ្មែរ៖ [${khPro}]</div>
-                  <div class="pt-2 flex items-center gap-2" onclick="event.stopPropagation()">
-                    <button onclick="speakEnglish('${escapeJs(card.word)}', 0.90)" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">🔊 ស្តាប់ពាក្យ</button>
-                    <button onclick="speakEnglish('${escapeJs(card.word)}', 0.58)" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">🐢 ស្តាប់យឺតៗ</button>
+        body = `
+          <div class="pro-card p-4 sm:p-6">
+            <div class="max-w-xl mx-auto space-y-4">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+                <span>ប័ណ្ណពាក្យទី ${(state.vocabCardIndex % filtered.length) + 1} នៃ ${filtered.length}</span>
+                <span>👆 ចុចលើប័ណ្ណដើម្បីត្រឡប់មើលអត្ថន័យខ្មែរ</span>
+              </div>
+              <div onclick="state.vocabFlipped=!state.vocabFlipped;renderActiveModule();" class="perspective-1000 h-72 sm:h-80 cursor-pointer select-none">
+                <div class="flip-card-inner ${state.vocabFlipped ? 'flipped' : ''}">
+                  <div class="flip-card-front bg-white border-2 border-slate-200 p-6 flex flex-col items-center justify-center text-center space-y-2.5 shadow-sm">
+                    <span class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">${card.pos} · ${card.ipa || ''}</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-en">${card.word}</h3>
+                    <div class="text-sm font-bold text-indigo-700">សូរអានខ្មែរ៖ [${khPro}]</div>
+                    <div class="pt-2 flex items-center gap-2" onclick="event.stopPropagation()">
+                      <button onclick="speakEnglish('${escapeJs(card.word)}', 0.90, null, 'en-US')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">🇺🇸 US</button>
+                      <button onclick="speakEnglish('${escapeJs(card.word)}', 0.90, null, 'en-GB')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs cursor-pointer">🇬🇧 UK</button>
+                      <button onclick="speakEnglish('${escapeJs(card.word)}', 0.58)" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">🐢 យឺត</button>
+                    </div>
                   </div>
-                  <p class="text-xs text-slate-400 pt-1">ចុចលើកាតដើម្បីត្រឡប់មើលអត្ថន័យ និងឧទាហរណ៍</p>
-                </div>
-
-                <div class="flip-card-back bg-gradient-to-br from-blue-50 via-white to-emerald-50 border-2 border-blue-400 p-6 flex flex-col items-center justify-center text-center space-y-2.5 shadow-sm">
-                  <div class="text-xs font-bold text-blue-700 font-en">${card.word} [${khPro}]</div>
-                  <h4 class="text-xl sm:text-2xl font-extrabold text-emerald-800">${card.kh}</h4>
-                  <div class="p-3 rounded-xl bg-white border border-slate-200 max-w-md space-y-1">
-                    <div class="font-bold text-xs sm:text-sm text-slate-900 font-en">"${card.exEn}"</div>
-                    <div class="text-xs text-slate-600">${card.exKh}</div>
-                  </div>
-                  <div onclick="event.stopPropagation()">
-                    <button onclick="speakEnglish('${escapeJs(card.exEn)}', 0.88)" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">🔊 ស្តាប់ប្រយោគឧទាហរណ៍</button>
+                  <div class="flip-card-back bg-gradient-to-br from-blue-50 via-white to-emerald-50 border-2 border-blue-400 p-6 flex flex-col items-center justify-center text-center space-y-2.5 shadow-sm">
+                    <div class="text-xs font-bold text-blue-700 font-en">${card.word} [${khPro}]</div>
+                    <h4 class="text-xl sm:text-2xl font-extrabold text-emerald-800">${card.kh}</h4>
+                    <div class="p-3 rounded-xl bg-white border border-slate-200 max-w-md space-y-1">
+                      <div class="font-bold text-xs sm:text-sm text-slate-900 font-en">"${card.exEn}"</div>
+                      <div class="text-xs text-slate-600">${card.exKh}</div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <button onclick="state.vocabCardIndex=(state.vocabCardIndex-1+${filtered.length})%${filtered.length};state.vocabFlipped=false;renderActiveModule();" class="px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold text-xs text-slate-700 cursor-pointer">← ពាក្យមុន</button>
-              <button onclick="toggleMastered('${card.id}', '${escapeJs(card.word)}')" class="px-4 py-2 rounded-xl font-bold text-xs border cursor-pointer ${mastered ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-200 text-slate-700'}">
-                ${mastered ? '✓ ចេះពាក្យនេះហើយ' : '○ កត់ត្រាថាចេះហើយ'}
-              </button>
-              <button onclick="state.vocabCardIndex=(state.vocabCardIndex+1)%${filtered.length};state.vocabFlipped=false;renderActiveModule();" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">ពាក្យបន្ទាប់ →</button>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <button onclick="state.vocabCardIndex=(state.vocabCardIndex-1+${filtered.length})%${filtered.length};state.vocabFlipped=false;renderActiveModule();" class="px-4 py-2 rounded-xl bg-slate-100 font-bold text-xs text-slate-700 cursor-pointer">← ពាក្យមុន</button>
+                <button onclick="toggleMastered('${card.id}', '${escapeJs(card.word)}')" class="px-4 py-2 rounded-xl font-bold text-xs border cursor-pointer ${mastered ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-200 text-slate-700'}">
+                  ${mastered ? '✓ ចេះពាក្យនេះហើយ' : '○ កត់ត្រាថាចេះហើយ'}
+                </button>
+                <button onclick="state.vocabCardIndex=(state.vocabCardIndex+1)%${filtered.length};state.vocabFlipped=false;renderActiveModule();" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">ពាក្យបន្ទាប់ →</button>
+              </div>
             </div>
           </div>
         `;
-      } else {
+      } else if (activeStep === "game") {
         const subset = filtered.slice(0, 8);
-        modeContent = `
+        body = `
           <div class="pro-card p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div>
                 <h3 class="font-extrabold text-sm sm:text-base text-slate-900">🎮 ល្បែងផ្គូផ្គងពាក្យអង់គ្លេស និងអត្ថន័យខ្មែរ</h3>
-                <p class="text-xs text-slate-600">ចុចលើពាក្យអង់គ្លេសខាងឆ្វេង រួចចុចលើអត្ថន័យខ្មែរខាងស្តាំដែលត្រឹមត្រូវ!</p>
+                <p class="text-xs text-slate-600">ចុចលើពាក្យអង់គ្លេសខាងឆ្វេង រួចចុចលើអត្ថន័យខ្មែរខាងស្តាំ!</p>
               </div>
               <button onclick="matchGameSelected=null;matchGameSolved=[];renderActiveModule();" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">🔄 លេងម្តងទៀត</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div class="space-y-2">
-                <div class="text-xs font-bold text-slate-500">ពាក្យអង់គ្លេស (English)</div>
                 ${subset.map(v => {
                   const solved = matchGameSolved.includes(v.id);
                   const selected = matchGameSelected === v.id;
-                  const khPro = v.khPhonetic || v.khPro || "";
-                  return `
-                    <button ${solved ? 'disabled' : ''} onclick="selectMatchLeft('${v.id}', '${escapeJs(v.word)}')" class="w-full p-3 rounded-xl border text-left font-bold text-xs sm:text-sm font-en transition cursor-pointer ${solved ? 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-60' : selected ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}">
-                      ${v.word} <span class="text-xs font-normal opacity-80">[${khPro}]</span>
-                    </button>
-                  `;
+                  return `<button ${solved ? 'disabled' : ''} onclick="selectMatchLeft('${v.id}', '${escapeJs(v.word)}')" class="w-full p-3 rounded-xl border text-left font-bold text-xs sm:text-sm font-en transition cursor-pointer ${solved ? 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-60' : selected ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}">${v.word}</button>`;
                 }).join("")}
               </div>
               <div class="space-y-2">
-                <div class="text-xs font-bold text-slate-500">អត្ថន័យភាសាខ្មែរ (Khmer Meaning)</div>
                 ${[...subset].reverse().map(v => {
                   const solved = matchGameSolved.includes(v.id);
-                  return `
-                    <button ${solved ? 'disabled' : ''} onclick="selectMatchRight('${v.id}')" class="w-full p-3 rounded-xl border text-left font-bold text-xs sm:text-sm transition cursor-pointer ${solved ? 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-60' : 'bg-slate-50 border-slate-200 text-slate-800'}">
-                      ${v.kh}
-                    </button>
-                  `;
+                  return `<button ${solved ? 'disabled' : ''} onclick="selectMatchRight('${v.id}')" class="w-full p-3 rounded-xl border text-left font-bold text-xs sm:text-sm transition cursor-pointer ${solved ? 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-60' : 'bg-slate-50 border-slate-200 text-slate-800'}">${v.kh}</button>`;
                 }).join("")}
               </div>
             </div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="pro-card p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${cats.map(c => `
+                  <button onclick="state.vocabCat='${c.id}';state.vocabItemIdx=0;state.vocabCardIndex=0;state.qcmSubKeyByModule['vocab']='vocab_${c.id}';matchGameSolved=[];renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${state.vocabCat === c.id ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-700'}">${c.label}</button>
+                `).join("")}
+              </div>
+              <button onclick="state.vocabViewAll=!state.vocabViewAll;renderActiveModule();" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
+                ${state.vocabViewAll ? "🎯 ម្តង ១ ពាក្យ" : "📋 មើលទាំងអស់"}
+              </button>
+            </div>
+            ${state.vocabViewAll ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${filtered.map(renderVocabCard).join("")}</div>
+            ` : `
+              ${filtered.length ? renderVocabCard(filtered[safeV], safeV) : ""}
+              ${buildItemPager(safeV, filtered.length, "vocabItemIdx", "ពាក្យ")}
+            `}
           </div>
         `;
       }
 
       container.innerHTML = `
         <div class="space-y-4">
-          <div class="pro-card p-4 sm:p-5 space-y-3.5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="text-xs font-bold text-blue-700">មេរៀនទី ៤ • ឃ្លាំងវាក្យសព្ទគន្លឹះទាំង ${VOCAB_DECK.length} ពាក្យ/ឃ្លា</div>
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">ពាក្យអប់រំ គណិត-វិទ្យាសាស្ត្រ រដ្ឋបាលសាលា កិរិយាសព្ទ ៣ទម្រង់ និងសុភាសិត</h2>
-              </div>
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button onclick="state.vocabMode='cards_list';renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${state.vocabMode === 'cards_list' ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-700'}">📋 បញ្ជីពាក្យលម្អិត</button>
-                <button onclick="state.vocabMode='flip';renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${state.vocabMode === 'flip' ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-700'}">🃏 ប័ណ្ណត្រឡប់ 3D</button>
-                <button onclick="state.vocabMode='game';renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${state.vocabMode === 'game' ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-700'}">🎮 ល្បែងផ្គូផ្គង</button>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-slate-100">
-              ${cats.map(c => `
-                <button onclick="state.vocabCat='${c.id}';state.qcmSubKeyByModule['vocab']='vocab_${c.id}';state.vocabCardIndex=0;matchGameSolved=[];renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${state.vocabCat === c.id ? 'bg-blue-600 border-blue-600 text-white shadow-2xs' : 'bg-slate-50 border-slate-200 text-slate-700'}">
-                  ${c.label}
-                </button>
-              `).join("")}
-              <button onclick="scrollToModuleQcm()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
-                📝 លំហាត់ QCM (20 សំណួរ)
-              </button>
-            </div>
+          <div class="pro-card p-4 sm:p-5 space-y-2.5">
+            <div class="text-xs font-bold text-blue-700">មេរៀនទី ៤ • ឃ្លាំងវាក្យសព្ទគន្លឹះទាំង ${VOCAB_DECK.length} ពាក្យ (Step-by-Step)</div>
+            ${buildStepNavBar(steps, activeStep, "selectVocabStep")}
           </div>
-
-          ${modeContent}
-          ${renderSubSectionQcmBox('vocab')}
+          ${body}
         </div>
       `;
     }
@@ -1453,114 +1558,109 @@
     // ------------------------------------------
     // LESSON 5: 12 GRAMMAR LESSONS, PRONOUNS, 12 WH-QUESTIONS & 10 SENTENCE PUZZLES
     // ------------------------------------------
+    function selectGrammarStep(stepId) {
+      state.grammarStep = stepId;
+      saveState();
+      renderActiveModule();
+    }
+
     function renderGrammarModule(container) {
-      const puz = SENTENCE_PUZZLES[state.puzzleIndex % SENTENCE_PUZZLES.length] || SENTENCE_PUZZLES[0];
-      const pool = [...(puz.words || [])].sort((a, b) => a.localeCompare(b));
+      const steps = [
+        { id: "pronouns", label: "សព្វនាម" },
+        { id: "wh", label: "WH-Questions" },
+        { id: "tenses", label: "១២ កាល (ម្តង ១ មេរៀន)" },
+        { id: "puzzle", label: "ផ្គុំល្បះ (១០ ល្បះ)" },
+        { id: "qcm", label: "លំហាត់ QCM (២០ សំណួរ)" }
+      ];
+      const activeStep = state.grammarStep || "pronouns";
+      let body = "";
 
-      container.innerHTML = `
-        <div class="space-y-5">
-          <!-- Part A: Pronouns & WH-Questions -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="pro-card p-4 sm:p-5 space-y-3">
-              <div>
-                <div class="text-xs font-bold text-blue-700">មូលដ្ឋានគ្រឹះទី ១ • សព្វនាមក្នុងភាសាអង់គ្លេស (Pronouns Mastery)</div>
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">តារាងប្រធាន កម្មបទ គុណនាមកម្មសិទ្ធិ និងសព្វនាមឆ្លុះ</h3>
-              </div>
-              <div class="space-y-2">
-                ${PRONOUNS_TABLE.map(pr => `
-                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
-                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                      <span class="font-extrabold text-slate-900">${pr.sub}</span>
-                      <span class="text-slate-600">Obj: <strong>${pr.obj}</strong></span>
-                      <span class="text-blue-800">Adj: <strong>${pr.adj}</strong></span>
-                      <span class="text-indigo-800">Ref: <strong>${pr.ref}</strong></span>
-                    </div>
-                    <button onclick="speakEnglish('${escapeJs(pr.ex)}', 0.88)" class="font-en font-bold text-emerald-800 hover:underline cursor-pointer">🔊 "${pr.ex}"</button>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-
-            <div class="pro-card p-4 sm:p-5 space-y-3">
-              <div>
-                <div class="text-xs font-bold text-blue-700">មូលដ្ឋានគ្រឹះទី ២ • ពាក្យសម្រាប់បង្កើតសំណួរទាំង ${WH_QUESTIONS.length} (WH-Questions)</div>
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">រូបមន្តសួរសំណួរក្នុងថ្នាក់រៀន និងការសន្ទនា</h3>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                ${WH_QUESTIONS.map(w => `
-                  <button onclick="speakEnglish('${escapeJs(w.ex)}', 0.88)" class="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-left cursor-pointer space-y-0.5 transition">
-                    <div class="font-extrabold text-xs sm:text-sm text-blue-700 font-en">${w.wh}</div>
-                    <div class="text-[11px] text-slate-600">${w.use}</div>
-                    <div class="text-xs font-bold text-slate-900 font-en pt-0.5">"${w.ex}"</div>
-                    <div class="text-[11px] text-emerald-800 font-semibold">${w.kh}</div>
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-
-          <!-- Part B: 12 Comprehensive Grammar & Tense Lessons -->
+      if (activeStep === "qcm") {
+        body = renderSubSectionQcmBox("grammar");
+      } else if (activeStep === "wh") {
+        const safeW = Math.max(0, Math.min(WH_QUESTIONS.length - 1, state.whIdx || 0));
+        state.whIdx = safeW;
+        const w = WH_QUESTIONS[safeW];
+        body = `
           <div class="pro-card p-4 sm:p-5 space-y-4">
-            <div class="border-b border-slate-100 pb-2.5">
-              <div class="text-xs font-bold text-blue-700">មូលដ្ឋានគ្រឹះទី ៣ • មេរៀនវេយ្យាករណ៍ និងកាលទាំង ${GRAMMAR_LESSONS.length} (Complete Grammar & Tenses)</div>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">រូបមន្ត ការប្រើប្រាស់ ប្រយោគឧទាហរណ៍ និងគន្លឹះសម្គាល់</h3>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              ${GRAMMAR_LESSONS.map(g => `
-                <div class="p-4 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-3 flex flex-col justify-between">
-                  <div class="space-y-2.5">
-                    <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${g.title}</h4>
-                    <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 font-en font-bold text-xs text-blue-950 break-anywhere">
-                      📐 ${g.formula}
-                    </div>
-                    <p class="text-xs text-slate-700 leading-relaxed">${g.usage}</p>
-                    <div class="space-y-1.5 pt-1 border-t border-slate-200/70">
-                      ${(g.examples || []).map(ex => `
-                        <div class="p-2 rounded-lg bg-white border border-slate-200/80 flex items-start justify-between gap-2 text-xs">
-                          <div>
-                            <div class="font-bold text-slate-900 font-en">"${ex.en}"</div>
-                            <div class="text-emerald-800 font-semibold">${ex.kh}</div>
-                          </div>
-                          <button onclick="speakEnglish('${escapeJs(ex.en)}', 0.88)" class="text-blue-600 font-bold cursor-pointer shrink-0">🔊</button>
-                        </div>
-                      `).join("")}
-                    </div>
-                  </div>
-                  ${g.tip ? `<div class="text-[11px] font-semibold text-amber-900 bg-amber-50/80 border border-amber-200 px-2.5 py-1.5 rounded-lg">💡 ${g.tip}</div>` : ''}
-                </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${WH_QUESTIONS.map((item, i) => `
+                <button onclick="state.whIdx=${i};renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-extrabold font-en border cursor-pointer ${
+                  i === safeW ? "bg-blue-600 border-blue-600 text-white" : "bg-slate-50 border-slate-200 text-slate-700"
+                }">${item.wh}</button>
               `).join("")}
             </div>
+            ${w ? `
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="text-2xl font-extrabold text-blue-700 font-en">${w.wh}</div>
+                <div class="text-sm font-bold text-slate-700">${w.use}</div>
+                <div class="text-base sm:text-lg font-extrabold text-slate-900 font-en">"${w.ex}"</div>
+                <div class="text-sm font-bold text-emerald-800">${w.kh}</div>
+                <div class="flex gap-2 pt-2">
+                  <button onclick="speakEnglish('${escapeJs(w.ex)}', 0.88, null, 'en-US')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer">🇺🇸 US</button>
+                  <button onclick="speakEnglish('${escapeJs(w.ex)}', 0.88, null, 'en-GB')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">🇬🇧 UK</button>
+                </div>
+              </div>
+            ` : ""}
+            ${buildItemPager(safeW, WH_QUESTIONS.length, "whIdx", "WH")}
           </div>
-
-          <!-- Part C: Sentence Builder Game (10 Puzzles) -->
+        `;
+      } else if (activeStep === "tenses") {
+        const safeG = Math.max(0, Math.min(GRAMMAR_LESSONS.length - 1, state.grammarLessonIdx || 0));
+        state.grammarLessonIdx = safeG;
+        const g = GRAMMAR_LESSONS[safeG];
+        body = `
+          <div class="pro-card p-4 sm:p-5 space-y-4">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${GRAMMAR_LESSONS.map((it, i) => `
+                <button onclick="state.grammarLessonIdx=${i};renderActiveModule();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
+                  i === safeG ? "bg-blue-600 border-blue-600 text-white" : "bg-slate-50 border-slate-200 text-slate-700"
+                }">${i + 1}. ${it.title.split('(')[0].trim()}</button>
+              `).join("")}
+            </div>
+            ${g ? `
+              <div class="p-5 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-3">
+                <h4 class="text-base sm:text-lg font-extrabold text-slate-900">${g.title}</h4>
+                <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 font-en font-bold text-xs sm:text-sm text-blue-950 break-anywhere">📐 ${g.formula}</div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${g.usage}</p>
+                <div class="space-y-2 pt-1">
+                  ${(g.examples || []).map(ex => `
+                    <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                      <div>
+                        <div class="font-bold text-slate-900 font-en">"${ex.en}"</div>
+                        <div class="text-emerald-800 font-semibold">${ex.kh}</div>
+                      </div>
+                      <div class="flex gap-1 shrink-0">
+                        <button onclick="speakEnglish('${escapeJs(ex.en)}', 0.88, null, 'en-US')" class="px-2 py-1 rounded bg-blue-50 text-blue-700 text-xs font-bold cursor-pointer">🇺🇸</button>
+                        <button onclick="speakEnglish('${escapeJs(ex.en)}', 0.88, null, 'en-GB')" class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 text-xs font-bold cursor-pointer">🇬🇧</button>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+                ${g.tip ? `<div class="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl">💡 ${g.tip}</div>` : ''}
+              </div>
+            ` : ""}
+            ${buildItemPager(safeG, GRAMMAR_LESSONS.length, "grammarLessonIdx", "មេរៀន")}
+          </div>
+        `;
+      } else if (activeStep === "puzzle") {
+        const puz = SENTENCE_PUZZLES[state.puzzleIndex % SENTENCE_PUZZLES.length] || SENTENCE_PUZZLES[0];
+        const pool = [...(puz.words || [])].sort((a, b) => a.localeCompare(b));
+        body = `
           <div class="pro-card p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 flex-wrap gap-2">
-              <div>
-                <div class="text-xs font-bold text-blue-700">លំហាត់អនុវត្តផ្គុំពាក្យបង្កើតប្រយោគ (Sentence Builder)</div>
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">ចុចលើពាក្យខាងក្រោមតាមលំដាប់ដើម្បីបង្កើតប្រយោគត្រឹមត្រូវ</h3>
-              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">លំហាត់ផ្គុំពាក្យបង្កើតប្រយោគ (Sentence Builder)</h3>
               <span class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">ល្បះទី ${(state.puzzleIndex % SENTENCE_PUZZLES.length) + 1} / ${SENTENCE_PUZZLES.length}</span>
             </div>
-
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-xs sm:text-sm font-bold text-emerald-800">អត្ថន័យខ្មែរ៖ «${puz.kh}»</div>
-            </div>
-
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-emerald-800">អត្ថន័យខ្មែរ៖ «${puz.kh}»</div>
             <div class="min-h-[52px] p-3 rounded-xl bg-blue-50/50 border-2 border-dashed border-blue-200 flex items-center gap-1.5 flex-wrap">
-              ${state.puzzleSelected.length === 0
-                ? `<span class="text-xs text-slate-400">ចុចលើពាក្យខាងក្រោមដើម្បីរៀបជាប្រយោគ...</span>`
-                : state.puzzleSelected.map((w, i) => `
-                  <button onclick="state.puzzleSelected.splice(${i},1);renderActiveModule();" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold text-xs font-en cursor-pointer">${w} ✕</button>
-                `).join("")
-              }
-            </div>
-
-            <div class="flex items-center gap-1.5 flex-wrap">
-              ${pool.map(w => `
-                <button onclick="addPuzzleWord('${escapeJs(w)}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-200 font-bold text-xs font-en cursor-pointer">${w}</button>
+              ${state.puzzleSelected.length === 0 ? `<span class="text-xs text-slate-400">ចុចលើពាក្យខាងក្រោមដើម្បីរៀបជាប្រយោគ...</span>` : state.puzzleSelected.map((w, i) => `
+                <button onclick="state.puzzleSelected.splice(${i},1);renderActiveModule();" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold text-xs font-en cursor-pointer">${w} ✕</button>
               `).join("")}
             </div>
-
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${pool.map(w => `<button onclick="addPuzzleWord('${escapeJs(w)}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-200 font-bold text-xs font-en cursor-pointer">${w}</button>`).join("")}
+            </div>
             <div class="flex items-center justify-between pt-2 border-t border-slate-100 flex-wrap gap-2">
               <button onclick="state.puzzleSelected=[];renderActiveModule();" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">🔄 រៀបឡើងវិញ</button>
               <div class="flex items-center gap-2">
@@ -1569,7 +1669,35 @@
               </div>
             </div>
           </div>
-          ${renderSubSectionQcmBox('grammar')}
+        `;
+      } else {
+        body = `
+          <div class="pro-card p-4 sm:p-5 space-y-3">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">តារាងសព្វនាមក្នុងភាសាអង់គ្លេស (Pronouns)</h3>
+            <div class="space-y-2">
+              ${PRONOUNS_TABLE.map(pr => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-3 flex-wrap">
+                    <span class="font-extrabold text-slate-900">${pr.sub}</span>
+                    <span class="text-slate-600">Obj: <strong>${pr.obj}</strong></span>
+                    <span class="text-blue-800">Adj: <strong>${pr.adj}</strong></span>
+                    <span class="text-indigo-800">Ref: <strong>${pr.ref}</strong></span>
+                  </div>
+                  <button onclick="speakEnglish('${escapeJs(pr.ex)}', 0.88)" class="font-en font-bold text-emerald-800 hover:underline cursor-pointer text-left">🔊 "${pr.ex}"</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="pro-card p-4 sm:p-5 space-y-2.5">
+            <div class="text-xs font-bold text-blue-700">មេរៀនទី ៥ • វេយ្យាករណ៍ សព្វនាម កាលទាំង ១២ និងផ្គុំល្បះ (Step-by-Step)</div>
+            ${buildStepNavBar(steps, activeStep, "selectGrammarStep")}
+          </div>
+          ${body}
         </div>
       `;
     }
@@ -1597,99 +1725,98 @@
     // ------------------------------------------
     let isRecordingSpeech = false;
 
+    function selectSpeakingStep(stepId) {
+      state.speakingStep = stepId;
+      saveState();
+      renderActiveModule();
+    }
+
     function renderSpeakingModule(container) {
+      const steps = [
+        { id: "coach", label: "ហាត់និយាយ AI (ម្តង ១ ល្បះ)" },
+        { id: "intro", label: "ណែនាំខ្លួនជាអង់គ្លេស" },
+        { id: "qcm", label: "លំហាត់ QCM (២០ សំណួរ)" }
+      ];
+      const activeStep = state.speakingStep || "coach";
       const drill = SPEAKING_DRILLS[state.speakingIndex % SPEAKING_DRILLS.length] || SPEAKING_DRILLS[0];
       const khPro = drill.ph || drill.khPro || "";
       const introText = `Good morning, everyone! My name is ${state.introName}. I am a primary school teacher at ${state.introSchool}. Currently, I teach ${state.introGrade}, and I have ${state.introYears} years of teaching experience. I am passionate about helping my students learn and improving my English every day. Thank you!`;
-      const introKhPro = `គូដម៉នីង អេវរីវ៉ាន់! ម៉ាយ ណេម អ៊ីស ${state.introName}។ អាយ អែម អឺ ប្រាយមឺរី ស្គូល ធីឆឺរ អែត ${state.introSchool}។ ខឺរិនលី អាយ ធីឆ ${state.introGrade} អែន អាយ ហែវ ${state.introYears} យៀស៍ អហ្វ ធីឆីង អិចស្ពៀរៀនស៍។ អាយ អែម ផែសសិនណេត អឺបោត ហ៊ែលភីង ម៉ាយ ស្ទូឌិនស៍ លឿន អែន អ៊ីមព្រូវីង ម៉ាយ អ៊ីងគ្លីស អេវរី ដេ។ ស៊ែងឃ្យូ!`;
 
-      container.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-7 pro-card p-4 sm:p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 flex-wrap gap-2">
-              <div>
-                <div class="text-xs font-bold text-blue-700">មេរៀនទី ៦ (ផ្នែក ក) • ហ្វឹកហាត់បញ្ចេញសំឡេងជាមួយ AI (${SPEAKING_DRILLS.length} ប្រយោគ)</div>
-                <h2 class="text-base font-extrabold text-slate-900">AI Speaking & Pronunciation Coach</h2>
-              </div>
-              <span class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">ប្រយោគទី ${(state.speakingIndex % SPEAKING_DRILLS.length) + 1} / ${SPEAKING_DRILLS.length}</span>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <div class="text-xs font-bold text-indigo-700">${drill.level}</div>
-              <div class="text-base sm:text-xl font-extrabold text-slate-900 font-en leading-snug">
-                "${drill.en}"
-              </div>
-              <div class="text-xs font-semibold text-blue-800">សូរអានខ្មែរ៖ ${khPro}</div>
-              <div class="text-xs font-bold text-emerald-800">អត្ថន័យ៖ ${drill.kh}</div>
-              <div class="flex items-center gap-1 flex-wrap pt-1">
-                <span class="text-[11px] font-bold text-slate-500">ចុចស្តាប់មួយពាក្យៗ៖</span>
-                ${renderClickableWordPills(drill.en)}
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="speakEnglish('${escapeJs(drill.en)}', 0.92)" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">🔊 ១. ស្តាប់សំឡេងគំរូ</button>
-              <button onclick="speakEnglish('${escapeJs(drill.en)}', 0.58)" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">🐢 ស្តាប់យឺតៗ</button>
-              <button onclick="startSpeechRecognition()" class="px-4 py-2 rounded-xl ${isRecordingSpeech ? 'bg-rose-600 text-white mic-recording' : 'bg-emerald-600 text-white'} font-bold text-xs cursor-pointer">
-                🎙️ ${isRecordingSpeech ? 'កំពុងស្តាប់សំឡេងអ្នក...' : '២. ចុចនិយាយតាមមីក្រូហ្វូន'}
-              </button>
-            </div>
-
-            ${state.lastSpeechScore !== null ? `
-              <div class="p-3.5 rounded-xl ${state.lastSpeechScore >= 80 ? 'bg-emerald-50 border border-emerald-200' : 'bg-amber-50 border border-amber-200'} space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-extrabold text-xs sm:text-sm ${state.lastSpeechScore >= 80 ? 'text-emerald-900' : 'text-amber-900'}">
-                    ${state.lastSpeechScore >= 80 ? '🎉 ល្អឥតខ្ចោះ! ការបញ្ចេញសំឡេងច្បាស់ល្អណាស់!' : '👍 ល្អណាស់! សូមហាត់បញ្ចេញសំឡេងម្តងទៀតឱ្យកាន់តែច្បាស់'}
-                  </span>
-                  <span class="text-base font-extrabold ${state.lastSpeechScore >= 80 ? 'text-emerald-700' : 'text-amber-700'}">${state.lastSpeechScore}%</span>
-                </div>
-                <div class="text-xs text-slate-700">សំឡេងដែលប្រព័ន្ធស្តាប់ឮ៖ <strong class="font-en">"${escapeHtml(state.lastSpokenText)}"</strong></div>
-              </div>
-            ` : ''}
-
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-              <button onclick="state.speakingIndex=(state.speakingIndex-1+${SPEAKING_DRILLS.length})%${SPEAKING_DRILLS.length};state.lastSpeechScore=null;renderActiveModule();" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">← ប្រយោគមុន</button>
-              <button onclick="state.speakingIndex=(state.speakingIndex+1)%${SPEAKING_DRILLS.length};state.lastSpeechScore=null;renderActiveModule();" class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">ប្រយោគបន្ទាប់ →</button>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 pro-card p-4 sm:p-5 space-y-3.5">
-            <div class="border-b border-slate-100 pb-2.5">
-              <div class="text-xs font-bold text-blue-700">មេរៀនទី ៦ (ផ្នែក ខ) • ណែនាំខ្លួនជាភាសាអង់គ្លេស</div>
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">បង្កើតអត្ថបទណែនាំខ្លួនសម្រាប់គ្រូបង្រៀន</h3>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2 text-xs">
+      let body = "";
+      if (activeStep === "qcm") {
+        body = renderSubSectionQcmBox("speaking");
+      } else if (activeStep === "intro") {
+        body = `
+          <div class="pro-card p-4 sm:p-5 space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900">បង្កើតអត្ថបទណែនាំខ្លួនសម្រាប់គ្រូបង្រៀន</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
               <div>
                 <label class="block font-bold text-slate-700 mb-1">ឈ្មោះ (English):</label>
-                <input type="text" value="${escapeHtml(state.introName)}" oninput="state.introName=this.value;saveState();renderActiveModule();" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-semibold font-en" />
+                <input type="text" value="${escapeHtml(state.introName)}" oninput="state.introName=this.value;saveState();renderActiveModule();" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-semibold font-en" />
               </div>
               <div>
-                <label class="block font-bold text-slate-700 mb-1">ថ្នាក់បង្រៀន (Grade):</label>
-                <input type="text" value="${escapeHtml(state.introGrade)}" oninput="state.introGrade=this.value;saveState();renderActiveModule();" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-semibold font-en" />
+                <label class="block font-bold text-slate-700 mb-1">ថ្នាក់បង្រៀន:</label>
+                <input type="text" value="${escapeHtml(state.introGrade)}" oninput="state.introGrade=this.value;saveState();renderActiveModule();" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-semibold font-en" />
               </div>
-              <div class="col-span-2">
-                <label class="block font-bold text-slate-700 mb-1">ឈ្មោះសាលា (School Name):</label>
-                <input type="text" value="${escapeHtml(state.introSchool)}" oninput="state.introSchool=this.value;saveState();renderActiveModule();" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-semibold font-en" />
-              </div>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200 space-y-2">
-              <div class="text-xs sm:text-sm font-bold text-slate-900 font-en leading-relaxed break-anywhere">"${escapeHtml(introText)}"</div>
-              <div class="text-xs text-blue-950 leading-relaxed border-t border-blue-200/60 pt-2">
-                <strong>អានតាមសូរខ្មែរ៖</strong> ${escapeHtml(introKhPro)}
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ឈ្មោះសាលា:</label>
+                <input type="text" value="${escapeHtml(state.introSchool)}" oninput="state.introSchool=this.value;saveState();renderActiveModule();" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-semibold font-en" />
               </div>
             </div>
-
+            <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 text-sm font-bold text-slate-900 font-en leading-relaxed">"${escapeHtml(introText)}"</div>
             <div class="flex items-center gap-2 flex-wrap">
-              <button onclick="speakEnglish('${escapeJs(introText)}', 0.90)" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">🔊 ស្តាប់ធម្មតា</button>
-              <button onclick="speakEnglish('${escapeJs(introText)}', 0.60)" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">🐢 ស្តាប់យឺតៗ</button>
-              <button onclick="scrollToModuleQcm()" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold text-xs cursor-pointer">📝 លំហាត់ QCM (20 សំណួរ)</button>
+              <button onclick="speakEnglish('${escapeJs(introText)}', 0.90, null, 'en-US')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">🇺🇸 ស្តាប់ US</button>
+              <button onclick="speakEnglish('${escapeJs(introText)}', 0.90, null, 'en-GB')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs cursor-pointer">🇬🇧 ស្តាប់ UK</button>
+              <button onclick="speakEnglish('${escapeJs(introText)}', 0.60)" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">🐢 យឺតៗ</button>
             </div>
           </div>
-          <div class="lg:col-span-12">
-            ${renderSubSectionQcmBox('speaking')}
+        `;
+      } else {
+        body = `
+          <div class="pro-card p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 flex-wrap gap-2">
+              <h2 class="text-base font-extrabold text-slate-900">AI Speaking & Pronunciation Coach</h2>
+              <span class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">ប្រយោគទី ${(state.speakingIndex % SPEAKING_DRILLS.length) + 1} / ${SPEAKING_DRILLS.length}</span>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="text-xs font-bold text-indigo-700">${drill.level}</div>
+              <div class="text-lg sm:text-xl font-extrabold text-slate-900 font-en leading-snug">"${drill.en}"</div>
+              <div class="text-xs sm:text-sm font-semibold text-blue-800">សូរអានខ្មែរ៖ ${khPro}</div>
+              <div class="text-xs sm:text-sm font-bold text-emerald-800">អត្ថន័យ៖ ${drill.kh}</div>
+              <div class="flex items-center gap-1 flex-wrap pt-1">${renderClickableWordPills(drill.en)}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="speakEnglish('${escapeJs(drill.en)}', 0.92, null, 'en-US')" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">🇺🇸 ស្តាប់ US</button>
+              <button onclick="speakEnglish('${escapeJs(drill.en)}', 0.92, null, 'en-GB')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs cursor-pointer">🇬🇧 ស្តាប់ UK</button>
+              <button onclick="speakEnglish('${escapeJs(drill.en)}', 0.58)" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">🐢 យឺតៗ</button>
+              <button onclick="startSpeechRecognition()" class="px-4 py-2 rounded-xl ${isRecordingSpeech ? 'bg-rose-600 text-white mic-recording' : 'bg-indigo-600 text-white'} font-bold text-xs cursor-pointer">
+                🎙️ ${isRecordingSpeech ? 'កំពុងស្តាប់សំឡេងអ្នក...' : 'ចុចនិយាយតាមមីក្រូហ្វូន'}
+              </button>
+            </div>
+            ${state.lastSpeechScore !== null ? `
+              <div class="p-3.5 rounded-xl ${state.lastSpeechScore >= 80 ? 'bg-emerald-50 border border-emerald-200' : 'bg-amber-50 border border-amber-200'} space-y-1">
+                <div class="flex items-center justify-between font-extrabold text-sm">
+                  <span>${state.lastSpeechScore >= 80 ? '🎉 ល្អឥតខ្ចោះ!' : '👍 សូមហាត់ម្តងទៀត'}</span>
+                  <span>${state.lastSpeechScore}%</span>
+                </div>
+                <div class="text-xs text-slate-700">សំឡេងដែលស្តាប់ឮ៖ <strong class="font-en">"${escapeHtml(state.lastSpokenText)}"</strong></div>
+              </div>
+            ` : ''}
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <button onclick="state.speakingIndex=(state.speakingIndex-1+${SPEAKING_DRILLS.length})%${SPEAKING_DRILLS.length};state.lastSpeechScore=null;renderActiveModule();" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">← ប្រយោគមុន</button>
+              <button onclick="state.speakingIndex=(state.speakingIndex+1)%${SPEAKING_DRILLS.length};state.lastSpeechScore=null;renderActiveModule();" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">ប្រយោគបន្ទាប់ →</button>
+            </div>
           </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="pro-card p-4 sm:p-5 space-y-2.5">
+            <div class="text-xs font-bold text-blue-700">មេរៀនទី ៦ • ហាត់និយាយ & ណែនាំខ្លួន (Step-by-Step)</div>
+            ${buildStepNavBar(steps, activeStep, "selectSpeakingStep")}
+          </div>
+          ${body}
         </div>
       `;
     }
@@ -1750,38 +1877,121 @@
     // ------------------------------------------
     // LESSON 7: 6 BILINGUAL READINGS, 6 LETTERS & 20-QUESTION QUIZ
     // ------------------------------------------
-    function renderQuizModule(container) {
-      const p = READING_PASSAGES[state.readingIndex % READING_PASSAGES.length] || READING_PASSAGES[0];
-      let score = 0;
-      ASSESSMENT_QUESTIONS.forEach((q, idx) => {
-        const rightAns = q.correct !== undefined ? q.correct : q.ans;
-        if (state.quizAnswers[idx] === rightAns) score++;
-      });
+    function selectQuizStep(stepId) {
+      state.quizStep = stepId;
+      saveState();
+      renderActiveModule();
+    }
 
-      container.innerHTML = `
-        <div class="space-y-5">
-          <!-- Part A: 6 Bilingual Reading Passages -->
+    function renderQuizModule(container) {
+      const steps = [
+        { id: "reading", label: "អត្ថបទអំណាន (៦)" },
+        { id: "letters", label: "គំរូលិខិត (៦)" },
+        { id: "assess", label: "វិញ្ញាសាតេស្ត (២០)" },
+        { id: "qcm", label: "លំហាត់ QCM (២០)" }
+      ];
+      const activeStep = state.quizStep || "reading";
+      let body = "";
+
+      if (activeStep === "qcm") {
+        body = renderSubSectionQcmBox("quiz");
+      } else if (activeStep === "letters") {
+        const safeL = Math.max(0, Math.min(WRITING_TEMPLATES.length - 1, state.letterIdx || 0));
+        state.letterIdx = safeL;
+        const wt = WRITING_TEMPLATES[safeL];
+        body = `
+          <div class="pro-card p-4 sm:p-5 space-y-4">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${WRITING_TEMPLATES.map((_, idx) => `
+                <button onclick="state.letterIdx=${idx};renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
+                  idx === safeL ? "bg-blue-600 border-blue-600 text-white" : "bg-slate-50 border-slate-200 text-slate-700"
+                }">លិខិតទី ${idx + 1}</button>
+              `).join("")}
+            </div>
+            ${wt ? `
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <h4 class="font-extrabold text-sm sm:text-base text-slate-900">${wt.title}</h4>
+                <div class="whitespace-pre-wrap break-anywhere text-xs sm:text-sm font-en font-semibold text-slate-800 bg-white p-4 rounded-xl border border-slate-200">${wt.en}</div>
+                <div class="whitespace-pre-wrap text-xs sm:text-sm text-slate-700 bg-emerald-50/40 p-3.5 rounded-xl border border-emerald-200/70">${wt.kh}</div>
+                <div class="flex items-center gap-2 pt-1 flex-wrap">
+                  <button onclick="speakEnglish('${escapeJs(wt.en)}', 0.88, null, 'en-US')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs cursor-pointer">🇺🇸 ស្តាប់ US</button>
+                  <button onclick="speakEnglish('${escapeJs(wt.en)}', 0.88, null, 'en-GB')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs cursor-pointer">🇬🇧 ស្តាប់ UK</button>
+                  <button onclick="navigator.clipboard.writeText('${escapeJs(wt.en)}');showToast('បានចម្លងគំរូលិខិតទុកប្រើប្រាស់!');" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-xs cursor-pointer">📋 ចម្លងអត្ថបទ</button>
+                </div>
+              </div>
+            ` : ""}
+            ${buildItemPager(safeL, WRITING_TEMPLATES.length, "letterIdx", "លិខិត")}
+          </div>
+        `;
+      } else if (activeStep === "assess") {
+        const safeQ = Math.max(0, Math.min(ASSESSMENT_QUESTIONS.length - 1, state.assessIdx || 0));
+        state.assessIdx = safeQ;
+        const item = ASSESSMENT_QUESTIONS[safeQ];
+        const opts = item ? (item.options || item.opts || []) : [];
+        const rightAns = item ? (item.correct !== undefined ? item.correct : item.ans) : 0;
+        let score = 0;
+        ASSESSMENT_QUESTIONS.forEach((q, idx) => {
+          const r = q.correct !== undefined ? q.correct : q.ans;
+          if (state.quizAnswers[idx] === r) score++;
+        });
+
+        body = `
+          <div class="pro-card p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="text-xs font-extrabold text-blue-700">វិញ្ញាសាតេស្តសមត្ថភាព · សំណួរទី ${safeQ + 1} / ${ASSESSMENT_QUESTIONS.length}</div>
+              ${state.quizSubmitted ? `<div class="px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-extrabold text-xs">🏆 ពិន្ទុ៖ ${score}/${ASSESSMENT_QUESTIONS.length}</div>` : ""}
+            </div>
+            <div class="flex items-center gap-1 flex-wrap">
+              ${ASSESSMENT_QUESTIONS.map((_, idx) => `
+                <button onclick="state.assessIdx=${idx};renderActiveModule();" class="w-8 h-8 rounded-xl border text-xs font-extrabold cursor-pointer ${
+                  idx === safeQ ? "bg-blue-600 border-blue-600 text-white" : state.quizAnswers[idx] !== undefined ? "bg-indigo-50 border-indigo-300 text-indigo-800" : "bg-slate-50 border-slate-200 text-slate-700"
+                }">${idx + 1}</button>
+              `).join("")}
+            </div>
+            ${item ? `
+              <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="font-extrabold text-sm sm:text-base text-slate-900">${safeQ + 1}. ${item.q}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${opts.map((opt, oIdx) => {
+                    const picked = state.quizAnswers[safeQ] === oIdx;
+                    let btnStyle = picked ? "bg-blue-600 text-white border-blue-600" : "bg-white hover:bg-slate-100 text-slate-800 border-slate-200";
+                    if (state.quizSubmitted) {
+                      if (oIdx === rightAns) btnStyle = "bg-emerald-600 text-white border-emerald-600";
+                      else if (picked && oIdx !== rightAns) btnStyle = "bg-rose-600 text-white border-rose-600";
+                    }
+                    return `<button onclick="state.quizAnswers[${safeQ}]=${oIdx};saveState();renderActiveModule();" class="p-3 rounded-xl border text-left font-semibold text-xs sm:text-sm font-en transition cursor-pointer ${btnStyle}">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+                  }).join("")}
+                </div>
+                ${state.quizSubmitted ? `<div class="text-xs text-emerald-900 bg-emerald-50 p-3 rounded-xl border border-emerald-200">💡 <strong>ការពន្យល់៖</strong> ${item.exp}</div>` : ''}
+              </div>
+            ` : ""}
+            ${buildItemPager(safeQ, ASSESSMENT_QUESTIONS.length, "assessIdx", "សំណួរ")}
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 flex-wrap gap-2">
+              <button onclick="state.quizAnswers={};state.quizSubmitted=false;saveState();renderActiveModule();" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">🔄 ធ្វើតេស្តម្តងទៀត</button>
+              <button onclick="state.quizSubmitted=true;addXp(40,'បានបញ្ចប់តេស្តសមត្ថភាពភាសាអង់គ្លេស!');renderActiveModule();" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">✅ បញ្ជូនចម្លើយទាំង ២០</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const p = READING_PASSAGES[state.readingIndex % READING_PASSAGES.length] || READING_PASSAGES[0];
+        body = `
           <div class="pro-card p-4 sm:p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
               <div>
-                <div class="text-xs font-bold text-blue-700">មេរៀនទី ៧ (ផ្នែក ក) • អំណានអត្ថបទពីរភាសាទាំង ${READING_PASSAGES.length} និងហ្វឹកហាត់ស្តាប់</div>
-                <h2 class="text-base font-extrabold text-slate-900 mt-0.5">${p.title}</h2>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${p.title}</h2>
                 <div class="text-xs font-bold text-indigo-700">${p.level || ''}</div>
               </div>
               <div class="flex items-center gap-1.5 flex-wrap">
-                <button onclick="speakEnglish('${escapeJs(p.en)}', 0.90)" class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">🔊 ស្តាប់អត្ថបទ</button>
-                <button onclick="speakEnglish('${escapeJs(p.en)}', 0.60)" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">🐢 ស្តាប់យឺតៗ</button>
+                <button onclick="speakEnglish('${escapeJs(p.en)}', 0.90, null, 'en-US')" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">🇺🇸 US</button>
+                <button onclick="speakEnglish('${escapeJs(p.en)}', 0.90, null, 'en-GB')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs cursor-pointer">🇬🇧 UK</button>
+                <button onclick="speakEnglish('${escapeJs(p.en)}', 0.60)" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs cursor-pointer">🐢 យឺតៗ</button>
               </div>
             </div>
-
             <div class="flex items-center gap-1.5 flex-wrap">
-              ${READING_PASSAGES.map((rp, idx) => `
-                <button onclick="state.readingIndex=${idx};renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${state.readingIndex === idx ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-700'}">
-                  អត្ថបទទី ${idx + 1}
-                </button>
+              ${READING_PASSAGES.map((_, idx) => `
+                <button onclick="state.readingIndex=${idx};renderActiveModule();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${state.readingIndex === idx ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-700'}">អត្ថបទទី ${idx + 1}</button>
               `).join("")}
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="text-xs font-bold text-blue-700">អត្ថបទភាសាអង់គ្លេស (English Text)</div>
@@ -1792,92 +2002,18 @@
                 <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${p.kh}</p>
               </div>
             </div>
-
-            ${(p.keyWords && p.keyWords.length) ? `
-              <div class="flex items-center gap-1.5 flex-wrap pt-1">
-                <span class="text-xs font-bold text-slate-600">🔑 ពាក្យគន្លឹះក្នុងអត្ថបទ៖</span>
-                ${p.keyWords.map(kw => `<span class="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-bold">${kw}</span>`).join("")}
-              </div>
-            ` : ''}
+            ${buildItemPager(state.readingIndex % READING_PASSAGES.length, READING_PASSAGES.length, "readingIndex", "អត្ថបទ")}
           </div>
+        `;
+      }
 
-          <!-- Part B: 6 Official Teacher Letter & Notice Templates -->
-          <div class="pro-card p-4 sm:p-5 space-y-3.5">
-            <div class="border-b border-slate-100 pb-2.5">
-              <div class="text-xs font-bold text-blue-700">មេរៀនទី ៧ (ផ្នែក ខ) • គំរូលិខិតរដ្ឋបាល និងសារជូនដំណឹងទាំង ${WRITING_TEMPLATES.length}</div>
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">គំរូលិខិតផ្លូវការជាភាសាអង់គ្លេសសម្រាប់គ្រូបង្រៀន និងសាលារៀន</h3>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              ${WRITING_TEMPLATES.map(wt => `
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 flex flex-col justify-between">
-                  <div class="space-y-2">
-                    <h4 class="font-extrabold text-xs sm:text-sm text-slate-900">${wt.title}</h4>
-                    <div class="whitespace-pre-wrap break-anywhere text-xs font-en font-semibold text-slate-800 bg-white p-3 rounded-xl border border-slate-200">${wt.en}</div>
-                    <div class="whitespace-pre-wrap text-xs text-slate-700 bg-emerald-50/40 p-2.5 rounded-xl border border-emerald-200/70">${wt.kh}</div>
-                  </div>
-                  <div class="flex items-center gap-2 pt-1 flex-wrap">
-                    <button onclick="speakEnglish('${escapeJs(wt.en)}', 0.88)" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs cursor-pointer">🔊 ស្តាប់សំឡេង</button>
-                    <button onclick="navigator.clipboard.writeText('${escapeJs(wt.en)}');showToast('បានចម្លងគំរូលិខិតទុកប្រើប្រាស់!');" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-xs cursor-pointer">📋 ចម្លងអត្ថបទ</button>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="pro-card p-4 sm:p-5 space-y-2.5">
+            <div class="text-xs font-bold text-blue-700">មេរៀនទី ៧ • អំណានអត្ថបទ គំរូលិខិត និងតេស្ត (Step-by-Step)</div>
+            ${buildStepNavBar(steps, activeStep, "selectQuizStep")}
           </div>
-
-          <!-- Part C: 20-Question Assessment -->
-          <div class="pro-card p-4 sm:p-5 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
-              <div>
-                <div class="text-xs font-bold text-blue-700">មេរៀនទី ៧ (ផ្នែក គ) • វិញ្ញាសាតេស្តវាស់ស្ទង់សមត្ថភាពភាសាអង់គ្លេស (${ASSESSMENT_QUESTIONS.length} សំណួរ)</div>
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">ពិនិត្យចំណេះដឹងលើឃ្លាក្នុងថ្នាក់ វាក្យសព្ទ ក្បួនអាន និងវេយ្យាករណ៍</h3>
-              </div>
-              ${state.quizSubmitted ? `
-                <div class="px-4 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-extrabold text-xs sm:text-sm">
-                  🏆 លទ្ធផល៖ ${score} / ${ASSESSMENT_QUESTIONS.length} ពិន្ទុ (${Math.round(score / ASSESSMENT_QUESTIONS.length * 100)}%)
-                </div>
-              ` : ''}
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              ${ASSESSMENT_QUESTIONS.map((item, qIdx) => {
-                const opts = item.options || item.opts || [];
-                const rightAns = item.correct !== undefined ? item.correct : item.ans;
-                return `
-                  <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 flex flex-col justify-between">
-                    <div class="space-y-2.5">
-                      <div class="font-extrabold text-xs sm:text-sm text-slate-900 break-anywhere">${qIdx + 1}. ${item.q}</div>
-                      <div class="grid grid-cols-1 gap-1.5">
-                        ${opts.map((opt, oIdx) => {
-                          const picked = state.quizAnswers[qIdx] === oIdx;
-                          let btnStyle = picked ? "bg-blue-600 text-white border-blue-600" : "bg-white hover:bg-slate-100 text-slate-800 border-slate-200";
-                          if (state.quizSubmitted) {
-                            if (oIdx === rightAns) btnStyle = "bg-emerald-600 text-white border-emerald-600";
-                            else if (picked && oIdx !== rightAns) btnStyle = "bg-rose-600 text-white border-rose-600";
-                          }
-                          return `
-                            <button onclick="state.quizAnswers[${qIdx}]=${oIdx};saveState();renderActiveModule();" class="p-2.5 rounded-xl border text-left font-semibold text-xs font-en transition cursor-pointer break-anywhere ${btnStyle}">
-                              ${String.fromCharCode(65 + oIdx)}. ${opt}
-                            </button>
-                          `;
-                        }).join("")}
-                      </div>
-                    </div>
-                    ${state.quizSubmitted ? `
-                      <div class="text-xs text-emerald-900 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 mt-2">
-                        💡 <strong>ការពន្យល់៖</strong> ${item.exp}
-                      </div>
-                    ` : ''}
-                  </div>
-                `;
-              }).join("")}
-            </div>
-
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100 flex-wrap gap-2">
-              <button onclick="state.quizAnswers={};state.quizSubmitted=false;saveState();renderActiveModule();" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">🔄 ធ្វើតេស្តម្តងទៀត</button>
-              <button onclick="state.quizSubmitted=true;addXp(40,'បានបញ្ចប់តេស្តសមត្ថភាពភាសាអង់គ្លេសទាំង ២០ សំណួរ!');renderActiveModule();" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer shadow-xs">✅ បញ្ជូនចម្លើយ និងមើលការពន្យល់</button>
-            </div>
-          </div>
-          ${renderSubSectionQcmBox('quiz')}
+          ${body}
         </div>
       `;
     }
