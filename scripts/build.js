@@ -15,6 +15,14 @@ if (fs.existsSync(publicDir)) {
   fs.cpSync(publicDir, distDir, { recursive: true });
 }
 
+// 1b. Copy generated image assets to dist/src/assets/images if present
+const generatedImgDir = path.join(rootDir, 'src', 'assets', 'images');
+if (fs.existsSync(generatedImgDir)) {
+  const distImgDir = path.join(distDir, 'src', 'assets', 'images');
+  fs.mkdirSync(distImgDir, { recursive: true });
+  fs.cpSync(generatedImgDir, distImgDir, { recursive: true });
+}
+
 // 2. Ensure index.html exists in dist
 if (fs.existsSync(path.join(rootDir, 'index.html'))) {
   fs.copyFileSync(path.join(rootDir, 'index.html'), path.join(distDir, 'index.html'));

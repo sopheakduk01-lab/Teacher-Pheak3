@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Reading Starter 1, 2 & 3 · កម្មវិធីអំណានភាសាអង់គ្លេស (IPA · US/UK · រូបភាព)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=JetBrains+Mono:wght@500;600&family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="/reading-starter-data.js?v=20261130"></script>
+  <style>
+    :root {
+      --font-kh: 'Kantumruy Pro', 'Battambang', sans-serif;
+      --font-en: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
+      --font-moul: 'Moul', serif;
+      --font-ipa: 'JetBrains Mono', 'Plus Jakarta Sans', monospace;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-kh);
+      background: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-en { font-family: var(--font-en); }
+    .font-moul { font-family: var(--font-moul); }
+    .font-ipa { font-family: var(--font-ipa); }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Highlighted vocabulary words inside reading stories */
+    .story-vocab-hit {
+      background: linear-gradient(180deg, transparent 58%, rgba(251, 191, 36, 0.35) 58%);
+      border-bottom: 2px dotted #d97706;
+      padding: 0 2px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .story-vocab-hit:hover {
+      background: rgba(254, 240, 138, 0.85);
+      color: #0f172a;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-sky-50/35 to-indigo-50/40 text-slate-900">
+
+  <!-- Vibrant Top Studio Header -->
+  <header id="studioHeader" class="sticky top-0 z-40 text-white shadow-md transition-colors duration-300 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Left: Brand + Mobile Drawer Toggle -->
+      <div class="flex items-center gap-2.5">
+        <button id="menuToggleBtn" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white cursor-pointer transition" title="បើកបញ្ជីមេរៀន">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-10 h-10 rounded-xl bg-white text-blue-700 flex items-center justify-center text-xl font-extrabold shadow-sm shrink-0">
+          📖
+        </div>
+        <div>
+          <h1 class="font-en font-extrabold text-sm sm:text-base md:text-lg leading-tight tracking-tight">
+            Reading Starter Series
+          </h1>
+          <p class="text-[11px] text-white/90 font-medium">
+            សៀវភៅអំណាន ១–៣ (60 Units) · មាន IPA · សំឡេង US/UK · រូបភាពអត្ថបទ
+          </p>
+        </div>
+      </div>
+
+      <!-- Center: Book 1 / Book 2 / Book 3 Switcher -->
+      <div class="flex items-center gap-1 bg-black/20 p-1 rounded-xl border border-white/20">
+        <button id="btn-book-1" onclick="switchBook(1)" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en bg-white text-blue-700 shadow-xs">
+          Book 1
+        </button>
+        <button id="btn-book-2" onclick="switchBook(2)" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en text-white/90 hover:bg-white/15">
+          Book 2
+        </button>
+        <button id="btn-book-3" onclick="switchBook(3)" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en text-white/90 hover:bg-white/15">
+          Book 3
+        </button>
+      </div>
+
+      <!-- Right: Voice Accent, Speed, Khmer Toggle & Progress -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <div class="inline-flex items-center bg-black/20 p-0.5 rounded-xl border border-white/20 text-xs font-bold">
+          <button id="headerAccUs" onclick="setDefaultAccent('en-US')" class="px-2.5 py-1 rounded-lg bg-white text-blue-700 shadow-xs cursor-pointer transition">🇺🇸 US</button>
+          <button id="headerAccUk" onclick="setDefaultAccent('en-GB')" class="px-2.5 py-1 rounded-lg text-white/90 hover:bg-white/15 cursor-pointer transition">🇬🇧 UK</button>
+        </div>
+
+        <select id="speedSelect" onchange="setSpeed(this.value)" class="bg-black/20 border border-white/20 text-white rounded-xl px-2.5 py-1.5 text-xs font-bold focus:outline-none cursor-pointer">
+          <option value="0.95" class="text-slate-900">🔊 1.0x ធម្មតា</option>
+          <option value="0.80" class="text-slate-900">🚶 0.8x មធ្យម</option>
+          <option value="0.62" class="text-slate-900">🐢 0.6x យឺតច្បាស់</option>
+        </select>
+
+        <button id="toggleKhmerBtn" onclick="toggleKhmerDisplay()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold cursor-pointer transition">
+          🌐 <span id="khmerToggleLabel">បកប្រែ៖ បើក</span>
+        </button>
+
+        <div class="hidden md:flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-xl border border-white/20 text-xs font-bold">
+          <span>🏆</span>
+          <span>វឌ្ឍនភាព៖ <strong id="overallProgressText">0%</strong></span>
+        </div>
+
+        <button id="standaloneBackBtn" onclick="goBackToSelfDev()" class="px-2.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold cursor-pointer shadow-xs transition">
+          ← ត្រឡប់ក្រោយ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex max-w-7xl w-full mx-auto relative">
+
+    <!-- Sidebar: 20 Units per Book -->
+    <aside id="unitSidebar" class="fixed inset-y-0 left-0 transform -translate-x-full lg:relative lg:translate-x-0 transition-transform duration-200 ease-in-out z-30 w-72 bg-white/95 backdrop-blur border-r border-slate-200 flex flex-col h-screen lg:h-[calc(100vh-64px)] lg:sticky lg:top-[64px] shrink-0 no-print">
+      <div class="p-4 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-sky-50/60 flex items-center justify-between gap-2">
+        <div>
+          <h2 id="sidebarBookTitle" class="font-en font-extrabold text-slate-800 text-sm tracking-tight">Reading Starter 1</h2>
+          <p id="sidebarBookSub" class="text-[11px] text-slate-500 font-semibold mt-0.5">២០ មេរៀន · កម្រិតដំបូង</p>
+        </div>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <!-- Quick Unit Search -->
+      <div class="p-2.5 border-b border-slate-100">
+        <input id="unitFilterInput" type="text" oninput="renderSidebar()" placeholder="🔍 ស្វែងរក Unit ឬពាក្យ..." class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500" />
+      </div>
+      <div id="unitList" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div id="sidebarOverlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/45 z-20 hidden lg:hidden"></div>
+
+    <!-- Main Content Column -->
+    <main class="flex-1 p-3 sm:p-5 lg:p-7 space-y-5 overflow-x-hidden">
+
+      <!-- Vibrant Illustrated Unit Hero Banner -->
+      <section id="unitHeroCard" class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left: Unit Info + Controls -->
+          <div class="lg:col-span-7 p-4 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 text-xs font-bold text-slate-500 flex-wrap">
+                <span id="unitBookLabel" class="text-blue-700 font-en uppercase tracking-wide">Book 1</span>
+                <span>·</span>
+                <span id="unitNumLabel" class="font-en uppercase tracking-wide text-indigo-700">Unit 1</span>
+                <span>·</span>
+                <span id="unitWordCountLabel">6 ពាក្យគន្លឹះ (IPA US/UK)</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div id="unitEmojiBox" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 border border-sky-200/80 flex items-center justify-center text-2xl shrink-0 shadow-2xs">
+                  🐍
+                </div>
+                <div>
+                  <h2 id="unitTitleEn" class="font-en text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight">
+                    Mark's New Pet
+                  </h2>
+                  <p id="unitTitleKh" class="text-sm sm:text-base font-bold text-emerald-700 mt-0.5">
+                    សត្វចិញ្ចឹមថ្មីរបស់ Mark
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-100">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="speakCurrentStory('en-US')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer transition shadow-2xs inline-flex items-center gap-1.5">
+                  <span>🇺🇸</span>
+                  <span>ស្តាប់អត្ថបទ (US)</span>
+                </button>
+                <button onclick="speakCurrentStory('en-GB')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition shadow-2xs inline-flex items-center gap-1.5">
+                  <span>🇬🇧</span>
+                  <span>ស្តាប់អត្ថបទ (UK)</span>
+                </button>
+                <button onclick="stopSpeech()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer transition">
+                  ⏹️ ឈប់
+                </button>
+              </div>
+
+              <button id="markCompleteBtn" onclick="toggleUnitComplete()" class="px-3.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100">
+                <span>○</span>
+                <span>សម្គាល់ថារៀនចប់</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Storybook Artwork Preview -->
+          <div class="lg:col-span-5 relative min-h-[190px] sm:min-h-[220px] bg-slate-100 overflow-hidden">
+            <img id="heroStoryImage" src="/src/assets/images/story_pets_nature_1796048363218.jpg" alt="Story Illustration" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/75 via-slate-900/35 to-transparent p-3.5 text-white flex items-end justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold text-amber-300">រូបភាពអំណានប្រចាំមេរៀន</div>
+                <div id="heroCaptionTitle" class="font-en text-xs sm:text-sm font-extrabold leading-snug">Illustrated Story Scene</div>
+              </div>
+              <span id="heroSceneEmoji" class="text-2xl drop-shadow">🐍</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Learning Stage Tabs -->
+        <nav class="grid grid-cols-2 sm:grid-cols-5 border-t border-slate-200 bg-slate-50/70 no-print" aria-label="ផ្នែកទាំង ៥ នៃមេរៀន">
+          <button onclick="switchTab('prereading')" id="tab-prereading" class="stage-tab py-3 px-3 text-xs font-extrabold text-center border-b-2 transition cursor-pointer">
+            ១. ត្រៀមអាន & ពាក្យ (IPA)
+          </button>
+          <button onclick="switchTab('reading')" id="tab-reading" class="stage-tab py-3 px-3 text-xs font-extrabold text-center border-b-2 transition cursor-pointer">
+            ២. អត្ថបទ & រូបភាព
+          </button>
+          <button onclick="switchTab('exercises')" id="tab-exercises" class="stage-tab py-3 px-3 text-xs font-extrabold text-center border-b-2 transition cursor-pointer">
+            ៣. លំហាត់អនុវត្ត
+          </button>
+          <button onclick="switchTab('listening')" id="tab-listening" class="stage-tab py-3 px-3 text-xs font-extrabold text-center border-b-2 transition cursor-pointer">
+            ៤. ស្តាប់ & និយាយ
+          </button>
+          <button onclick="switchTab('review')" id="tab-review" class="stage-tab py-3 px-3 text-xs font-extrabold text-center border-b-2 transition cursor-pointer col-span-2 sm:col-span-1">
+            ៥. សរសេរ & រំលឹកពាក្យ
+          </button>
+        </nav>
+      </section>
+
+      <!-- Dynamic Stage Content Container -->
+      <div id="tabContent" class="space-y-5 animate-fade-up"></div>
+
+      <!-- Bottom Unit Pagination -->
+      <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3 no-print">
+        <button id="prevUnitBtn" onclick="navigateUnit(-1)" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed shadow-2xs transition">
+          ← មេរៀនមុន
+        </button>
+        <div id="pageIndicator" class="text-xs font-bold text-slate-500 text-center">
+          Book 1 · Unit 1 / 20
+        </div>
+        <button id="nextUnitBtn" onclick="navigateUnit(1)" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed shadow-xs transition">
+          មេរៀនបន្ទាប់ →
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Popup -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl no-print">
+    <span id="toastIcon">🔊</span>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    const CURRICULUM = window.READING_CURRICULUM || { 1: [], 2: [], 3: [] };
+    const IPA_MAP = window.READING_IPA_MAP || {};
+    const UNIT_MEDIA = window.READING_UNIT_MEDIA || {};
+    const STORAGE_KEY = "reading_starter_pro_v2";
+
+    const BOOK_STYLES = {
+      1: {
+        name: "Reading Starter 1",
+        sub: "២០ មេរៀន · កម្រិតដំបូង (Foundation)",
+        header: "from-sky-600 via-blue-600 to-indigo-600",
+        accentText: "text-blue-700",
+        accentBg: "bg-blue-600 hover:bg-blue-700",
+        softBg: "bg-sky-50/70 border-sky-200"
+      },
+      2: {
+        name: "Reading Starter 2",
+        sub: "២០ មេរៀន · កម្រិតកណ្តាល (Explorer)",
+        header: "from-emerald-600 via-teal-600 to-cyan-600",
+        accentText: "text-emerald-700",
+        accentBg: "bg-emerald-600 hover:bg-emerald-700",
+        softBg: "bg-emerald-50/70 border-emerald-200"
+      },
+      3: {
+        name: "Reading Starter 3",
+        sub: "២០ មេរៀន · កម្រិតឈានមុខ (Storyteller)",
+        header: "from-violet-600 via-purple-600 to-rose-600",
+        accentText: "text-violet-700",
+        accentBg: "bg-violet-600 hover:bg-violet-700",
+        softBg: "bg-violet-50/70 border-violet-200"
+      }
+    };
+
+    const THEME_CARD_COLORS = {
+      emerald: "from-emerald-50 to-teal-50/70 border-emerald-200",
+      sky: "from-sky-50 to-cyan-50/70 border-sky-200",
+      amber: "from-amber-50 to-orange-50/70 border-amber-200",
+      violet: "from-violet-50 to-fuchsia-50/70 border-violet-200",
+      rose: "from-rose-50 to-pink-50/70 border-rose-200",
+      indigo: "from-indigo-50 to-blue-50/70 border-indigo-200",
+      teal: "from-teal-50 to-emerald-50/70 border-teal-200",
+      coral: "from-orange-50 to-rose-50/70 border-orange-200"
+    };
+
+    let state = {
+      currentBook: 1,
+      currentUnitIndex: 0,
+      currentTab: "prereading",
+      showKhmer: true,
+      defaultAccent: "en-US",
+      speed: 0.95,
+      completedUnits: [],
+      quizAnswers: {},
+      writingNotes: {}
+    };
+
+    let cachedVoices = [];
+    function refreshVoices() {
+      if ("speechSynthesis" in window) {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+    }
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg, icon = "🔊") {
+      const box = document.getElementById("toastBox");
+      const txt = document.getElementById("toastText");
+      const ico = document.getElementById("toastIcon");
+      if (!box || !txt) return;
+      ico.textContent = icon;
+      txt.textContent = msg;
+      box.classList.remove("hidden");
+      box.classList.add("flex");
+      clearTimeout(window.__rsToastTimer);
+      window.__rsToastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+        box.classList.remove("flex");
+      }, 2500);
+    }
+
+    function pickBestVoice(accent) {
+      if (!cachedVoices.length) refreshVoices();
+      const target = accent === "en-GB" ? "en-GB" : "en-US";
+      const exactMatches = cachedVoices.filter(v => (v.lang || "").replace("_", "-").toLowerCase() === target.toLowerCase());
+      if (exactMatches.length) {
+        return (
+          exactMatches.find(v => /natural|google|samantha|daniel|serena|kate|alex|aria|libby/i.test(v.name)) ||
+          exactMatches[0]
+        );
+      }
+      const prefixMatches = cachedVoices.filter(v => (v.lang || "").toLowerCase().startsWith(target.slice(0, 2).toLowerCase()));
+      if (accent === "en-GB") {
+        const britishNamed = prefixMatches.find(v => /uk|british|daniel|kate|serena|oliver|libby|sonia/i.test(v.name));
+        if (britishNamed) return britishNamed;
+      }
+      return prefixMatches[0] || null;
+    }
+
+    function speakText(text, accentOverride) {
+      if (!text) return;
+      const accent = accentOverride || state.defaultAccent || "en-US";
+      if (!("speechSynthesis" in window)) {
+        showToast("កម្មវិធីរុករកមិនគាំទ្រសំឡេងទេ", "⚠️");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = accent;
+        utter.rate = state.speed || 0.95;
+        utter.pitch = accent === "en-GB" ? 1.02 : 1.0;
+        const voice = pickBestVoice(accent);
+        if (voice) utter.voice = voice;
+        window.speechSynthesis.speak(utter);
+        const flag = accent === "en-GB" ? "🇬🇧 UK" : "🇺🇸 US";
+        showToast(`កំពុងអាន (${flag})...`, accent === "en-GB" ? "🇬🇧" : "🇺🇸");
+      } catch (e) {
+        showToast("មិនអាចបើកសំឡេងបានទេ", "⚠️");
+      }
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      showToast("បានផ្អាកសំឡេង", "⏹️");
+    }
+
+    function getIpaForWord(word) {
+      const clean = String(word || "").trim();
+      const lower = clean.toLowerCase();
+      if (IPA_MAP[clean]) return IPA_MAP[clean];
+      if (IPA_MAP[lower]) return IPA_MAP[lower];
+      // Word-by-word lookup for multi-word phrases
+      const parts = lower.replace(/[.!?,"']/g, "").split(/\s+/).filter(Boolean);
+      const found = parts.map(p => IPA_MAP[p]?.us?.replace(/\//g, "")).filter(Boolean);
+      if (found.length === parts.length && found.length > 0) {
+        const foundUk = parts.map(p => IPA_MAP[p]?.uk?.replace(/\//g, "") || IPA_MAP[p]?.us?.replace(/\//g, ""));
+        return { us: "/" + found.join(" ") + "/", uk: "/" + foundUk.join(" ") + "/" };
+      }
+      return null;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeJs(str) {
+      return String(str || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '\\"')
+        .replace(/\n/g, " ");
+    }
+
+    function getCurrentUnit() {
+      const list = CURRICULUM[state.currentBook] || [];
+      return list[state.currentUnitIndex] || list[0];
+    }
+
+    function getUnitMedia(bookId, unitId) {
+      const key = `${bookId}-${unitId}`;
+      return UNIT_MEDIA[key] || {
+        img: "/src/assets/images/story_school_hobbies_1796048365267.jpg",
+        theme: "indigo",
+        motif: "school"
+      };
+    }
+
+    function buildThemedSvgIllustration(unit, media) {
+      const paletteMap = {
+        emerald: { bg1: "#ecfdf5", bg2: "#d1fae5", accent: "#059669", soft: "#a7f3d0" },
+        sky: { bg1: "#f0f9ff", bg2: "#bae6fd", accent: "#0284c7", soft: "#7dd3fc" },
+        amber: { bg1: "#fffbeb", bg2: "#fde68a", accent: "#d97706", soft: "#fcd34d" },
+        violet: { bg1: "#f5f3ff", bg2: "#ddd6fe", accent: "#7c3aed", soft: "#c4b5fd" },
+        rose: { bg1: "#fff1f2", bg2: "#fecdd3", accent: "#e11d48", soft: "#fda4af" },
+        indigo: { bg1: "#eef2ff", bg2: "#c7d2fe", accent: "#4f46e5", soft: "#a5b4fc" },
+        teal: { bg1: "#f0fdfa", bg2: "#99f6e4", accent: "#0d9488", soft: "#5eead4" },
+        coral: { bg1: "#fff7ed", bg2: "#fed7aa", accent: "#ea580c", soft: "#fdba74" }
+      };
+      const pal = paletteMap[media.theme] || paletteMap.indigo;
+      return `
+        <svg viewBox="0 0 240 120" class="w-full h-24 rounded-xl border border-slate-200/80 shadow-2xs" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(unit.title)}">
+          <defs>
+            <linearGradient id="svgGrad-${unit.id}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${pal.bg1}"/>
+              <stop offset="100%" stop-color="${pal.bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="120" rx="12" fill="url(#svgGrad-${unit.id})"/>
+          <circle cx="205" cy="24" r="24" fill="${pal.soft}" opacity="0.55"/>
+          <circle cx="34" cy="96" r="28" fill="${pal.soft}" opacity="0.45"/>
+          <path d="M0 95 Q60 72 120 92 T240 84 L240 120 L0 120 Z" fill="${pal.accent}" opacity="0.14"/>
+          <rect x="16" y="18" width="52" height="52" rx="14" fill="#ffffff" stroke="${pal.soft}" stroke-width="2"/>
+          <text x="42" y="53" text-anchor="middle" font-size="28">${unit.icon || "📖"}</text>
+          <text x="82" y="38" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" fill="${pal.accent}">BOOK ${state.currentBook} · UNIT ${unit.id}</text>
+          <text x="82" y="56" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#0f172a">${escapeHtml(unit.title.length > 22 ? unit.title.slice(0, 21) + "…" : unit.title)}</text>
+          <text x="82" y="75" font-family="Kantumruy Pro, sans-serif" font-weight="600" font-size="10.5" fill="#475569">${escapeHtml((unit.khTitle || "").length > 24 ? unit.khTitle.slice(0, 23) + "…" : (unit.khTitle || ""))}</text>
+        </svg>
+      `;
+    }
+
+    function setDefaultAccent(acc) {
+      state.defaultAccent = acc;
+      saveState();
+      updateTopControlsUI();
+      showToast(acc === "en-GB" ? "សំឡេងលំនាំដើម៖ 🇬🇧 UK English" : "សំឡេងលំនាំដើម៖ 🇺🇸 US English", acc === "en-GB" ? "🇬🇧" : "🇺🇸");
+    }
+
+    function setSpeed(val) {
+      state.speed = parseFloat(val) || 0.95;
+      saveState();
+      showToast(`ល្បឿនអាន៖ ${state.speed}x`, "⚡");
+    }
+
+    function toggleKhmerDisplay() {
+      state.showKhmer = !state.showKhmer;
+      saveState();
+      updateTopControlsUI();
+      renderUnit();
+    }
+
+    function updateTopControlsUI() {
+      const usBtn = document.getElementById("headerAccUs");
+      const ukBtn = document.getElementById("headerAccUk");
+      const bookStyle = BOOK_STYLES[state.currentBook] || BOOK_STYLES[1];
+      const header = document.getElementById("studioHeader");
+      if (header) {
+        header.className = `sticky top-0 z-40 text-white shadow-md transition-colors duration-300 bg-gradient-to-r ${bookStyle.header} no-print`;
+      }
+      if (usBtn && ukBtn) {
+        if (state.defaultAccent === "en-US") {
+          usBtn.className = `px-2.5 py-1 rounded-lg bg-white ${bookStyle.accentText} shadow-xs cursor-pointer transition`;
+          ukBtn.className = "px-2.5 py-1 rounded-lg text-white/90 hover:bg-white/15 cursor-pointer transition";
+        } else {
+          ukBtn.className = `px-2.5 py-1 rounded-lg bg-white ${bookStyle.accentText} shadow-xs cursor-pointer transition`;
+          usBtn.className = "px-2.5 py-1 rounded-lg text-white/90 hover:bg-white/15 cursor-pointer transition";
+        }
+      }
+      [1, 2, 3].forEach(num => {
+        const b = document.getElementById(`btn-book-${num}`);
+        if (!b) return;
+        if (num === state.currentBook) {
+          b.className = `px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en bg-white ${BOOK_STYLES[num].accentText} shadow-xs`;
+        } else {
+          b.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer font-en text-white/90 hover:bg-white/15";
+        }
+      });
+      const speedEl = document.getElementById("speedSelect");
+      if (speedEl) speedEl.value = String(state.speed);
+      const khLbl = document.getElementById("khmerToggleLabel");
+      if (khLbl) khLbl.textContent = state.showKhmer ? "បកប្រែ៖ បើក" : "បកប្រែ៖ បិទ";
+
+      const params = new URLSearchParams(window.location.search);
+      const backBtn = document.getElementById("standaloneBackBtn");
+      if (backBtn && params.get("embed") === "1") {
+        backBtn.style.display = "none";
+      }
+    }
+
+    function switchBook(bookNum) {
+      state.currentBook = bookNum;
+      state.currentUnitIndex = 0;
+      saveState();
+      updateTopControlsUI();
+      renderUnit();
+      showToast(`បានប្តូរទៅ ${BOOK_STYLES[bookNum].name}`, "📚");
+    }
+
+    function switchTab(tabId) {
+      state.currentTab = tabId;
+      saveState();
+      updateStageTabsUI();
+      renderTabContent();
+    }
+
+    function updateStageTabsUI() {
+      const bookStyle = BOOK_STYLES[state.currentBook] || BOOK_STYLES[1];
+      document.querySelectorAll(".stage-tab").forEach(btn => {
+        const id = btn.id.replace("tab-", "");
+        if (id === state.currentTab) {
+          btn.className = `stage-tab py-3 px-3 text-xs font-extrabold text-center border-b-2 border-blue-600 bg-white ${bookStyle.accentText} transition cursor-pointer` + (id === "review" ? " col-span-2 sm:col-span-1" : "");
+        } else {
+          btn.className = "stage-tab py-3 px-3 text-xs font-bold text-center border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-white/60 transition cursor-pointer" + (id === "review" ? " col-span-2 sm:col-span-1" : "");
+        }
+      });
+    }
+
+    function renderSidebar() {
+      const list = CURRICULUM[state.currentBook] || [];
+      const container = document.getElementById("unitList");
+      const titleEl = document.getElementById("sidebarBookTitle");
+      const subEl = document.getElementById("sidebarBookSub");
+      const filterInput = document.getElementById("unitFilterInput");
+      const query = (filterInput ? filterInput.value : "").trim().toLowerCase();
+
+      const style = BOOK_STYLES[state.currentBook];
+      if (titleEl) titleEl.textContent = style.name;
+      if (subEl) subEl.textContent = style.sub;
+
+      const completedSet = new Set(state.completedUnits || []);
+      let html = "";
+      list.forEach((unit, idx) => {
+        const match = !query ||
+          unit.title.toLowerCase().includes(query) ||
+          (unit.khTitle || "").toLowerCase().includes(query) ||
+          `unit ${unit.id}`.includes(query) ||
+          (unit.vocab || []).some(v => v.word.toLowerCase().includes(query));
+        if (!match) return;
+
+        const isActive = idx === state.currentUnitIndex;
+        const isDone = completedSet.has(`${state.currentBook}-${unit.id}`);
+        html += `
+          <button onclick="selectUnit(${idx})" class="w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 transition cursor-pointer ${
+            isActive
+              ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-xs"
+              : "text-slate-700 hover:bg-slate-100"
+          }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-lg shrink-0">${unit.icon}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold font-en truncate ${isActive ? "text-white" : "text-slate-900"}">
+                  <span class="${isActive ? "text-sky-200" : "text-slate-400"} mr-1">U${unit.id}</span>${escapeHtml(unit.title)}
+                </div>
+                <div class="text-[11px] truncate ${isActive ? "text-white/85" : "text-slate-500"}">${escapeHtml(unit.khTitle || "")}</div>
+              </div>
+            </div>
+            ${isDone ? `<span class="text-xs shrink-0 ${isActive ? "text-emerald-200" : "text-emerald-600"}">✓</span>` : ""}
+          </button>
+        `;
+      });
+
+      container.innerHTML = html || `<div class="p-4 text-center text-xs text-slate-400">រកមិនឃើញមេរៀនទេ</div>`;
+      updateOverallProgress();
+    }
+
+    function updateOverallProgress() {
+      const total = (CURRICULUM[1]?.length || 0) + (CURRICULUM[2]?.length || 0) + (CURRICULUM[3]?.length || 0);
+      const done = (state.completedUnits || []).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const el = document.getElementById("overallProgressText");
+      if (el) el.textContent = `${pct}% (${done}/${total})`;
+    }
+
+    function selectUnit(idx) {
+      state.currentUnitIndex = idx;
+      saveState();
+      renderUnit();
+      toggleMobileSidebar(false);
+    }
+
+    function navigateUnit(delta) {
+      const list = CURRICULUM[state.currentBook] || [];
+      const nextIdx = state.currentUnitIndex + delta;
+      if (nextIdx >= 0 && nextIdx < list.length) {
+        state.currentUnitIndex = nextIdx;
+        saveState();
+        renderUnit();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function toggleUnitComplete() {
+      const unit = getCurrentUnit();
+      if (!unit) return;
+      const key = `${state.currentBook}-${unit.id}`;
+      const set = new Set(state.completedUnits || []);
+      if (set.has(key)) {
+        set.delete(key);
+        showToast(`បានដកការសម្គាល់ចេញពី Unit ${unit.id}`, "ℹ️");
+      } else {
+        set.add(key);
+        showToast(`អបអរសាទរ! អ្នកបានរៀនចប់ Unit ${unit.id}`, "🏆");
+      }
+      state.completedUnits = [...set];
+      saveState();
+      renderUnit();
+    }
+
+    function renderUnit() {
+      const list = CURRICULUM[state.currentBook] || [];
+      const unit = getCurrentUnit();
+      if (!unit) return;
+      const media = getUnitMedia(state.currentBook, unit.id);
+
+      document.getElementById("unitBookLabel").textContent = `Book ${state.currentBook}`;
+      document.getElementById("unitNumLabel").textContent = `Unit ${unit.id}`;
+      document.getElementById("unitWordCountLabel").textContent = `${(unit.vocab || []).length} ពាក្យ (IPA US/UK)`;
+      document.getElementById("unitEmojiBox").textContent = unit.icon || "📖";
+      document.getElementById("unitTitleEn").textContent = unit.title;
+
+      const khTitleEl = document.getElementById("unitTitleKh");
+      khTitleEl.textContent = unit.khTitle || "";
+      khTitleEl.style.display = state.showKhmer ? "block" : "none";
+
+      const heroImg = document.getElementById("heroStoryImage");
+      heroImg.src = media.img;
+      heroImg.alt = unit.title;
+      document.getElementById("heroCaptionTitle").textContent = unit.title;
+      document.getElementById("heroSceneEmoji").textContent = unit.icon || "📖";
+
+      const completeKey = `${state.currentBook}-${unit.id}`;
+      const isDone = (state.completedUnits || []).includes(completeKey);
+      const compBtn = document.getElementById("markCompleteBtn");
+      if (isDone) {
+        compBtn.className = "px-3.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 bg-emerald-600 border-emerald-600 text-white shadow-2xs";
+        compBtn.innerHTML = "<span>✓</span><span>រៀនចប់ហើយ</span>";
+      } else {
+        compBtn.className = "px-3.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100";
+        compBtn.innerHTML = "<span>○</span><span>សម្គាល់ថារៀនចប់</span>";
+      }
+
+      document.getElementById("pageIndicator").textContent = `Book ${state.currentBook} · Unit ${unit.id} / ${list.length}`;
+      document.getElementById("prevUnitBtn").disabled = state.currentUnitIndex <= 0;
+      document.getElementById("nextUnitBtn").disabled = state.currentUnitIndex >= list.length - 1;
+
+      updateTopControlsUI();
+      updateStageTabsUI();
+      renderSidebar();
+      renderTabContent();
+    }
+
+    function speakCurrentStory(accent) {
+      const unit = getCurrentUnit();
+      if (!unit || !unit.reading) return;
+      const text = (unit.reading.paragraphs || []).map(p => p.en).join(" ");
+      speakText(text, accent);
+    }
+
+    function highlightVocabInParagraph(text, vocabList) {
+      let safe = escapeHtml(text);
+      const words = (vocabList || []).map(v => v.word).filter(Boolean);
+      words.sort((a, b) => b.length - a.length);
+      words.forEach(w => {
+        const escapedWord = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(`\\b(${escapedWord}(?:s|es|ed|ing)?)\\b`, "gi");
+        safe = safe.replace(regex, (m) => {
+          const ipa = getIpaForWord(w);
+          const titleTip = ipa ? `${w} · US ${ipa.us} · UK ${ipa.uk}` : w;
+          return `<span class="story-vocab-hit" title="${escapeHtml(titleTip)}" onclick="speakVocabPopup('${escapeJs(w)}')">${m}</span>`;
+        });
+      });
+      return safe;
+    }
+
+    window.speakVocabPopup = function(word) {
+      const ipa = getIpaForWord(word);
+      speakText(word, state.defaultAccent);
+      if (ipa) {
+        showToast(`${word} · US ${ipa.us} · UK ${ipa.uk}`, "🗣️");
+      }
+    };
+
+    function buildQuizCardHTML(bookId, unitId, sectionKey, titleEn, titleKh, questions, accentColor = "blue") {
+      const colorMap = {
+        blue: { ring: "hover:border-blue-400", head: "text-blue-700", box: "bg-sky-50/50 border-sky-200/80" },
+        emerald: { ring: "hover:border-emerald-400", head: "text-emerald-700", box: "bg-emerald-50/50 border-emerald-200/80" },
+        violet: { ring: "hover:border-violet-400", head: "text-violet-700", box: "bg-violet-50/50 border-violet-200/80" }
+      };
+      const palette = colorMap[accentColor] || colorMap.blue;
+
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="font-en text-base sm:text-lg font-extrabold ${palette.head}">${escapeHtml(titleEn)}</h3>
+            ${state.showKhmer ? `<p class="text-xs font-semibold text-slate-500 mt-0.5">${escapeHtml(titleKh)}</p>` : ""}
+          </div>
+          <div class="space-y-4">
+            ${(questions || []).map((item, qIdx) => {
+              const stateKey = `${bookId}-${unitId}-${sectionKey}-${qIdx}`;
+              const selectedAns = state.quizAnswers[stateKey];
+              const isAnswered = selectedAns !== undefined;
+              return `
+                <div class="p-4 rounded-xl border ${palette.box} space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="font-en font-bold text-sm text-slate-900">${escapeHtml(item.q)}</p>
+                    <button onclick="speakText('${escapeJs(item.q)}')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:text-blue-700 cursor-pointer shrink-0">🔊</button>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${(item.options || []).map((opt, optIdx) => {
+                      let btnClass = `bg-white border-slate-200 text-slate-800 ${palette.ring}`;
+                      let mark = "";
+                      if (isAnswered) {
+                        if (optIdx === item.ans) {
+                          btnClass = "bg-emerald-600 border-emerald-600 text-white font-bold";
+                          mark = "✓";
+                        } else if (optIdx === selectedAns) {
+                          btnClass = "bg-rose-600 border-rose-600 text-white font-bold";
+                          mark = "✕";
+                        } else {
+                          btnClass = "bg-white/70 border-slate-200 text-slate-400 opacity-70";
+                        }
+                      }
+                      return `
+                        <button onclick="selectQuizOption('${stateKey}', ${optIdx}, ${item.ans})" class="p-2.5 rounded-xl border text-left text-xs sm:text-sm font-en flex items-center justify-between gap-2 transition cursor-pointer ${btnClass}">
+                          <span><strong class="mr-1.5">${String.fromCharCode(65 + optIdx)}.</strong>${escapeHtml(opt)}</span>
+                          ${mark ? `<span>${mark}</span>` : ""}
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    window.selectQuizOption = function(key, optIdx, correctIdx) {
+      state.quizAnswers[key] = optIdx;
+      saveState();
+      if (optIdx === correctIdx) {
+        showToast("ត្រឹមត្រូវ! ពូកែណាស់ 🎉", "✅");
+      } else {
+        showToast("មិនទាន់ត្រូវទេ សូមពិនិត្យចម្លើយពណ៌បៃតង!", "💡");
+      }
+      renderTabContent();
+    };
+
+    window.saveWritingNote = function(key, val) {
+      state.writingNotes[key] = val;
+      saveState();
+      showToast("បានរក្សាទុកសំណេររបស់អ្នក!", "✍️");
+    };
+
+    window.playDialogue = function(accent) {
+      const unit = getCurrentUnit();
+      if (!unit || !unit.listening) return;
+      const script = (unit.listening.transcript || []).map(l => l.text).join(" ... ");
+      speakText(script, accent);
+    };
+
+    function renderTabContent() {
+      const unit = getCurrentUnit();
+      const container = document.getElementById("tabContent");
+      if (!unit || !container) return;
+      const media = getUnitMedia(state.currentBook, unit.id);
+      const cardTint = THEME_CARD_COLORS[media.theme] || THEME_CARD_COLORS.indigo;
+      let html = "";
+
+      if (state.currentTab === "prereading") {
+        // Pre-Reading Questions + Thematic Vignette Card
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <div class="text-xs font-extrabold text-amber-700 font-en uppercase tracking-wide">Warm-Up · Pre-Reading Discussion</div>
+                <h3 class="font-en text-lg font-extrabold text-slate-900 mt-0.5">Pre-Reading Questions</h3>
+                ${state.showKhmer ? `<p class="text-xs text-slate-500 font-semibold">សំណួរត្រៀមគិត និងស្តាប់មុនពេលអានអត្ថបទ</p>` : ""}
+              </div>
+              <div class="w-full md:w-60 shrink-0">
+                ${buildThemedSvgIllustration(unit, media)}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3">
+              ${(unit.preReading || []).map((pr, idx) => `
+                <div class="p-3.5 rounded-xl bg-gradient-to-r ${cardTint} border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <p class="font-en font-bold text-sm text-slate-900">${idx + 1}. ${escapeHtml(pr.q)}</p>
+                    ${state.showKhmer ? `<p class="text-xs font-semibold text-slate-600 mt-1">${escapeHtml(pr.kh)}</p>` : ""}
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="speakText('${escapeJs(pr.q)}', 'en-US')" class="px-2.5 py-1.5 rounded-lg bg-white border border-blue-200 hover:bg-blue-50 text-blue-700 text-xs font-bold cursor-pointer">🇺🇸 US</button>
+                    <button onclick="speakText('${escapeJs(pr.q)}', 'en-GB')" class="px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-xs font-bold cursor-pointer">🇬🇧 UK</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        // Vocabulary Cards with Verified US + UK IPA + Dual Accent Buttons
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <div class="text-xs font-extrabold text-blue-700 font-en uppercase tracking-wide">Vocabulary Builder · IPA Phonetics</div>
+                <h3 class="font-en text-lg font-extrabold text-slate-900">Key Vocabulary with US & UK IPA</h3>
+                ${state.showKhmer ? `<p class="text-xs text-slate-500 font-semibold">រៀនពាក្យគន្លឹះទាំង ៦ ជាមួយសទ្ទសញ្ញា IPA និងសំឡេងអាមេរិក (US) ឬអង់គ្លេស (UK)</p>` : ""}
+              </div>
+              <button onclick="speakText('${escapeJs((unit.vocab || []).map(v => v.word).join(". "))}')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-2xs shrink-0">
+                🔊 អានពាក្យទាំង ៦
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${(unit.vocab || []).map(v => {
+                const ipa = getIpaForWord(v.word) || { us: "/.../", uk: "/.../" };
+                const sameIpa = ipa.us === ipa.uk;
+                return `
+                  <div class="p-4 rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-slate-50/40 to-sky-50/40 hover:border-blue-300 transition flex flex-col justify-between gap-3">
+                    <div class="space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <div>
+                          <div class="flex items-baseline gap-2 flex-wrap">
+                            <span class="font-en text-xl font-extrabold text-blue-800">${escapeHtml(v.word)}</span>
+                            <span class="text-xs font-en italic font-semibold text-slate-500">${escapeHtml(v.pos)}</span>
+                          </div>
+                          <!-- IPA Pronunciation Row -->
+                          <div class="mt-1.5 flex items-center gap-2 flex-wrap text-xs">
+                            <span class="font-ipa font-semibold text-indigo-700 bg-indigo-50/90 border border-indigo-200/80 px-2 py-0.5 rounded-md">
+                              🇺🇸 ${escapeHtml(ipa.us)}
+                            </span>
+                            ${!sameIpa ? `
+                              <span class="font-ipa font-semibold text-emerald-700 bg-emerald-50/90 border border-emerald-200/80 px-2 py-0.5 rounded-md">
+                                🇬🇧 ${escapeHtml(ipa.uk)}
+                              </span>
+                            ` : `
+                              <span class="font-ipa font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
+                                🇬🇧 ${escapeHtml(ipa.uk)}
+                              </span>
+                            `}
+                          </div>
+                        </div>
+
+                        <div class="flex items-center gap-1 shrink-0">
+                          <button onclick="speakText('${escapeJs(v.word)}', 'en-US')" class="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-2xs" title="ស្តាប់សំឡេង US">
+                            🇺🇸
+                          </button>
+                          <button onclick="speakText('${escapeJs(v.word)}', 'en-GB')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-2xs" title="ស្តាប់សំឡេង UK">
+                            🇬🇧
+                          </button>
+                        </div>
+                      </div>
+
+                      ${state.showKhmer ? `<div class="text-sm font-extrabold text-emerald-700 pt-0.5">${escapeHtml(v.kh)}</div>` : ""}
+                      <div class="text-xs font-en text-slate-600">${escapeHtml(v.def)}</div>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2">
+                      <span class="text-xs font-en font-medium text-slate-700 italic">"${escapeHtml(v.ex)}"</span>
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="speakText('${escapeJs(v.ex)}', 'en-US')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-blue-400 text-[11px] font-bold text-blue-700 cursor-pointer">🇺🇸</button>
+                        <button onclick="speakText('${escapeJs(v.ex)}', 'en-GB')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 text-[11px] font-bold text-emerald-700 cursor-pointer">🇬🇧</button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+      else if (state.currentTab === "reading") {
+        const fullText = (unit.reading?.paragraphs || []).map(p => p.en).join(" ");
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+            <!-- Story Illustration Showcase -->
+            <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 bg-gradient-to-br ${cardTint}">
+              <div class="md:col-span-5 p-3 sm:p-4">
+                <div class="rounded-2xl overflow-hidden border border-white/80 shadow-md h-48 sm:h-56 bg-white">
+                  <img src="${media.img}" alt="${escapeHtml(unit.title)}" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="md:col-span-7 p-4 sm:p-6 flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="text-xs font-extrabold text-indigo-700 font-en uppercase tracking-wide">Illustrated Reading Story</div>
+                  <h3 class="font-en text-xl sm:text-2xl font-extrabold text-slate-900">${unit.icon} ${escapeHtml(unit.title)}</h3>
+                  ${state.showKhmer ? `<p class="text-sm font-bold text-emerald-800">${escapeHtml(unit.khTitle || "")}</p>` : ""}
+                  <p class="text-xs text-slate-600 pt-1">
+                    💡 គន្លឹះ៖ ចុចលើពាក្យដែលមានគូសបន្ទាត់ពណ៌មាសក្នុងអត្ថបទ ដើម្បីស្តាប់សំឡេង និងមើល IPA ភ្លាមៗ!
+                  </p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap pt-2">
+                  <button onclick="speakText('${escapeJs(fullText)}', 'en-US')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-xs">
+                    🇺🇸 អានអត្ថបទពេញ (US)
+                  </button>
+                  <button onclick="speakText('${escapeJs(fullText)}', 'en-GB')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-xs">
+                    🇬🇧 អានអត្ថបទពេញ (UK)
+                  </button>
+                  <button onclick="stopSpeech()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold cursor-pointer">
+                    ⏹️ បញ្ឈប់
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Story Paragraphs -->
+            <div class="p-4 sm:p-6 space-y-4">
+              ${(unit.reading?.paragraphs || []).map((p, idx) => `
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3">
+                  <div class="flex items-start justify-between gap-3">
+                    <p class="font-en text-base sm:text-lg leading-relaxed text-slate-900 font-medium">
+                      ${highlightVocabInParagraph(p.en, unit.vocab)}
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center gap-1 shrink-0">
+                      <button onclick="speakText('${escapeJs(p.en)}', 'en-US')" class="px-2.5 py-1.5 rounded-lg bg-white border border-blue-200 hover:bg-blue-50 text-blue-700 text-xs font-bold cursor-pointer shadow-2xs" title="ស្តាប់កថាខណ្ឌ US">🇺🇸</button>
+                      <button onclick="speakText('${escapeJs(p.en)}', 'en-GB')" class="px-2.5 py-1.5 rounded-lg bg-white border border-emerald-200 hover:bg-emerald-50 text-emerald-700 text-xs font-bold cursor-pointer shadow-2xs" title="ស្តាប់កថាខណ្ឌ UK">🇬🇧</button>
+                    </div>
+                  </div>
+                  ${state.showKhmer ? `
+                    <div class="pt-3 border-t border-slate-200/80 text-sm sm:text-base text-slate-700 leading-relaxed">
+                      ${escapeHtml(p.kh)}
+                    </div>
+                  ` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        // Phrases Section with US/UK Audio + IPA
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <div class="text-xs font-extrabold text-violet-700 font-en uppercase tracking-wide">Expressions & Idioms</div>
+              <h3 class="font-en text-lg font-extrabold text-slate-900">Words and Phrases</h3>
+              ${state.showKhmer ? `<p class="text-xs text-slate-500 font-semibold">ឃ្លា និងកន្សោមពាក្យប្រើប្រាស់ញឹកញាប់ក្នុងអត្ថបទ</p>` : ""}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              ${(unit.phrases || []).map(ph => {
+                const phIpa = getIpaForWord(ph.phrase);
+                return `
+                  <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-50/70 to-violet-50/60 border border-indigo-200/80 flex flex-col justify-between gap-2.5">
+                    <div class="space-y-1.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <span class="font-en font-extrabold text-sm sm:text-base text-indigo-800">${escapeHtml(ph.phrase)}</span>
+                        <div class="flex items-center gap-1 shrink-0">
+                          <button onclick="speakText('${escapeJs(ph.phrase)}', 'en-US')" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-[11px] font-bold text-blue-700 cursor-pointer">🇺🇸</button>
+                          <button onclick="speakText('${escapeJs(ph.phrase)}', 'en-GB')" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-[11px] font-bold text-emerald-700 cursor-pointer">🇬🇧</button>
+                        </div>
+                      </div>
+                      ${phIpa ? `<div class="font-ipa text-[11px] text-indigo-700">${escapeHtml(phIpa.us)}</div>` : ""}
+                      ${state.showKhmer ? `<div class="text-xs font-bold text-slate-800">${escapeHtml(ph.kh)}</div>` : ""}
+                    </div>
+                    <div class="pt-2 border-t border-indigo-200/60 flex items-center justify-between gap-2">
+                      <span class="text-xs font-en italic text-slate-600">"${escapeHtml(ph.ex)}"</span>
+                      <button onclick="speakText('${escapeJs(ph.ex)}')" class="text-xs font-bold text-indigo-700 hover:text-indigo-900 cursor-pointer shrink-0">🔊</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+      else if (state.currentTab === "exercises") {
+        html += buildQuizCardHTML(state.currentBook, unit.id, "wp", "Word Practice", "លំហាត់ជ្រើសរើសពាក្យបំពេញចន្លោះឱ្យបានត្រឹមត្រូវ", unit.wordPractice, "emerald");
+        html += buildQuizCardHTML(state.currentBook, unit.id, "rc", "Reading Comprehension", "សំណួរវាស់ស្ទង់ការយល់ដឹងអំពីខ្លឹមសារអត្ថបទ", unit.comprehension, "blue");
+      }
+      else if (state.currentTab === "listening") {
+        const lis = unit.listening || { title: "", transcript: [], questions: [] };
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              <div>
+                <div class="text-xs font-extrabold text-violet-700 font-en uppercase tracking-wide">Listening Practice</div>
+                <h3 class="font-en text-lg font-extrabold text-slate-900">${escapeHtml(lis.title)}</h3>
+                ${state.showKhmer ? `<p class="text-xs text-slate-500 font-semibold">ស្តាប់ការសន្ទនាជាសំឡេង US ឬ UK រួចឆ្លើយសំណួរខាងក្រោម</p>` : ""}
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="playDialogue('en-US')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-xs">🇺🇸 ស្តាប់សន្ទនា (US)</button>
+                <button onclick="playDialogue('en-GB')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-xs">🇬🇧 ស្តាប់សន្ទនា (UK)</button>
+              </div>
+            </div>
+
+            <details class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+              <summary class="text-xs sm:text-sm font-bold text-slate-700 cursor-pointer select-none">
+                📄 បង្ហាញ / លាក់ អត្ថបទសន្ទនា (Transcript)
+              </summary>
+              <div class="mt-3 pt-3 border-t border-slate-200 space-y-2">
+                ${(lis.transcript || []).map(line => `
+                  <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-white border border-slate-100">
+                    <div class="flex items-start gap-2.5 text-xs sm:text-sm font-en">
+                      <span class="px-2 py-0.5 rounded-md font-extrabold ${line.speaker === "G" ? "bg-rose-100 text-rose-700" : "bg-blue-100 text-blue-700"}">${escapeHtml(line.speaker)}</span>
+                      <span class="text-slate-800 font-medium">${escapeHtml(line.text)}</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button onclick="speakText('${escapeJs(line.text)}', 'en-US')" class="px-2 py-1 rounded-md bg-slate-50 border border-slate-200 text-[11px] cursor-pointer">🇺🇸</button>
+                      <button onclick="speakText('${escapeJs(line.text)}', 'en-GB')" class="px-2 py-1 rounded-md bg-slate-50 border border-slate-200 text-[11px] cursor-pointer">🇬🇧</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </details>
+
+            ${buildQuizCardHTML(state.currentBook, unit.id, "lis", "Listening Comprehension", "ជ្រើសរើសចម្លើយឱ្យត្រូវតាមការស្តាប់", lis.questions, "violet")}
+          </div>
+
+          <!-- Speaking Practice -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <div class="text-xs font-extrabold text-teal-700 font-en uppercase tracking-wide">Speaking Roleplay</div>
+              <h3 class="font-en text-lg font-extrabold text-slate-900">Speaking Practice</h3>
+              ${state.showKhmer ? `<p class="text-xs text-slate-500 font-semibold">ហាត់និយាយតាមគំរូសន្ទនាជាមួយសំឡេង US និង UK</p>` : ""}
+            </div>
+            <div class="space-y-2.5">
+              ${(unit.speaking || []).map(line => `
+                <div class="p-3.5 rounded-xl bg-gradient-to-r from-teal-50/70 to-emerald-50/50 border border-teal-200/80 flex items-center justify-between gap-3">
+                  <div class="flex items-start gap-3 font-en">
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${line.speaker === "A" ? "bg-teal-600 text-white" : "bg-slate-800 text-white"}">${escapeHtml(line.speaker)}</span>
+                    <p class="text-sm sm:text-base font-semibold text-slate-900">${escapeHtml(line.text)}</p>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="speakText('${escapeJs(line.text)}', 'en-US')" class="px-2.5 py-1.5 rounded-lg bg-white border border-teal-200 text-xs font-bold text-blue-700 cursor-pointer">🇺🇸 US</button>
+                    <button onclick="speakText('${escapeJs(line.text)}', 'en-GB')" class="px-2.5 py-1.5 rounded-lg bg-white border border-teal-200 text-xs font-bold text-emerald-700 cursor-pointer">🇬🇧 UK</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+      else if (state.currentTab === "review") {
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <div class="text-xs font-extrabold text-rose-700 font-en uppercase tracking-wide">Guided Writing</div>
+              <h3 class="font-en text-lg font-extrabold text-slate-900">Writing Practice</h3>
+              ${state.showKhmer ? `<p class="text-xs text-slate-500 font-semibold">សរសេរចម្លើយផ្ទាល់ខ្លួនរបស់អ្នកជាភាសាអង់គ្លេស (ប្រព័ន្ធរក្សាទុកស្វ័យប្រវត្តិ)</p>` : ""}
+            </div>
+            <div class="space-y-4">
+              ${(unit.writing || []).map((wq, wIdx) => {
+                const wKey = `${state.currentBook}-${unit.id}-w-${wIdx}`;
+                const savedVal = state.writingNotes[wKey] || "";
+                return `
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <label class="text-sm font-bold text-slate-800 font-en">${escapeHtml(wq)}</label>
+                      <button onclick="speakText('${escapeJs(wq)}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">🔊</button>
+                    </div>
+                    <input type="text" value="${escapeHtml(savedVal)}" onchange="saveWritingNote('${wKey}', this.value)" placeholder="សរសេរចម្លើយរបស់អ្នកនៅទីនេះ..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:outline-none text-sm font-en font-medium text-slate-900 bg-slate-50/40" />
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+        html += buildQuizCardHTML(state.currentBook, unit.id, "vr", "Vocabulary Review", "លំហាត់រំលឹកពាក្យគន្លឹះឡើងវិញ", unit.vocabReview, "violet");
+      }
+
+      container.innerHTML = html;
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById("unitSidebar");
+      const ov = document.getElementById("sidebarOverlay");
+      if (!sb || !ov) return;
+      if (open) {
+        sb.classList.remove("-translate-x-full");
+        ov.classList.remove("hidden");
+      } else {
+        sb.classList.add("-translate-x-full");
+        ov.classList.add("hidden");
+      }
+    }
+
+    function goBackToSelfDev() {
+      stopSpeech();
+      if (window.parent && window.parent !== window && typeof window.parent.switchTab === "function") {
+        window.parent.switchTab("classroom");
+      } else {
+        window.location.href = "/english-self-dev.html";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderUnit();
+    });
+  </script>
+</body>
+</html>

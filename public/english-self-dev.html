@@ -201,12 +201,30 @@
         </div>
       </div>
 
+      <!-- Featured Reading Starter Series Launch Strip -->
+      <div class="rounded-2xl bg-gradient-to-r from-sky-600 via-indigo-600 to-violet-600 p-3.5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">📚</div>
+          <div>
+            <div class="font-en font-extrabold text-xs sm:text-sm tracking-tight">
+              Reading Starter Series (Book 1 · Book 2 · Book 3 — 60 Units)
+            </div>
+            <div class="text-[11px] text-white/90 font-medium">
+              អភិវឌ្ឍការអានភាសាអង់គ្លេសតាមសៀវភៅ ១–៣ · មានសទ្ទសញ្ញា IPA · សំឡេង 🇺🇸 US & 🇬🇧 UK · រូបភាពអត្ថបទស្រស់ស្អាត
+            </div>
+          </div>
+        </div>
+        <button onclick="switchTab('readingstarter')" class="px-4 py-2 rounded-xl bg-white text-indigo-700 hover:bg-sky-50 font-extrabold text-xs cursor-pointer shadow-xs shrink-0 transition">
+          📖 បើកមេរៀន Reading Starter 1–3 →
+        </button>
+      </div>
+
       <!-- Instant Search / Breakdown Results -->
       <div id="globalSearchResultsBox" class="hidden bg-white rounded-xl border border-blue-300 p-3.5 space-y-3 shadow-xs"></div>
     </section>
 
-    <!-- 7 Modern Course Navigation Tabs (Fits 100% in View, Zero Horizontal Scroll) -->
-    <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 no-print" aria-label="មេរៀនទាំង ៧">
+    <!-- 8 Modern Course Navigation Tabs (Fits 100% in View, Zero Horizontal Scroll) -->
+    <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 no-print" aria-label="មេរៀនទាំង ៨">
       <button onclick="switchTab('phonics')" id="tab-phonics" class="module-tab p-2.5 rounded-2xl border text-left transition cursor-pointer">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold">១. ក្បួនអាន</span>
@@ -255,12 +273,20 @@
         <div class="text-[11px] opacity-80 truncate mt-0.5">១៥ល្បះ & ណែនាំខ្លួន</div>
       </button>
 
-      <button onclick="switchTab('quiz')" id="tab-quiz" class="module-tab p-2.5 rounded-2xl border text-left transition cursor-pointer col-span-2 sm:col-span-2 lg:col-span-1">
+      <button onclick="switchTab('quiz')" id="tab-quiz" class="module-tab p-2.5 rounded-2xl border text-left transition cursor-pointer">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold">៧. អំណាន & តេស្ត</span>
           <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-indigo-100/80 text-indigo-800 font-bold">20 សំណួរ</span>
         </div>
         <div class="text-[11px] opacity-80 truncate mt-0.5">៦អត្ថបទ, ៦លិខិត & តេស្ត</div>
+      </button>
+
+      <button onclick="switchTab('readingstarter')" id="tab-readingstarter" class="module-tab p-2.5 rounded-2xl border text-left transition cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold">៨. Reading 1–3</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-sky-100/80 text-sky-800 font-bold">60 Units</span>
+        </div>
+        <div class="text-[11px] opacity-80 truncate mt-0.5">IPA · US/UK · រូបភាព</div>
       </button>
     </nav>
 
@@ -588,15 +614,27 @@
       document.querySelectorAll(".module-tab").forEach(btn => {
         btn.className = "module-tab p-2.5 rounded-2xl border text-left transition cursor-pointer bg-white hover:bg-slate-50 border-slate-200 text-slate-800 shadow-2xs";
       });
-      const quizBtn = document.getElementById("tab-quiz");
-      if (quizBtn && tabId !== "quiz") {
-        quizBtn.classList.add("col-span-2", "sm:col-span-2", "lg:col-span-1");
-      }
       const activeBtn = document.getElementById(`tab-${tabId}`);
       if (activeBtn) {
-        activeBtn.className = "module-tab p-2.5 rounded-2xl border text-left transition cursor-pointer bg-gradient-to-br from-blue-600 to-indigo-600 border-blue-600 text-white shadow-md shadow-blue-500/15" + (tabId === "quiz" ? " col-span-2 sm:col-span-2 lg:col-span-1" : "");
+        activeBtn.className = "module-tab p-2.5 rounded-2xl border text-left transition cursor-pointer bg-gradient-to-br from-blue-600 to-indigo-600 border-blue-600 text-white shadow-md shadow-blue-500/15";
       }
       renderActiveModule();
+    }
+
+    function renderReadingStarterModule(container) {
+      container.innerHTML = `
+        <div class="pro-card overflow-hidden border border-indigo-200 shadow-md">
+          <div class="bg-gradient-to-r from-sky-50 via-indigo-50 to-violet-50 px-4 py-2.5 border-b border-indigo-100 flex items-center justify-between gap-2 flex-wrap">
+            <div class="text-xs font-extrabold text-indigo-800">
+              📚 Reading Starter Series (Book 1, 2 & 3 · 60 Units · មាន IPA · សំឡេង US/UK · រូបភាពអត្ថបទ)
+            </div>
+            <button onclick="switchTab('classroom')" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
+              ← ត្រឡប់ទៅមេរៀនទាំង ៧
+            </button>
+          </div>
+          <iframe src="/reading-starter.html?embed=1" title="Reading Starter Series 1-3" class="w-full border-0 block" style="height: calc(100vh - 150px); min-height: 760px;"></iframe>
+        </div>
+      `;
     }
 
     function renderActiveModule() {
@@ -610,6 +648,7 @@
         case "grammar": renderGrammarModule(container); break;
         case "speaking": renderSpeakingModule(container); break;
         case "quiz": renderQuizModule(container); break;
+        case "readingstarter": renderReadingStarterModule(container); break;
         default: renderClassroomModule(container);
       }
     }
