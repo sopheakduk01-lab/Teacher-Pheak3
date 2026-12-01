@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import crypto from "crypto";
 import { createServer as createViteServer } from "vite";
+import { GoogleGenAI, Type } from "@google/genai";
 
 async function startServer() {
   const app = express();
@@ -623,6 +624,152 @@ async function startServer() {
   // API health check
   app.get("/api/health", (req, res) => {
     res.json({ status: "ok", timestamp: Date.now() });
+  });
+
+  // AI Attendance Register Extractor (PDF / Scanned Image -> Structured Monthly Attendance JSON)
+  app.post("/api/attendance/import-document", async (req, res) => {
+    try {
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          success: false,
+          code: "MISSING_API_KEY",
+          error:
+            "មិនទាន់បានកំណត់ GEMINI_API_KEY នៅក្នុង Settings > Secrets សម្រាប់ស្កេន PDF/រូបភាពដោយ AI ទេ។ សូមប្រើឯកសារ Excel (.xlsx) / CSV ឬបិទភ្ជាប់អត្ថបទជំនួសវិញ!",
+        });
+      }
+
+      const { fileBase64, mimeType, fileName } = req.body || {};
+      const allowedMimes = new Set([
+        "application/pdf",
+        "image/png",
+        "image/jpeg",
+        "image/jpg",
+        "image/webp",
+      ]);
+
+      if (!fileBase64 || typeof fileBase64 !== "string") {
+        return res.status(400).json({
+          success: false,
+          error: "សូមជ្រើសរើសឯកសារ PDF ឬ រូបភាពបញ្ជីវត្តមានជាមុនសិន!",
+        });
+      }
+
+      const normalizedMime = mimeType === "image/jpg" ? "image/jpeg" : String(mimeType || "");
+      if (!allowedMimes.has(normalizedMime)) {
+        return res.status(400).json({
+          success: false,
+          error: "ប្រភេទឯកសារមិនត្រូវបានគាំទ្រទេ! សូមប្រើ PDF, PNG, JPG ឬ WEBP។",
+        });
+      }
+
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: {
+          headers: {
+            "User-Agent": "aistudio-build",
+          },
+        },
+      });
+
+      const promptText = `You are extracting a Cambodian Ministry of Education, Youth and Sport (MoEYS) monthly student attendance register ("បញ្ជីវត្តមានសិស្ស") from the attached document (${fileName || "attendance.pdf"}).
+
+Carefully inspect ALL pages and EVERY row in the table:
+1. Extract header metadata if present:
+   - schoolName (e.g. សាលាបឋមសិក្សា...)
+   - districtOffice (ការិយាល័យអប់រំ...)
+   - provinceDept (មន្ទីរអប់រំ...)
+   - grade (e.g. 6-ក)
+   - month (integer 1..12 from Khmer month name e.g. មករា=1, កុម្ភៈ=2, មីនា=3, មេសា=4, ឧសភា=5, មិថុនា=6, កក្កដា=7, សីហា=8, កញ្ញា=9, តុលា=10, វិច្ឆិកា=11, ធ្នូ=12)
+   - year (4-digit Gregorian year e.g. 2026)
+   - daysInMonth (highest numbered day column visible, e.g. 28, 29, 30, or 31)
+   - teacherName, directorName
+2. For EVERY student row (from row 1 to the last student across all pages):
+   - rollNo (integer)
+   - studentCode (អត្តលេខ if present, otherwise "")
+   - name (គោត្តនាម និងនាម in exact Khmer Unicode)
+   - gender ("ប្រុស" or "ស្រី")
+   - absentDays: array of day column integers (1..31) where that student's cell contains "អ" or "A" (usually red/pink shaded cell = unexcused absence អវត្តមាន)
+   - permissionDays: array of day column integers (1..31) where that student's cell contains "ច" or "P" (usually yellow/amber shaded cell = excused permission សុំច្បាប់)
+   - totalAbsent: integer from the "អ" summary column (or absentDays.length)
+   - totalPermission: integer from the "ច" summary column (or permissionDays.length)
+   - note: text from សេចក្ដីផ្សេងៗ if present, else ""
+
+Double-check that the day numbers in absentDays and permissionDays align strictly with the numbered day columns (1..31) at the top of the table and match the student's summary counts ("អ" and "ច").`;
+
+      const response = await ai.models.generateContent({
+        model: "gemini-4-hydrogen",
+        contents: {
+          parts: [
+            {
+              inlineData: {
+                mimeType: normalizedMime,
+                data: fileBase64,
+              },
+            },
+            { text: promptText },
+          ],
+        },
+        config: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              schoolName: { type: Type.STRING },
+              districtOffice: { type: Type.STRING },
+              provinceDept: { type: Type.STRING },
+              grade: { type: Type.STRING },
+              month: { type: Type.INTEGER },
+              year: { type: Type.INTEGER },
+              daysInMonth: { type: Type.INTEGER },
+              teacherName: { type: Type.STRING },
+              directorName: { type: Type.STRING },
+              students: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    rollNo: { type: Type.INTEGER },
+                    studentCode: { type: Type.STRING },
+                    name: { type: Type.STRING },
+                    gender: { type: Type.STRING },
+                    absentDays: {
+                      type: Type.ARRAY,
+                      items: { type: Type.INTEGER },
+                    },
+                    permissionDays: {
+                      type: Type.ARRAY,
+                      items: { type: Type.INTEGER },
+                    },
+                    totalAbsent: { type: Type.INTEGER },
+                    totalPermission: { type: Type.INTEGER },
+                    note: { type: Type.STRING },
+                  },
+                },
+              },
+            },
+          },
+        },
+      });
+
+      const rawText = (response.text ?? "{}").trim();
+      const parsed = JSON.parse(rawText);
+      return res.json({ success: true, data: parsed });
+    } catch (err: any) {
+      console.error("Attendance document import error:", err);
+      const status = err?.status || 500;
+      const msg =
+        status === 403 || status === 400
+          ? "GEMINI_API_KEY មិនត្រឹមត្រូវ ឬគ្មានសិទ្ធិប្រើប្រាស់។ សូមពិនិត្យ Settings > Secrets!"
+          : status === 429
+            ? "ប្រព័ន្ធ AI កំពុងមមាញឹក (Rate Limit)។ សូមព្យាយាមម្តងទៀតបន្តិចទៀត ឬនាំចូលតាម Excel (.xlsx)!"
+            : "មិនអាចវិភាគឯកសារ PDF/រូបភាពនេះបានទេ។ សូមពិនិត្យភាពច្បាស់នៃឯកសារ ឬនាំចូលតាម Excel (.xlsx)!";
+      return res.status(status >= 400 && status < 600 ? status : 500).json({
+        success: false,
+        error: msg,
+        detail: err?.message || String(err),
+      });
+    }
   });
 
   // Khmer Text-to-Speech proxy endpoint
