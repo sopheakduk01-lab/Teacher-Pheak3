@@ -646,6 +646,8 @@ async function startServer() {
         "image/jpeg",
         "image/jpg",
         "image/webp",
+        "image/heic",
+        "image/heif",
       ]);
 
       if (!fileBase64 || typeof fileBase64 !== "string") {

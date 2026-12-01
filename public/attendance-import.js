@@ -290,17 +290,31 @@
     const isZip = u8.length >= 2 && u8[0] === 0x50 && u8[1] === 0x4b;
     const isOle = u8.length >= 4 && u8[0] === 0xd0 && u8[1] === 0xcf && u8[2] === 0x11 && u8[3] === 0xe0;
 
-    if (!isZip && !isOle && /\.(csv|tsv|txt)$/i.test(file.name)) {
+    if (!isZip && !isOle && (/\.(csv|tsv|txt)$/i.test(file.name) || (file.type && file.type.startsWith("text/")))) {
       const txt = new TextDecoder("utf-8").decode(u8);
       return parseMatrixRows(parseCsvOrTextLines(txt), fallbackMonth, fallbackYear);
     }
 
     const xlsx = window.__MoEYSXLSX;
     if (!xlsx || !xlsx.read || !xlsx.utils) {
+      if (!isZip && !isOle) {
+        const txt = new TextDecoder("utf-8").decode(u8);
+        return parseMatrixRows(parseCsvOrTextLines(txt), fallbackMonth, fallbackYear);
+      }
       throw new Error("មិនទាន់មាន SheetJS Reader នៅក្នុងប្រព័ន្ធទេ។ សូមផ្ទុកទំព័រឡើងវិញ (Refresh)!");
     }
 
-    const wb = xlsx.read(u8, { type: "array", cellDates: false });
+    let wb;
+    try {
+      wb = xlsx.read(u8, { type: "array", cellDates: false });
+    } catch (readErr) {
+      if (!isZip && !isOle) {
+        const txt = new TextDecoder("utf-8").decode(u8);
+        const csvRes = parseMatrixRows(parseCsvOrTextLines(txt), fallbackMonth, fallbackYear);
+        if (csvRes && !csvRes.error) return csvRes;
+      }
+      throw readErr;
+    }
     if (!wb || !wb.SheetNames || wb.SheetNames.length === 0) {
       throw new Error("ឯកសារ Excel នេះទទេ ឬមិនអាចអាន Sheet បានទេ!");
     }
@@ -664,45 +678,108 @@
       render();
     }
 
+    async function compressImageForMobile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("មិនអាចអានរូបភាពបានទេ"));
+        reader.onload = () => {
+          const rawUrl = String(reader.result || "");
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const maxDim = 2048;
+              let w = img.naturalWidth || img.width;
+              let h = img.naturalHeight || img.height;
+              if (w > maxDim || h > maxDim) {
+                const ratio = Math.min(maxDim / w, maxDim / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const c2d = canvas.getContext("2d");
+              c2d.fillStyle = "#ffffff";
+              c2d.fillRect(0, 0, w, h);
+              c2d.drawImage(img, 0, 0, w, h);
+              const jpegUrl = canvas.toDataURL("image/jpeg", 0.86);
+              const idx = jpegUrl.indexOf(",");
+              resolve({ base64: jpegUrl.slice(idx + 1), mimeType: "image/jpeg" });
+            } catch {
+              const idx = rawUrl.indexOf(",");
+              const fnLow = (file.name || "").toLowerCase();
+              const fbMime = fnLow.endsWith(".heic") ? "image/heic" : fnLow.endsWith(".heif") ? "image/heif" : fnLow.endsWith(".png") ? "image/png" : fnLow.endsWith(".webp") ? "image/webp" : (file.type || "image/jpeg");
+              resolve({ base64: idx >= 0 ? rawUrl.slice(idx + 1) : rawUrl, mimeType: fbMime });
+            }
+          };
+          img.onerror = () => {
+            const idx = rawUrl.indexOf(",");
+            const fnLow = (file.name || "").toLowerCase();
+            const fbMime = fnLow.endsWith(".heic") ? "image/heic" : fnLow.endsWith(".heif") ? "image/heif" : fnLow.endsWith(".png") ? "image/png" : fnLow.endsWith(".webp") ? "image/webp" : (file.type || "image/jpeg");
+            resolve({ base64: idx >= 0 ? rawUrl.slice(idx + 1) : rawUrl, mimeType: fbMime });
+          };
+          img.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     async function handleFileSelected(file) {
       if (!file) return;
-      state.fileName = file.name;
+      state.fileName = file.name || "document";
       state.error = "";
       state.rows = [];
 
-      const lower = file.name.toLowerCase();
-      const isDocAi =
-        /\.(pdf|png|jpg|jpeg|webp)$/i.test(lower) ||
-        file.type === "application/pdf" ||
-        file.type.startsWith("image/");
+      const lower = (file.name || "").toLowerCase();
+      let head = new Uint8Array(0);
+      try {
+        head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+      } catch {}
 
-      if (isDocAi) {
+      const isPdfMagic = head.length >= 4 && head[0] === 0x25 && head[1] === 0x50 && head[2] === 0x44 && head[3] === 0x46; // %PDF
+      const isZipMagic = head.length >= 2 && head[0] === 0x50 && head[1] === 0x4b; // PK (.xlsx/.ods)
+      const isOleMagic = head.length >= 4 && head[0] === 0xd0 && head[1] === 0xcf && head[2] === 0x11 && head[3] === 0xe0; // .xls
+      const isJpgMagic = head.length >= 2 && head[0] === 0xff && head[1] === 0xd8;
+      const isPngMagic = head.length >= 4 && head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
+
+      const isPdf = isPdfMagic || lower.endsWith(".pdf") || file.type === "application/pdf";
+      const isImage =
+        !isPdf &&
+        !isZipMagic &&
+        !isOleMagic &&
+        (isJpgMagic ||
+          isPngMagic ||
+          /\.(png|jpg|jpeg|webp|heic|heif)$/i.test(lower) ||
+          (file.type && file.type.startsWith("image/")));
+
+      if (isPdf || isImage) {
         state.loading = true;
-        state.loadingText = `កំពុងស្កេន និងស្រង់តារាងបញ្ជីវត្តមានពី ${file.name} ដោយ AI...`;
+        state.loadingText = `កំពុងស្កេន និងស្រង់តារាងបញ្ជីវត្តមានពី ${state.fileName} ដោយ AI...`;
         render();
         try {
-          const dataUrl = await new Promise((resolve, reject) => {
-            const fr = new FileReader();
-            fr.onload = () => resolve(fr.result);
-            fr.onerror = () => reject(new Error("មិនអាចអានឯកសារបានទេ"));
-            fr.readAsDataURL(file);
-          });
-          const commaIdx = String(dataUrl).indexOf(",");
-          const base64 = commaIdx >= 0 ? String(dataUrl).slice(commaIdx + 1) : String(dataUrl);
-          const mimeType =
-            file.type ||
-            (lower.endsWith(".pdf")
-              ? "application/pdf"
-              : lower.endsWith(".png")
-                ? "image/png"
-                : lower.endsWith(".webp")
-                  ? "image/webp"
-                  : "image/jpeg");
+          let base64 = "";
+          let mimeType = "application/pdf";
+
+          if (isImage) {
+            const compressed = await compressImageForMobile(file);
+            base64 = compressed.base64;
+            mimeType = compressed.mimeType;
+          } else {
+            const dataUrl = await new Promise((resolve, reject) => {
+              const fr = new FileReader();
+              fr.onload = () => resolve(fr.result);
+              fr.onerror = () => reject(new Error("មិនអាចអានឯកសារ PDF បានទេ"));
+              fr.readAsDataURL(file);
+            });
+            const commaIdx = String(dataUrl).indexOf(",");
+            base64 = commaIdx >= 0 ? String(dataUrl).slice(commaIdx + 1) : String(dataUrl);
+            mimeType = "application/pdf";
+          }
 
           const resp = await fetch("/api/attendance/import-document", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ fileBase64: base64, mimeType, fileName: file.name })
+            body: JSON.stringify({ fileBase64: base64, mimeType, fileName: state.fileName })
           });
           const json = await resp.json();
           state.loading = false;
@@ -731,7 +808,7 @@
 
       // Excel / CSV / Spreadsheet
       state.loading = true;
-      state.loadingText = `កំពុងអានឯកសារតារាង ${file.name}...`;
+      state.loadingText = `កំពុងអានឯកសារតារាង ${state.fileName}...`;
       render();
       try {
         const parsed = await parseExcelOrCsvFile(file, state.month, state.year);
@@ -838,21 +915,21 @@
       const totalPerm = state.rows.reduce((s, r) => s + (r.permissionDays ? r.permissionDays.length : 0), 0);
 
       overlay.innerHTML = `
-        <div class="bg-white rounded-[28px] w-full max-w-4xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+        <div class="bg-white shadow-2xl border border-slate-200 overflow-hidden my-auto" style="width:100%;max-width:56rem;max-height:92dvh;border-radius:24px;display:flex;flex-direction:column;">
           <!-- Header -->
-          <div class="bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-900 text-white px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+          <div class="bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-900 text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3 shrink-0">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-10 h-10 rounded-2xl bg-amber-400 text-purple-950 flex items-center justify-center font-black text-lg shrink-0 shadow">📥</div>
               <div class="min-w-0">
-                <h3 class="font-black text-base sm:text-lg truncate">នាំចូលបញ្ជីវត្តមានសិស្ស (Import Attendance)</h3>
+                <h3 class="font-black text-sm sm:text-lg truncate">នាំចូលបញ្ជីវត្តមានសិស្ស (Import Attendance)</h3>
                 <p class="text-[11px] text-purple-200 truncate">គាំទ្រតាមគំរូផ្លូវការក្រសួងអប់រំ (Excel .xlsx / CSV / PDF / រូបភាពស្កេន)</p>
               </div>
             </div>
-            <button type="button" data-action="close" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer">✕</button>
+            <button type="button" data-action="close" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer shrink-0">✕</button>
           </div>
 
           <!-- Body -->
-          <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs text-slate-700 flex-1">
+          <div class="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs text-slate-700 flex-1" style="-webkit-overflow-scrolling:touch;">
             <!-- Template Quick Bar -->
             <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div class="space-y-0.5">
@@ -885,33 +962,40 @@
                 </select>
               </div>
               <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
-                <button type="button" data-tab="file" class="px-3 py-1.5 rounded-lg font-bold text-[11px] cursor-pointer ${state.tab === "file" ? "bg-purple-900 text-white shadow-xs" : "text-slate-600 hover:bg-slate-100"}">📁 ផ្ទុកឯកសារ (Excel/PDF)</button>
-                <button type="button" data-tab="paste" class="px-3 py-1.5 rounded-lg font-bold text-[11px] cursor-pointer ${state.tab === "paste" ? "bg-purple-900 text-white shadow-xs" : "text-slate-600 hover:bg-slate-100"}">📋 បិទភ្ជាប់អត្ថបទ</button>
+                <button type="button" data-tab="file" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-bold text-[11px] cursor-pointer ${state.tab === "file" ? "bg-purple-900 text-white shadow-xs" : "text-slate-600 hover:bg-slate-100"}">📁 ផ្ទុកឯកសារ (Excel/PDF)</button>
+                <button type="button" data-tab="paste" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-bold text-[11px] cursor-pointer ${state.tab === "paste" ? "bg-purple-900 text-white shadow-xs" : "text-slate-600 hover:bg-slate-100"}">📋 បិទភ្ជាប់អត្ថបទ</button>
               </div>
             </div>
 
             ${
               state.tab === "file"
                 ? `
-              <div class="relative border-2 border-dashed border-purple-300 hover:border-purple-500 bg-purple-50/40 rounded-2xl p-6 text-center transition">
-                <input type="file" data-action="file-input" accept=".xlsx,.xls,.xlsm,.ods,.csv,.tsv,.pdf,.png,.jpg,.jpeg,.webp" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
-                <div class="space-y-2 pointer-events-none">
-                  <div class="w-12 h-12 rounded-2xl bg-white border border-purple-200 text-purple-700 mx-auto flex items-center justify-center text-2xl shadow-xs">
-                    ${state.loading ? "⏳" : "📄"}
-                  </div>
-                  <p class="font-extrabold text-sm text-slate-900">
-                    ${
-                      state.loading
-                        ? escapeHtml(state.loadingText)
-                        : state.fileName
-                          ? `ឯកសារបានជ្រើស៖ <span class="text-purple-800">${escapeHtml(state.fileName)}</span>`
-                          : "ចុចទីនេះ ឬទម្លាក់ឯកសារបញ្ជីវត្តមាន (Excel .xlsx / CSV / PDF / រូបភាពស្កេន)"
-                    }
-                  </p>
-                  <p class="text-[11px] text-slate-500">
-                    ប្រព័ន្ធនឹងអានថ្ងៃអវត្តមាន (<strong class="text-rose-700">អ</strong>) និងសុំច្បាប់ (<strong class="text-amber-700">ច</strong>) តាមជួរឈរថ្ងៃទី 1..${daysInMonth(state.year, state.month)} ដោយស្វ័យប្រវត្តិ
-                  </p>
+              <div class="border-2 border-dashed border-purple-300 bg-purple-50/40 rounded-2xl p-4 sm:p-6 text-center space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-white border border-purple-200 text-purple-700 mx-auto flex items-center justify-center text-2xl shadow-xs">
+                  ${state.loading ? "⏳" : "📄"}
                 </div>
+                <p class="font-extrabold text-sm text-slate-900">
+                  ${
+                    state.loading
+                      ? escapeHtml(state.loadingText)
+                      : state.fileName
+                        ? `ឯកសារបានជ្រើស៖ <span class="text-purple-800">${escapeHtml(state.fileName)}</span>`
+                        : "ជ្រើសរើសឯកសារ ឬ ថតរូបបញ្ជីវត្តមាន (Excel / CSV / PDF / រូបភាព)"
+                  }
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                  <label class="px-4 py-2.5 rounded-xl bg-purple-900 hover:bg-purple-950 text-white font-extrabold text-xs shadow-md cursor-pointer inline-flex items-center gap-2" style="position:relative;overflow:hidden;background:#4c1d95;color:#ffffff;">
+                    <span>📁 ជ្រើសរើសឯកសារពីទូរស័ព្ទ / PC</span>
+                    <input type="file" data-action="file-input" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;" />
+                  </label>
+                  <label class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs shadow-md cursor-pointer inline-flex items-center gap-2" style="position:relative;overflow:hidden;background:#0284c7;color:#ffffff;">
+                    <span>📷 ថតរូបតារាងវត្តមាន</span>
+                    <input type="file" accept="image/*" capture="environment" data-action="file-input" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;" />
+                  </label>
+                </div>
+                <p class="text-[11px] text-slate-500">
+                  ប្រព័ន្ធនឹងអានថ្ងៃអវត្តមាន (<strong class="text-rose-700">អ</strong>) និងសុំច្បាប់ (<strong class="text-amber-700">ច</strong>) តាមជួរឈរថ្ងៃទី 1..${daysInMonth(state.year, state.month)} ដោយស្វ័យប្រវត្តិ
+                </p>
               </div>
             `
                 : `
@@ -935,7 +1019,7 @@
             ${
               state.rows.length > 0
                 ? `
-              <div class="space-y-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <div class="space-y-3 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 sm:p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold text-[11px]">✓ រកឃើញ ${state.rows.length} នាក់</span>
@@ -1020,7 +1104,7 @@
           </div>
 
           <!-- Footer -->
-          <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5 shrink-0">
+          <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5 shrink-0">
             <button type="button" data-action="close" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">បោះបង់</button>
             <button type="button" data-action="confirm" ${state.rows.length === 0 || state.loading ? "disabled" : ""} class="px-5 py-2.5 rounded-xl font-extrabold text-xs text-white transition flex items-center gap-2 ${
               state.rows.length === 0 || state.loading
@@ -1066,13 +1150,13 @@
           state.year = Number(e.target.value);
         };
       }
-      const fInp = overlay.querySelector('[data-action="file-input"]');
-      if (fInp) {
+      overlay.querySelectorAll('[data-action="file-input"]').forEach((fInp) => {
         fInp.onchange = (e) => {
           const f = e.target.files && e.target.files[0];
           if (f) handleFileSelected(f);
+          try { e.target.value = ""; } catch {}
         };
-      }
+      });
       const pTxt = overlay.querySelector('[data-field="pasteText"]');
       if (pTxt) {
         pTxt.oninput = (e) => {
