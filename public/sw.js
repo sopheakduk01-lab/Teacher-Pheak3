@@ -1,4 +1,4 @@
-const CACHE_NAME = "primary-teacher-pwa-v144";
+const CACHE_NAME = "primary-teacher-pwa-v145";
 const CORE_ASSETS = [
   "/manifest.json",
   "/apple-touch-icon.png",
