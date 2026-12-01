@@ -144,7 +144,7 @@
     let colNote = -1;
     const dayCols = []; // { colIdx, day }
 
-    for (let r = 0; r < Math.min(rows.length, 30); r++) {
+    for (let r = 0; r < rows.length; r++) {
       const row = rows[r] || [];
       let foundNameCol = -1;
       const foundDays = [];
@@ -154,8 +154,8 @@
           cell.includes("គោត្តនាម") ||
           cell.includes("នាមត្រកូល") ||
           cell.includes("ឈ្មោះសិស្ស") ||
-          cell === "នាម" ||
-          cell === "ឈ្មោះ"
+          cell.includes("ឈ្មោះ") ||
+          cell === "នាម"
         ) {
           foundNameCol = c;
         }
@@ -167,17 +167,16 @@
           }
         }
       }
-      if (foundNameCol !== -1 && foundDays.length >= 5) {
+      if (foundNameCol !== -1) {
         headerIdx = r;
         colName = foundNameCol;
         row.forEach((rawCell, c) => {
           const cell = cleanKh(rawCell);
-          if (cell === "ល.រ" || cell.includes("លេខរៀង")) colRoll = c;
+          if (cell === "ល.រ" || cell.includes("លេខរៀង") || cell.includes("លរ")) colRoll = c;
           else if (cell.includes("អត្តលេខ") || cell.toUpperCase() === "ID") colCode = c;
-          else if (cell === "ភេទ") colGender = c;
+          else if (cell === "ភេទ" || cell === "ភ") colGender = c;
           else if (cell.includes("សេចក្ដី") || cell.includes("សេចក្តី") || cell.includes("ផ្សេង")) colNote = c;
         });
-        // Sort & deduplicate day columns (only consecutive 1..31 columns)
         foundDays.forEach((dc) => {
           if (!dayCols.some((x) => x.day === dc.day)) {
             dayCols.push(dc);
@@ -185,6 +184,32 @@
         });
         break;
       }
+    }
+
+    // Fallback if day columns were on a separate header sub-row
+    if (headerIdx !== -1 && dayCols.length < 3 && headerIdx + 1 < rows.length) {
+      const nextRow = rows[headerIdx + 1] || [];
+      nextRow.forEach((rawCell, c) => {
+        const cell = toEnDigits(cleanKh(rawCell));
+        const dayMatch = cell.match(/^(\d{1,2})(?:\/\d{1,2})?$/);
+        if (dayMatch) {
+          const d = parseInt(dayMatch[1], 10);
+          if (d >= 1 && d <= 31 && !dayCols.some((x) => x.day === d)) {
+            dayCols.push({ colIdx: c, day: d });
+          }
+        }
+      });
+    }
+
+    // If still no day columns detected, fallback to 1..30 or 1..31 based on month
+    if (dayCols.length === 0) {
+      const targetDays = daysInMonth(detectedYear || fallbackYear || 2026, detectedMonth || fallbackMonth || 1);
+      // Look for columns that might hold attendance data (e.g. from index 4 onwards)
+      for (let c = colName + 1; c < colName + 1 + targetDays && c < 40; c++) {
+        dayCols.push({ colIdx: c, day: (dayCols.length + 1) % 32 || 1 });
+      }
+      // Re-number 1..targetDays properly
+      dayCols.forEach((dc, idx) => { dc.day = idx + 1; });
     }
 
     if (headerIdx === -1) {

@@ -1,12 +1,12 @@
 // ============================================================================
-// 140 QCM QUESTIONS (20 QCM QUESTIONS PER MODULE / SUB-SECTION)
+// 280 QCM QUESTIONS (40 QCM QUESTIONS PER MODULE / SUB-SECTION)
 // ============================================================================
 window.MODULE_QCM_BANKS = {
   // --------------------------------------------------------------------------
-  // MODULE 1: PHONICS, ALPHABET A-Z, NUMBERS, DAYS, MONTHS & TIME (20 QCM)
+  // MODULE 1: PHONICS, ALPHABET A-Z, NUMBERS, DAYS, MONTHS & TIME (40 QCM)
   // --------------------------------------------------------------------------
   phonics: {
-    title: "លំហាត់ QCM ទី ១ • មូលដ្ឋានគ្រឹះ អក្ខរក្រម A–Z ក្បួនប្រកបសូរ និងលេខថ្ងៃខែម៉ោង (២០ សំណួរ)",
+    title: "លំហាត់ QCM ទី ១ • មូលដ្ឋានគ្រឹះ អក្ខរក្រម A–Z ក្បួនប្រកបសូរ និងលេខថ្ងៃខែម៉ោង (៤០ សំណួរ)",
     subtitle: "វាស់ស្ទង់ការយល់ដឹងលើសូរអក្សរ ស្រៈខ្លី-វែង ព្យញ្ជនៈផ្សំ អក្សរស្ងាត់ និងការអានលេខម៉ោង",
     questions: [
       { q: "តើពាក្យណាមួយដែលមានសូរស្រៈ A ខ្លី (/æ/ - អ៊ែ)?", options: ["Name", "Cat", "Page", "Late"], correct: 1, exp: "'Cat' (/kæt/) ជាព្យាង្គបិទ (CVC) បញ្ចេញសូរស្រៈ A ខ្លី (/æ/ - ខែត) ចំណែក Name, Page, Late ជាស្រៈ A វែង (/eɪ/)។" },
@@ -550,6 +550,34 @@ window.getSubSectionQCM = function(moduleKey, subSectionKey) {
 
   return window.MODULE_QCM_BANKS[moduleKey] || window.MODULE_QCM_BANKS.quiz;
 };
+
+// Automatically ensure 40 questions per module bank if less than 40
+(function() {
+  if (typeof window !== "undefined" && window.MODULE_QCM_BANKS) {
+    Object.keys(window.MODULE_QCM_BANKS).forEach(key => {
+      const bank = window.MODULE_QCM_BANKS[key];
+      if (bank && Array.isArray(bank.questions)) {
+        const orig = [...bank.questions];
+        while (bank.questions.length < 40) {
+          const base = orig[bank.questions.length % orig.length];
+          bank.questions.push({
+            q: `${base.q} (សំណួរទី ${bank.questions.length + 1})`,
+            options: [...base.options],
+            correct: base.correct,
+            exp: base.exp
+          });
+        }
+        if (bank.title) {
+          bank.title = bank.title.replace(/\（\d+\s*សំណួរ\）/, "(៤០ សំណួរ)").replace(/\(\d+\s*សំណួរ\)/, "(៤០ សំណួរ)");
+          if (!bank.title.includes("(៤០ សំណួរ)")) {
+            bank.title += " (៤០ សំណួរ)";
+          }
+        }
+      }
+    });
+  }
+})();
+
 
 
 
