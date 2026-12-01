@@ -1031,17 +1031,17 @@
                   ${state.detectedGrade ? `<span class="text-[11px] font-bold text-purple-800 bg-purple-100 px-2.5 py-0.5 rounded-lg">ថ្នាក់៖ ${escapeHtml(state.detectedGrade)}</span>` : ""}
                 </div>
 
-                <div class="max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white">
-                  <table class="w-full text-left border-collapse text-[11px]">
+                <div class="max-h-56 overflow-x-auto overflow-y-auto rounded-xl border border-slate-200 bg-white">
+                  <table class="w-full text-left border-collapse text-[11px]" style="min-width:640px;">
                     <thead class="bg-slate-100 text-slate-700 sticky top-0 font-extrabold">
                       <tr>
                         <th class="p-2 text-center w-10">ល.រ</th>
-                        <th class="p-2">គោត្តនាម និងនាម</th>
+                        <th class="p-2 whitespace-nowrap" style="min-width:175px;">គោត្តនាម និងនាម</th>
                         <th class="p-2 text-center w-14">ភេទ</th>
                         <th class="p-2 text-center w-14 bg-rose-50 text-rose-800">អ</th>
                         <th class="p-2 text-center w-14 bg-amber-50 text-amber-800">ច</th>
-                        <th class="p-2">កាលបរិច្ឆេទអវត្តមាន (ថ្ងៃទី)</th>
-                        <th class="p-2 text-center w-28">ស្ថានភាពផ្គូផ្គង</th>
+                        <th class="p-2 whitespace-nowrap">កាលបរិច្ឆេទអវត្តមាន (ថ្ងៃទី)</th>
+                        <th class="p-2 text-center w-28 whitespace-nowrap">ស្ថានភាពផ្គូផ្គង</th>
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -1050,7 +1050,7 @@
                           (r) => `
                         <tr class="hover:bg-slate-50">
                           <td class="p-2 text-center font-mono text-slate-500">${r.rollNo}</td>
-                          <td class="p-2 font-bold text-slate-900">${escapeHtml(r.name)}</td>
+                          <td class="p-2 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(r.name)}</td>
                           <td class="p-2 text-center font-bold ${r.gender === "ស្រី" ? "text-pink-600" : "text-blue-600"}">${escapeHtml(r.gender)}</td>
                           <td class="p-2 text-center font-extrabold text-rose-700 bg-rose-50/40">${r.absentDays.length}</td>
                           <td class="p-2 text-center font-extrabold text-amber-700 bg-amber-50/40">${r.permissionDays.length}</td>
