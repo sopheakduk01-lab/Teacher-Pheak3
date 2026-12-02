@@ -1,4 +1,4 @@
-const CACHE_NAME = "primary-teacher-pwa-v147";
+const CACHE_NAME = "primary-teacher-pwa-v148";
 const CORE_ASSETS = [
   "/manifest.json",
   "/apple-touch-icon.png",
@@ -6,7 +6,9 @@ const CORE_ASSETS = [
   "/pwa-512x512.png",
   "/pwa-maskable-512x512.png",
   "/favicon-32x32.png",
-  "/icon.svg"
+  "/icon.svg",
+  "/qcm_english_book_cover.jpg",
+  "/english-self-dev-qcm.js"
 ];
 
 self.addEventListener("install", (event) => {

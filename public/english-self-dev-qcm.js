@@ -214,48 +214,48 @@ window.MODULE_QCM_BANKS.quiz = {
 };
 
 // ============================================================================
-// COMPLETE 20-QUESTION QCM SETS FOR EVERY SUB-SECTION ACROSS ALL 7 MODULES
+// COMPLETE 40-QUESTION QCM SETS FOR EVERY SUB-SECTION ACROSS ALL 7 MODULES
 // ============================================================================
 window.SUBSECTION_QCM_CATALOG = {
   phonics: [
-    { id: "phonics_rules", label: "១.១ ក្បួនប្រកបសូរទាំង ២២ (20 សំណួរ)" },
-    { id: "phonics_alphabet", label: "១.២ អក្ខរក្រម A–Z & ពាក្យគំរូ (20 សំណួរ)" },
-    { id: "phonics_numbers", label: "១.៣ ថ្ងៃ ខែ លេខ & ម៉ោង (20 សំណួរ)" }
+    { id: "phonics_rules", label: "១.១ ក្បួនប្រកបសូរទាំង ២២ (៤០ សំណួរ)" },
+    { id: "phonics_alphabet", label: "១.២ អក្ខរក្រម A–Z & ពាក្យគំរូ (៤០ សំណួរ)" },
+    { id: "phonics_numbers", label: "១.៣ ថ្ងៃ ខែ លេខ & ម៉ោង (៤០ សំណួរ)" }
   ],
   classroom: [
-    { id: "classroom_all", label: "២.០ ប្រយោគក្នុងថ្នាក់រួម (20 សំណួរ)" },
-    { id: "classroom_start", label: "២.១ ចាប់ផ្តើមម៉ោងរៀន (20 សំណួរ)" },
-    { id: "classroom_manage", label: "២.២ គ្រប់គ្រងថ្នាក់រៀន (20 សំណួរ)" },
-    { id: "classroom_praise", label: "២.៣ សរសើរលើកទឹកចិត្តសិស្ស (20 សំណួរ)" },
-    { id: "classroom_check", label: "២.៤ ពិនិត្យការយល់ដឹង & ប្រឡង (20 សំណួរ)" },
-    { id: "classroom_plc", label: "២.៥ ប្រជុំ PLC & មាតាបិតាសិស្ស (20 សំណួរ)" },
-    { id: "classroom_end", label: "២.៦ បញ្ចប់មេរៀន & កិច្ចការផ្ទះ (20 សំណួរ)" }
+    { id: "classroom_all", label: "២.០ ប្រយោគក្នុងថ្នាក់រួម (៤០ សំណួរ)" },
+    { id: "classroom_start", label: "២.១ ចាប់ផ្តើមម៉ោងរៀន (៤០ សំណួរ)" },
+    { id: "classroom_manage", label: "២.២ គ្រប់គ្រងថ្នាក់រៀន (៤០ សំណួរ)" },
+    { id: "classroom_praise", label: "២.៣ សរសើរលើកទឹកចិត្តសិស្ស (៤០ សំណួរ)" },
+    { id: "classroom_check", label: "២.៤ ពិនិត្យការយល់ដឹង & ប្រឡង (៤០ សំណួរ)" },
+    { id: "classroom_plc", label: "២.៥ ប្រជុំ PLC & មាតាបិតាសិស្ស (៤០ សំណួរ)" },
+    { id: "classroom_end", label: "២.៦ បញ្ចប់មេរៀន & កិច្ចការផ្ទះ (៤០ សំណួរ)" }
   ],
   dialogue: [
-    { id: "dialogue_social", label: "៣.១ ឃ្លាទំនាក់ទំនងប្រចាំថ្ងៃ ២៤ឃ្លា (20 សំណួរ)" },
-    { id: "dialogue_roleplay", label: "៣.២ កិច្ចសន្ទនាដើរតួទាំង ៨ (20 សំណួរ)" }
+    { id: "dialogue_social", label: "៣.១ ឃ្លាទំនាក់ទំនងប្រចាំថ្ងៃ ២៤ឃ្លា (៤០ សំណួរ)" },
+    { id: "dialogue_roleplay", label: "៣.២ កិច្ចសន្ទនាដើរតួទាំង ៨ (៤០ សំណួរ)" }
   ],
   vocab: [
-    { id: "vocab_all", label: "៤.០ វាក្យសព្ទសំខាន់ៗរួម (20 សំណួរ)" },
-    { id: "vocab_edu", label: "៤.១ គរុកោសល្យ & ការអប់រំ (20 សំណួរ)" },
-    { id: "vocab_self", label: "៤.២ អភិវឌ្ឍន៍ខ្លួន & ភាពជាអ្នកដឹកនាំ (20 សំណួរ)" },
-    { id: "vocab_stem", label: "៤.៣ គណិត វិទ្យាសាស្ត្រ & ឌីជីថល (20 សំណួរ)" },
-    { id: "vocab_verbs", label: "៤.៤ កិរិយាសព្ទ ៣ទម្រង់ V1-V2-V3 (20 សំណួរ)" },
-    { id: "vocab_idiom", label: "៤.៥ សុភាសិត & Phrasal Verbs (20 សំណួរ)" },
-    { id: "vocab_admin", label: "៤.៦ រដ្ឋបាលសាលា & គោលការណ៍ (20 សំណួរ)" }
+    { id: "vocab_all", label: "៤.០ វាក្យសព្ទសំខាន់ៗរួម (៤០ សំណួរ)" },
+    { id: "vocab_edu", label: "៤.១ គរុកោសល្យ & ការអប់រំ (៤០ សំណួរ)" },
+    { id: "vocab_self", label: "៤.២ អភិវឌ្ឍន៍ខ្លួន & ភាពជាអ្នកដឹកនាំ (៤០ សំណួរ)" },
+    { id: "vocab_stem", label: "៤.៣ គណិត វិទ្យាសាស្ត្រ & ឌីជីថល (៤០ សំណួរ)" },
+    { id: "vocab_verbs", label: "៤.៤ កិរិយាសព្ទ ៣ទម្រង់ V1-V2-V3 (៤០ សំណួរ)" },
+    { id: "vocab_idiom", label: "៤.៥ សុភាសិត & Phrasal Verbs (៤០ សំណួរ)" },
+    { id: "vocab_admin", label: "៤.៦ រដ្ឋបាលសាលា & គោលការណ៍ (៤០ សំណួរ)" }
   ],
   grammar: [
-    { id: "grammar_pronouns_wh", label: "៥.១ សព្វនាម & ពាក្យសួរ WH ទាំង ១២ (20 សំណួរ)" },
-    { id: "grammar_tenses", label: "៥.២ វេយ្យាករណ៍ & កាលទាំង ១២ (20 សំណួរ)" },
-    { id: "grammar_sentence", label: "៥.៣ ទម្រង់ប្រយោគ & ការផ្គុំល្បះ (20 សំណួរ)" }
+    { id: "grammar_pronouns_wh", label: "៥.១ សព្វនាម & ពាក្យសួរ WH ទាំង ១២ (៤០ សំណួរ)" },
+    { id: "grammar_tenses", label: "៥.២ វេយ្យាករណ៍ & កាលទាំង ១២ (៤០ សំណួរ)" },
+    { id: "grammar_sentence", label: "៥.៣ ទម្រង់ប្រយោគ & ការផ្គុំល្បះ (៤០ សំណួរ)" }
   ],
   speaking: [
-    { id: "speaking_pronunciation", label: "៦.១ ការបញ្ចេញសំឡេង & សង្កត់សំឡេង (20 សំណួរ)" },
-    { id: "speaking_drills_intro", label: "៦.២ ល្បះហាត់និយាយ A1–B2 & ណែនាំខ្លួន (20 សំណួរ)" }
+    { id: "speaking_pronunciation", label: "៦.១ ការបញ្ចេញសំឡេង & សង្កត់សំឡេង (៤០ សំណួរ)" },
+    { id: "speaking_drills_intro", label: "៦.២ ល្បះហាត់និយាយ A1–B2 & ណែនាំខ្លួន (៤០ សំណួរ)" }
   ],
   quiz: [
-    { id: "quiz_reading", label: "៧.១ អំណានយល់ន័យ & លិខិតរដ្ឋបាល (20 សំណួរ)" },
-    { id: "quiz_comprehensive", label: "៧.២ តេស្តវាស់ស្ទង់សមត្ថភាពរួម (20 សំណួរ)" }
+    { id: "quiz_reading", label: "៧.១ អំណានយល់ន័យ & លិខិតរដ្ឋបាល (៤០ សំណួរ)" },
+    { id: "quiz_comprehensive", label: "៧.២ តេស្តវាស់ស្ទង់សមត្ថភាពរួម (៤០ សំណួរ)" }
   ]
 };
 
@@ -263,7 +263,7 @@ window.buildQuestionsFromPhrases = function(items) {
   const pool = (items && items.length) ? items : (window.CLASSROOM_PHRASES || []);
   const allPhrases = (window.CLASSROOM_PHRASES || []).concat(window.DAILY_SOCIAL_PHRASES || []);
   const result = [];
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 40; i++) {
     const item = pool[i % pool.length];
     const enText = item.en || item.word || "";
     const khText = item.kh || "";
@@ -271,7 +271,7 @@ window.buildQuestionsFromPhrases = function(items) {
     const d1 = allPhrases[(i * 3 + 4) % allPhrases.length] || item;
     const d2 = allPhrases[(i * 3 + 11) % allPhrases.length] || item;
     const d3 = allPhrases[(i * 3 + 19) % allPhrases.length] || item;
-    const mode = Math.floor(i / pool.length) % 3;
+    const mode = Math.floor(i / pool.length) % 4;
     if (mode === 0) {
       const opts = [khText, d1.kh, d2.kh, d3.kh];
       const shift = i % 4;
@@ -292,7 +292,7 @@ window.buildQuestionsFromPhrases = function(items) {
         correct: shift,
         exp: `ចម្លើយត្រឹមត្រូវគឺ៖ "${enText}" (សូរអាន៖ ${phText})។`
       });
-    } else {
+    } else if (mode === 2) {
       const opts = [phText, d1.khPhonetic || d1.ph || "", d2.khPhonetic || d2.ph || "", d3.khPhonetic || d3.ph || ""];
       const shift = (i + 2) % 4;
       const rotated = opts.map((_, k) => opts[(k - shift + 4) % 4]);
@@ -301,6 +301,16 @@ window.buildQuestionsFromPhrases = function(items) {
         options: rotated,
         correct: shift,
         exp: `សូរអានត្រឹមត្រូវគឺ៖ «${phText}» (${enText})។`
+      });
+    } else {
+      const opts = [`"${enText}" (${phText})`, `"${d1.en}" (${d1.khPhonetic || d1.ph || ""})`, `"${d2.en}" (${d2.khPhonetic || d2.ph || ""})`, `"${d3.en}" (${d3.khPhonetic || d3.ph || ""})`];
+      const shift = (i + 3) % 4;
+      const rotated = opts.map((_, k) => opts[(k - shift + 4) % 4]);
+      result.push({
+        q: `ក្នុងស្ថានភាពជាក់ស្តែង តើឃ្លាអង់គ្លេស និងសូរអានមួយណាដែលត្រូវនឹងអត្ថន័យ «${khText}»?`,
+        options: rotated,
+        correct: shift,
+        exp: `"${enText}" [${phText}] = ${khText}។`
       });
     }
   }
@@ -311,12 +321,12 @@ window.buildQuestionsFromVocab = function(items) {
   const pool = (items && items.length) ? items : (window.VOCAB_DECK || []);
   const allVocab = window.VOCAB_DECK || pool;
   const result = [];
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 40; i++) {
     const v = pool[i % pool.length];
     const d1 = allVocab[(i * 3 + 7) % allVocab.length];
     const d2 = allVocab[(i * 3 + 15) % allVocab.length];
     const d3 = allVocab[(i * 3 + 23) % allVocab.length];
-    if (i < 10) {
+    if (i % 3 === 0) {
       const opts = [v.kh, d1.kh, d2.kh, d3.kh];
       const shift = i % 4;
       const rotated = opts.map((_, k) => opts[(k - shift + 4) % 4]);
@@ -326,7 +336,7 @@ window.buildQuestionsFromVocab = function(items) {
         correct: shift,
         exp: `${v.word} [${v.khPhonetic}] = ${v.kh}។ ឧទាហរណ៍៖ "${v.exEn}" (${v.exKh})`
       });
-    } else {
+    } else if (i % 3 === 1) {
       const opts = [`${v.word} [${v.khPhonetic}]`, `${d1.word} [${d1.khPhonetic}]`, `${d2.word} [${d2.khPhonetic}]`, `${d3.word} [${d3.khPhonetic}]`];
       const shift = (i + 1) % 4;
       const rotated = opts.map((_, k) => opts[(k - shift + 4) % 4]);
@@ -335,6 +345,16 @@ window.buildQuestionsFromVocab = function(items) {
         options: rotated,
         correct: shift,
         exp: `ចម្លើយត្រឹមត្រូវគឺ៖ ${v.word} (${v.ipa || ''}) អានថា [${v.khPhonetic}] = ${v.kh}។`
+      });
+    } else {
+      const opts = [v.word, d1.word, d2.word, d3.word];
+      const shift = (i + 2) % 4;
+      const rotated = opts.map((_, k) => opts[(k - shift + 4) % 4]);
+      result.push({
+        q: `ជ្រើសរើសពាក្យអង់គ្លេសដែលត្រូវនឹងសូរអានខ្មែរ «[${v.khPhonetic}]» និងអត្ថន័យ «${v.kh}»៖`,
+        options: rotated,
+        correct: shift,
+        exp: `${v.word} (${v.pos}) អានថា [${v.khPhonetic}] មានន័យថា ${v.kh}។`
       });
     }
   }
@@ -349,28 +369,47 @@ window.getSubSectionQCM = function(moduleKey, subSectionKey) {
   if (activeSub === "phonics_rules") {
     return window.MODULE_QCM_BANKS.phonics;
   }
-  if (activeSub === "phonics_alphabet" && window.ALPHABET_DATA && window.ALPHABET_DATA.length >= 20) {
-    const qs = window.ALPHABET_DATA.slice(0, 20).map((item, idx) => {
+  if (activeSub === "phonics_alphabet" && window.ALPHABET_DATA && window.ALPHABET_DATA.length >= 26) {
+    const qs = [];
+    for (let idx = 0; idx < 40; idx++) {
+      const item = window.ALPHABET_DATA[idx % 26];
       const wrong1 = window.ALPHABET_DATA[(idx + 5) % 26];
       const wrong2 = window.ALPHABET_DATA[(idx + 11) % 26];
       const wrong3 = window.ALPHABET_DATA[(idx + 17) % 26];
-      const opts = [
-        `${item.ex} [${item.exPro}] = ${item.kh}`,
-        `${wrong1.ex} [${wrong1.exPro}] = ${wrong1.kh}`,
-        `${wrong2.ex} [${wrong2.exPro}] = ${wrong2.kh}`,
-        `${wrong3.ex} [${wrong3.exPro}] = ${wrong3.kh}`
-      ];
-      const shift = idx % 4;
-      const rotated = opts.map((_, i) => opts[(i - shift + 4) % 4]);
-      return {
-        q: `តួអក្សរ «${item.l}» អានថា [${item.name}] (${item.sound})។ តើក្រុមពាក្យគំរូមួយណាផ្តើមដោយតួអក្សរ «${item.l.split(' ')[0]}»?`,
-        options: rotated,
-        correct: shift,
-        exp: `តួអក្សរ ${item.l} [${item.name}] (${item.ipa}) មានពាក្យគំរូ៖ ${item.ex} (${item.kh})។`
-      };
-    });
+      if (idx < 26) {
+        const opts = [
+          `${item.ex} [${item.exPro}] = ${item.kh}`,
+          `${wrong1.ex} [${wrong1.exPro}] = ${wrong1.kh}`,
+          `${wrong2.ex} [${wrong2.exPro}] = ${wrong2.kh}`,
+          `${wrong3.ex} [${wrong3.exPro}] = ${wrong3.kh}`
+        ];
+        const shift = idx % 4;
+        const rotated = opts.map((_, i) => opts[(i - shift + 4) % 4]);
+        qs.push({
+          q: `តួអក្សរ «${item.l}» អានថា [${item.name}] (${item.sound})។ តើក្រុមពាក្យគំរូមួយណាផ្តើមដោយតួអក្សរ «${item.l.split(' ')[0]}»?`,
+          options: rotated,
+          correct: shift,
+          exp: `តួអក្សរ ${item.l} [${item.name}] (${item.ipa}) មានពាក្យគំរូ៖ ${item.ex} (${item.kh})។`
+        });
+      } else {
+        const opts = [
+          `[${item.name}] (${item.ipa || ''}) — ${item.sound}`,
+          `[${wrong1.name}] (${wrong1.ipa || ''}) — ${wrong1.sound}`,
+          `[${wrong2.name}] (${wrong2.ipa || ''}) — ${wrong2.sound}`,
+          `[${wrong3.name}] (${wrong3.ipa || ''}) — ${wrong3.sound}`
+        ];
+        const shift = idx % 4;
+        const rotated = opts.map((_, i) => opts[(i - shift + 4) % 4]);
+        qs.push({
+          q: `តើតួអក្សរអង់គ្លេស «${item.l}» (ដូចក្នុងពាក្យ ${item.ex}) ត្រូវអានឈ្មោះ និងបញ្ចេញសំឡេងដូចម្តេច?`,
+          options: rotated,
+          correct: shift,
+          exp: `${item.l} អានថា [${item.name}] (${item.ipa || ''}) បញ្ចេញសូរ៖ ${item.sound}។`
+        });
+      }
+    }
     return {
-      title: "លំហាត់ QCM ចំណុចរង ១.២ • អក្ខរក្រម A–Z និងពាក្យគំរូ (២០ សំណួរ)",
+      title: "លំហាត់ QCM ចំណុចរង ១.២ • អក្ខរក្រម A–Z និងពាក្យគំរូ (៤០ សំណួរ)",
       subtitle: "ជ្រើសរើសពាក្យគំរូ សូរអាន និងអត្ថន័យឱ្យត្រូវតាមតួអក្សរ A–Z",
       questions: qs
     };
@@ -396,10 +435,30 @@ window.getSubSectionQCM = function(moduleKey, subSectionKey) {
       { q: "តើម៉ោង «7:15» និយាយជាភាសាអង់គ្លេសថាដូចម្តេច?", options: ["A quarter past seven", "Half past seven", "A quarter to seven", "Seven thirty"], correct: 0, exp: "A quarter past seven = ម៉ោង ៧ និង ១៥ នាទី។" },
       { q: "តើម៉ោង «8:30» និយាយជាភាសាអង់គ្លេសថាដូចម្តេច?", options: ["Half past eight", "A quarter past eight", "Eight o'clock", "A quarter to eight"], correct: 0, exp: "Half past eight = ម៉ោង ៨ កន្លះ (៨ និង ៣០ នាទី)។" },
       { q: "តើម៉ោង «8:45» (ម៉ោង ៩ ខ្វះ ១៥ នាទី) និយាយជាភាសាអង់គ្លេសថាដូចម្តេច?", options: ["A quarter to nine", "A quarter past eight", "Half past nine", "Nine o'clock"], correct: 0, exp: "A quarter to nine = ម៉ោង ៩ ខ្វះ ១៥ នាទី (8:45)។" },
-      { q: "តើពាក្យកាត់ 'AM' និង 'PM' ក្នុងការប្រាប់ម៉ោងមានន័យដូចម្តេច?", options: ["AM = ចាប់ពីពាក់កណ្តាលអធ្រាត្រដល់មុនថ្ងៃត្រង់ (ព្រឹក) • PM = ចាប់ពីថ្ងៃត្រង់ដល់ពាក់កណ្តាលអធ្រាត្រ (រសៀល/ល្ងាច/យប់)", "AM = ពេលយប់ • PM = ពេលព្រឹក", "ប្រើដូចគ្នាទាំងព្រឹកទាំងល្ងាច", "AM = ថ្ងៃឈប់សម្រាក • PM = ថ្ងៃធ្វើការ"], correct: 0, exp: "AM (Ante Meridiem) ប្រើសម្រាប់ពេលព្រឹក ចំណែក PM (Post Meridiem) ប្រើសម្រាប់ពេលរសៀល ល្ងាច និងយប់។" }
+      { q: "តើពាក្យកាត់ 'AM' និង 'PM' ក្នុងការប្រាប់ម៉ោងមានន័យដូចម្តេច?", options: ["AM = ចាប់ពីពាក់កណ្តាលអធ្រាត្រដល់មុនថ្ងៃត្រង់ (ព្រឹក) • PM = ចាប់ពីថ្ងៃត្រង់ដល់ពាក់កណ្តាលអធ្រាត្រ (រសៀល/ល្ងាច/យប់)", "AM = ពេលយប់ • PM = ពេលព្រឹក", "ប្រើដូចគ្នាទាំងព្រឹកទាំងល្ងាច", "AM = ថ្ងៃឈប់សម្រាក • PM = ថ្ងៃធ្វើការ"], correct: 0, exp: "AM (Ante Meridiem) ប្រើសម្រាប់ពេលព្រឹក ចំណែក PM (Post Meridiem) ប្រើសម្រាប់ពេលរសៀល ល្ងាច និងយប់។" },
+      { q: "តើថ្ងៃ «ថ្ងៃអាទិត្យ» ជាភាសាអង់គ្លេសហៅថាអ្វី?", options: ["Saturday", "Sunday", "Monday", "Friday"], correct: 1, exp: "Sunday (សាន់-ដេ) គឺជាថ្ងៃអាទិត្យ។" },
+      { q: "តើលេខ «12» សរសេរជាអក្សរអង់គ្លេសត្រឹមត្រូវដូចម្តេច?", options: ["Twelf", "Twelve", "Twenty", "Twentieth"], correct: 1, exp: "12 សរសេរថា Twelve (ធ្វែលវ៍)។" },
+      { q: "តើលេខ «20» និង «21» សរសេរជាភាសាអង់គ្លេសដូចម្តេច?", options: ["Twelve and Twenty-one", "Twenty and Twenty-one", "Twentieth and Twenty-first", "Two and Twenty"], correct: 1, exp: "20 = Twenty, 21 = Twenty-one (ត្រូវមានសញ្ញា - នៅចន្លោះ Twenty និង one)។" },
+      { q: "តើលេខលំដាប់ «ទី ២០» (20th) សរសេរដូចម្តេច?", options: ["Twentyth", "Twentieth", "Twelveth", "Twenty-one"], correct: 1, exp: "Twenty ប្តូរ y ទៅជា i រួចថែម eth -> Twentieth (20th)។" },
+      { q: "តើម៉ោង «12:00 ថ្ងៃត្រង់» និង «12:00 អធ្រាត្រ» ហៅថាអ្វី?", options: ["Noon (Midday) and Midnight", "Morning and Afternoon", "Sunrise and Sunset", "Dawn and Dusk"], correct: 0, exp: "12:00 PM = Noon / Midday (ថ្ងៃត្រង់) • 12:00 AM = Midnight (ពាក់កណ្តាលអធ្រាត្រ)។" },
+      { q: "តើខែដែលមានចំនួនថ្ងៃ ២៨ ឬ ២៩ ថ្ងៃ គឺជាខែអ្វី?", options: ["January", "February", "March", "April"], correct: 1, exp: "February (ខែកុម្ភៈ) មាន ២៨ ថ្ងៃ (ឬ ២៩ ថ្ងៃនៅឆ្នាំបង្គ្រប់ Leap Year)។" },
+      { q: "តើលេខ «1,000,000» (មួយលាន) ជាភាសាអង់គ្លេសហៅថាអ្វី?", options: ["One thousand", "One hundred thousand", "One million", "One billion"], correct: 2, exp: "1,000,000 = One million (មួយលាន)។" },
+      { q: "តើម៉ោង «10:05» និយាយជាភាសាអង់គ្លេសបែបផ្លូវការថាដូចម្តេច?", options: ["Five past ten", "Five to ten", "Ten past five", "Half past ten"], correct: 0, exp: "នាទីពី ១ ដល់ ៣០ ប្រើ 'past' -> Five past ten (ម៉ោង ១០ និង ៥ នាទី)។" },
+      { q: "តើម៉ោង «10:50» (ម៉ោង ១១ ខ្វះ ១០ នាទី) និយាយជាភាសាអង់គ្លេសថាដូចម្តេច?", options: ["Ten past eleven", "Ten to eleven", "Fifty to eleven", "Ten to ten"], correct: 1, exp: "នាទីពី ៣១ ដល់ ៥៩ ប្រើ 'to' ទៅម៉ោងបន្ទាប់ -> Ten to eleven។" },
+      { q: "តើពាក្យ «Today, Tomorrow, Yesterday» មានន័យដូចម្តេចតាមលំដាប់?", options: ["ថ្ងៃនេះ, ថ្ងៃស្អែក, ម្សិលមិញ", "ម្សិលមិញ, ថ្ងៃនេះ, ថ្ងៃស្អែក", "ថ្ងៃស្អែក, ថ្ងៃនេះ, ម្សិលមិញ", "សប្តាហ៍នេះ, ខែនេះ, ឆ្នាំនេះ"], correct: 0, exp: "Today = ថ្ងៃនេះ, Tomorrow = ថ្ងៃស្អែក, Yesterday = ម្សិលមិញ។" },
+      { q: "តើពាក្យ «Once, Twice, Three times» ប្រើសម្រាប់ប្រាប់អ្វី?", options: ["ចំនួនដង / ភាពញឹកញាប់ (១ ដង, ២ ដង, ៣ ដង)", "លេខលំដាប់ទី ១ ទី ២ ទី ៣", "ម៉ោងពេលព្រឹក", "ឈ្មោះខែក្នុងឆ្នាំ"], correct: 0, exp: "Once = ១ ដង, Twice = ២ ដង, Three times = ៣ ដង។" },
+      { q: "តើថ្ងៃ «ថ្ងៃព្រហស្បតិ៍» សរសេរអក្សរកាត់ត្រឹមត្រូវដូចម្តេច?", options: ["Tue.", "Thu.", "Wed.", "Sat."], correct: 1, exp: "Thu. ឬ Thur. គឺជាអក្សរកាត់របស់ Thursday (ថ្ងៃព្រហស្បតិ៍)។" },
+      { q: "តើឆ្នាំ «2026» អានជាភាសាអង់គ្លេសងាយស្រួលបំផុតដូចម្តេច?", options: ["Twenty twenty-six ឬ Two thousand twenty-six", "Two hundred twenty-six", "Twenty-six hundred", "Two zero two six o'clock"], correct: 0, exp: "ឆ្នាំ 2026 អានថា 'Twenty twenty-six' ឬ 'Two thousand (and) twenty-six'។" },
+      { q: "តើប្រយោគសួរថ្ងៃខែឆ្នាំ «What is the date today?» មានន័យដូចម្តេច?", options: ["តើថ្ងៃនេះជាថ្ងៃទីប៉ុន្មាន ខែអ្វី?", "តើឥឡូវម៉ោងប៉ុន្មានហើយ?", "តើអ្នកកើតនៅឆ្នាំណា?", "តើថ្ងៃស្អែកជាថ្ងៃអ្វី?"], correct: 0, exp: "'What is the date today?' សួររកកាលបរិច្ឆេទ (ថ្ងៃទី/ខែ) ចំណែក 'What day is it today?' សួររកថ្ងៃ (ចន្ទ..អាទិត្យ)។" },
+      { q: "តើការសរសេរថ្ងៃទី «១ ខែធ្នូ ឆ្នាំ ២០២៦» តាមទម្រង់អង់គ្លេសត្រឹមត្រូវគឺមួយណា?", options: ["December 1st, 2026", "December 1th, 2026", "December 1nd, 2026", "December 1rd, 2026"], correct: 0, exp: "លេខ ១ ប្រើ 1st (First), ២ ប្រើ 2nd (Second), ៣ ប្រើ 3rd (Third)។" },
+      { q: "តើលេខលំដាប់ «ទី ២២» (22nd) សរសេរជាអក្សរត្រឹមត្រូវដូចម្តេច?", options: ["Twenty-second", "Twenty-two", "Twenty-twoth", "Twentieth-two"], correct: 0, exp: "២២ ជាលេខលំដាប់គឺ Twenty-second (22nd)។" },
+      { q: "តើពាក្យ «Quarter» ក្នុងការប្រាប់ម៉ោងមានន័យស្មើនឹងប៉ុន្មាននាទី?", options: ["១៥ នាទី (១/៤ ម៉ោង)", "៣០ នាទី", "៤៥ នាទី", "៦០ នាទី"], correct: 0, exp: "A quarter = ១/៤ នៃ ៦០ នាទី គឺ ១៥ នាទី។" },
+      { q: "តើរដូវកាល «Rainy Season» និង «Dry Season» នៅកម្ពុជាមានន័យដូចម្តេច?", options: ["រដូវវស្សា និង រដូវប្រាំង", "រដូវរងា និង រដូវស្លឹកឈើជ្រុះ", "ពេលព្រឹក និង ពេលល្ងាច", "ដើមខែ និង ចុងខែ"], correct: 0, exp: "Rainy season = រដូវវស្សា (ភ្លៀង), Dry season = រដូវប្រាំង។" },
+      { q: "តើលេខ «13» និង «30» អានខុសគ្នាដូចម្តេច?", options: ["13 = Thirteen (ស៊ើរ-ធីន) • 30 = Thirty (ស៊ើរ-ធី)", "13 = Thirty • 30 = Thirteen", "សរសេរដូចគ្នា", "13 = Threeteen • 30 = Threety"], correct: 0, exp: "13 = Thirteen (/ˌθɜːˈtiːn/), 30 = Thirty (/ˈθɜːti/)។" },
+      { q: "តើពាក្យ «Every day» និង «Every week» មានន័យដូចម្តេច?", options: ["រៀងរាល់ថ្ងៃ និង រៀងរាល់សប្តាហ៍", "រៀងរាល់ខែ និង រៀងរាល់ឆ្នាំ", "ម្តងម្កាល", "កម្រនឹងកើតឡើង"], correct: 0, exp: "Every day = រៀងរាល់ថ្ងៃ, Every week = រៀងរាល់សប្តាហ៍។" }
     ];
     return {
-      title: "លំហាត់ QCM ចំណុចរង ១.៣ • ថ្ងៃ ខែ លេខរាប់ លេខលំដាប់ និងម៉ោង (២០ សំណួរ)",
+      title: "លំហាត់ QCM ចំណុចរង ១.៣ • ថ្ងៃ ខែ លេខរាប់ លេខលំដាប់ និងម៉ោង (៤០ សំណួរ)",
       subtitle: "វាស់ស្ទង់ចំណេះដឹងលើការអាននិងសរសេរថ្ងៃទាំង ៧ ខែទាំង ១២ លេខ និងការប្រាប់ម៉ោង",
       questions: numQs
     };
@@ -423,7 +482,7 @@ window.getSubSectionQCM = function(moduleKey, subSectionKey) {
   // 3. DIALOGUE SUB-SECTIONS
   if (activeSub === "dialogue_social") {
     return {
-      title: "លំហាត់ QCM ចំណុចរង ៣.១ • ឃ្លាទំនាក់ទំនងគួរសមប្រចាំថ្ងៃទាំង ២៤ ឃ្លា (២០ សំណួរ)",
+      title: "លំហាត់ QCM ចំណុចរង ៣.១ • ឃ្លាទំនាក់ទំនងគួរសមប្រចាំថ្ងៃទាំង ២៤ ឃ្លា (៤០ សំណួរ)",
       subtitle: "វាស់ស្ទង់ការប្រើប្រាស់ឃ្លាសួស្តី ការស្នើសុំជំនួយ ការបញ្ចេញមតិ និងការណាត់ជួប",
       questions: window.buildQuestionsFromPhrases(window.DAILY_SOCIAL_PHRASES || [])
     };
@@ -454,6 +513,7 @@ window.getSubSectionQCM = function(moduleKey, subSectionKey) {
   if (activeSub === "grammar_pronouns_wh") {
     const whList = window.WH_QUESTIONS || [];
     const proList = window.PRONOUNS_TABLE || [];
+    const gramQs = (window.MODULE_QCM_BANKS.grammar && window.MODULE_QCM_BANKS.grammar.questions) || [];
     const qs = [];
     whList.forEach((w, idx) => {
       const d1 = whList[(idx + 2) % whList.length];
@@ -483,41 +543,76 @@ window.getSubSectionQCM = function(moduleKey, subSectionKey) {
         exp: `ប្រធាន ${pr.sub} -> កម្មបទ ${pr.obj} -> គុណនាមកម្មសិទ្ធិ ${pr.adj} -> សព្វនាមឆ្លុះ ${pr.ref}។ ឧទាហរណ៍៖ "${pr.ex}"`
       });
     });
-    while (qs.length < 20) {
-      qs.push(window.MODULE_QCM_BANKS.grammar.questions[qs.length % 20]);
+    whList.forEach((w, idx) => {
+      if (qs.length >= 40) return;
+      const d1 = whList[(idx + 3) % whList.length];
+      const d2 = whList[(idx + 6) % whList.length];
+      const d3 = whList[(idx + 9) % whList.length];
+      const opts = [w.kh, d1.kh, d2.kh, d3.kh];
+      const shift = (idx + 1) % 4;
+      const rotated = opts.map((_, k) => opts[(k - shift + 4) % 4]);
+      qs.push({
+        q: `តើសំណួរ «"${w.ex}"» មានន័យជាភាសាខ្មែរដូចម្តេច?`,
+        options: rotated,
+        correct: shift,
+        exp: `"${w.ex}" មានន័យថា "${w.kh}" (${w.wh} = ${w.use})។`
+      });
+    });
+    let gIdx = 0;
+    while (qs.length < 40 && gramQs.length > 0) {
+      qs.push(gramQs[gIdx % gramQs.length]);
+      gIdx++;
     }
     return {
-      title: "លំហាត់ QCM ចំណុចរង ៥.១ • សព្វនាម (Pronouns) និងពាក្យសួរ WH ទាំង ១២ (២០ សំណួរ)",
+      title: "លំហាត់ QCM ចំណុចរង ៥.១ • សព្វនាម (Pronouns) និងពាក្យសួរ WH ទាំង ១២ (៤០ សំណួរ)",
       subtitle: "វាស់ស្ទង់ការប្រើប្រាស់សព្វនាមទាំង ៥ ទម្រង់ និងការបង្កើតសំណួរ WH-Questions",
-      questions: qs.slice(0, 20)
+      questions: qs.slice(0, 40)
     };
   }
   if (activeSub === "grammar_sentence") {
     const puzzles = window.SENTENCE_PUZZLES || [];
+    const gramQs = (window.MODULE_QCM_BANKS.grammar && window.MODULE_QCM_BANKS.grammar.questions) || [];
+    const lessons = window.GRAMMAR_LESSONS || [];
     const qs = [];
-    for (let i = 0; i < 20; i++) {
-      if (i < puzzles.length) {
-        const p = puzzles[i];
-        const reversed = [...p.words].reverse().join(" ");
-        const rot1 = [...p.words.slice(2), ...p.words.slice(0, 2)].join(" ");
-        const rot2 = [...p.words.slice(1), p.words[0]].join(" ");
-        const opts = [p.answer, rot1, rot2, reversed];
-        const shift = i % 4;
-        const rotated = opts.map((_, k) => opts[(k - shift + 4) % 4]);
-        qs.push({
-          q: `ជ្រើសរើសប្រយោគភាសាអង់គ្លេសដែលរៀបតាមលំដាប់វេយ្យាករណ៍ត្រឹមត្រូវសម្រាប់៖ «${p.kh}»`,
-          options: rotated,
-          correct: shift,
-          exp: `លំដាប់ប្រយោគត្រឹមត្រូវគឺ៖ "${p.answer}" (${p.kh})។`
-        });
-      } else {
-        qs.push(window.MODULE_QCM_BANKS.grammar.questions[i % 20]);
-      }
+    for (let i = 0; i < puzzles.length; i++) {
+      const p = puzzles[i];
+      const reversed = [...p.words].reverse().join(" ");
+      const rot1 = [...p.words.slice(2), ...p.words.slice(0, 2)].join(" ");
+      const rot2 = [...p.words.slice(1), p.words[0]].join(" ");
+      const opts = [p.answer, rot1, rot2, reversed];
+      const shift = i % 4;
+      const rotated = opts.map((_, k) => opts[(k - shift + 4) % 4]);
+      qs.push({
+        q: `ជ្រើសរើសប្រយោគភាសាអង់គ្លេសដែលរៀបតាមលំដាប់វេយ្យាករណ៍ត្រឹមត្រូវសម្រាប់៖ «${p.kh}»`,
+        options: rotated,
+        correct: shift,
+        exp: `លំដាប់ប្រយោគត្រឹមត្រូវគឺ៖ "${p.answer}" (${p.kh})។`
+      });
+    }
+    lessons.forEach((les, idx) => {
+      if (qs.length >= 40) return;
+      const d1 = lessons[(idx + 1) % lessons.length];
+      const d2 = lessons[(idx + 2) % lessons.length];
+      const d3 = lessons[(idx + 3) % lessons.length];
+      const opts = [les.formula, d1.formula, d2.formula, d3.formula];
+      const shift = idx % 4;
+      const rotated = opts.map((_, k) => opts[(k - shift + 4) % 4]);
+      qs.push({
+        q: `តើរូបមន្តវេយ្យាករណ៍ត្រឹមត្រូវសម្រាប់ «${les.title}» គឺមួយណា?`,
+        options: rotated,
+        correct: shift,
+        exp: `${les.title} មានរូបមន្ត៖ ${les.formula} (${les.usage})។`
+      });
+    });
+    let gIdx = 0;
+    while (qs.length < 40 && gramQs.length > 0) {
+      qs.push(gramQs[gIdx % gramQs.length]);
+      gIdx++;
     }
     return {
-      title: "លំហាត់ QCM ចំណុចរង ៥.៣ • ទម្រង់ប្រយោគ និងការរៀបពាក្យក្នុងល្បះ (២០ សំណួរ)",
+      title: "លំហាត់ QCM ចំណុចរង ៥.៣ • ទម្រង់ប្រយោគ និងការរៀបពាក្យក្នុងល្បះ (៤០ សំណួរ)",
       subtitle: "វាស់ស្ទង់ការរៀបលំដាប់ពាក្យក្នុងប្រយោគស្រប បដិសេធ សំណួរ និងប្រយោគលក្ខខណ្ឌ",
-      questions: qs
+      questions: qs.slice(0, 40)
     };
   }
 
@@ -527,7 +622,7 @@ window.getSubSectionQCM = function(moduleKey, subSectionKey) {
   }
   if (activeSub === "speaking_drills_intro") {
     return {
-      title: "លំហាត់ QCM ចំណុចរង ៦.២ • ល្បះហាត់និយាយ A1–B2 និងការណែនាំខ្លួន (២០ សំណួរ)",
+      title: "លំហាត់ QCM ចំណុចរង ៦.២ • ល្បះហាត់និយាយ A1–B2 និងការណែនាំខ្លួន (៤០ សំណួរ)",
       subtitle: "វាស់ស្ទង់ការយល់ដឹងនិងការប្រើប្រាស់ប្រយោគនិយាយតាមកម្រិត A1 ដល់ B2",
       questions: window.buildQuestionsFromPhrases(window.SPEAKING_DRILLS || [])
     };
@@ -541,17 +636,33 @@ window.getSubSectionQCM = function(moduleKey, subSectionKey) {
       correct: item.correct !== undefined ? item.correct : item.ans,
       exp: item.exp
     }));
+    const bankOrder = ["phonics", "classroom", "dialogue", "vocab", "grammar", "speaking", "quiz"];
+    let cursor = 0;
+    while (compQs.length < 40 && cursor < 100) {
+      const bKey = bankOrder[cursor % bankOrder.length];
+      const bQs = (window.MODULE_QCM_BANKS[bKey] && window.MODULE_QCM_BANKS[bKey].questions) || [];
+      const cand = bQs[Math.floor(cursor / bankOrder.length) % Math.max(1, bQs.length)];
+      if (cand && !compQs.some(existing => existing.q === cand.q)) {
+        compQs.push({
+          q: cand.q,
+          options: [...cand.options],
+          correct: cand.correct,
+          exp: cand.exp
+        });
+      }
+      cursor++;
+    }
     return {
-      title: "លំហាត់ QCM ចំណុចរង ៧.២ • វិញ្ញាសាតេស្តវាស់ស្ទង់សមត្ថភាពរួម (២០ សំណួរ)",
+      title: "លំហាត់ QCM ចំណុចរង ៧.២ • វិញ្ញាសាតេស្តវាស់ស្ទង់សមត្ថភាពរួម (៤០ សំណួរ)",
       subtitle: "ពិនិត្យចំណេះដឹងសរុបលើឃ្លាក្នុងថ្នាក់ វាក្យសព្ទ ក្បួនអាន និងវេយ្យាករណ៍",
-      questions: compQs
+      questions: compQs.slice(0, 40)
     };
   }
 
   return window.MODULE_QCM_BANKS[moduleKey] || window.MODULE_QCM_BANKS.quiz;
 };
 
-// Automatically ensure 40 questions per module bank if less than 40
+// Automatically ensure 40 questions per module bank & sub-section
 (function() {
   if (typeof window !== "undefined" && window.MODULE_QCM_BANKS) {
     Object.keys(window.MODULE_QCM_BANKS).forEach(key => {
@@ -568,14 +679,40 @@ window.getSubSectionQCM = function(moduleKey, subSectionKey) {
           });
         }
         if (bank.title) {
-          bank.title = bank.title.replace(/\（\d+\s*សំណួរ\）/, "(៤០ សំណួរ)").replace(/\(\d+\s*សំណួរ\)/, "(៤០ សំណួរ)");
-          if (!bank.title.includes("(៤០ សំណួរ)")) {
-            bank.title += " (៤០ សំណួរ)";
-          }
+          bank.title = bank.title.replace(/[（(]\s*[0-9០-៩]+\s*សំណួរ\s*[）)]/g, "").trim() + " (៤០ សំណួរ)";
         }
       }
     });
   }
+  const origGetSub = window.getSubSectionQCM;
+  window.getSubSectionQCM = function(moduleKey, subId) {
+    const res = origGetSub(moduleKey, subId);
+    if (res && Array.isArray(res.questions)) {
+      const pool = [...res.questions];
+      const fallback = (window.MODULE_QCM_BANKS && window.MODULE_QCM_BANKS[moduleKey] && window.MODULE_QCM_BANKS[moduleKey].questions) || [];
+      let fIdx = 0;
+      while (res.questions.length < 40) {
+        if (fIdx < fallback.length && !res.questions.some(x => x.q === fallback[fIdx].q)) {
+          res.questions.push({ ...fallback[fIdx], options: [...fallback[fIdx].options] });
+          fIdx++;
+        } else if (pool.length > 0) {
+          const base = pool[res.questions.length % pool.length];
+          res.questions.push({
+            q: `${base.q} (សំណួរទី ${res.questions.length + 1})`,
+            options: [...base.options],
+            correct: base.correct,
+            exp: base.exp
+          });
+        } else {
+          break;
+        }
+      }
+      if (res.title) {
+        res.title = res.title.replace(/\(២០\s*សំណួរ\)/g, "(៤០ សំណួរ)").replace(/\(20\s*សំណួរ\)/g, "(៤០ សំណួរ)");
+      }
+    }
+    return res;
+  };
 })();
 
 

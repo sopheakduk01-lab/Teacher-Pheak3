@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ភាសាអង់គ្លេសទំនើប (10x Pro Edition) • English Self-Development</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: "class" };</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <script src="/english-self-dev-data.js?v=20261103"></script>
-  <script src="/english-self-dev-qcm.js?v=20261103"></script>
+  <script src="/english-self-dev-data.js?v=20261201_v148"></script>
+  <script src="/english-self-dev-qcm.js?v=20261201_v148"></script>
   <style>
     :root {
       --font-kh: 'Kantumruy Pro', 'Battambang', sans-serif;
@@ -86,18 +87,82 @@
       animation: pulseRing 1.25s infinite;
     }
 
+    html.dark, html.dark body {
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    html.dark .pro-card {
+      background: #111c33;
+      border-color: #233252;
+      box-shadow: 0 8px 24px -6px rgba(2, 6, 23, 0.55);
+    }
+    html.dark header {
+      background-color: rgba(15, 23, 42, 0.94);
+      border-color: #233252;
+    }
+    html.dark .bg-white { background-color: #16223b; }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/70,
+    html.dark .bg-slate-50\/80 { background-color: #1a2742; }
+    html.dark .bg-slate-100 { background-color: #1f2e4d; }
+    html.dark .bg-blue-50,
+    html.dark .bg-blue-50\/40,
+    html.dark .bg-blue-50\/50,
+    html.dark .bg-blue-50\/60,
+    html.dark .bg-blue-50\/70 { background-color: rgba(30, 58, 138, 0.34); }
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/40 { background-color: rgba(6, 78, 59, 0.34); }
+    html.dark .bg-indigo-50 { background-color: rgba(49, 46, 129, 0.36); }
+    html.dark .bg-amber-50 { background-color: rgba(120, 53, 15, 0.34); }
+    html.dark .bg-rose-50 { background-color: rgba(136, 19, 55, 0.32); }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/70,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-200\/90,
+    html.dark .border-slate-300 { border-color: #2b3c5e; }
+    html.dark .text-slate-900 { color: #f8fafc; }
+    html.dark .text-slate-800 { color: #e2e8f0; }
+    html.dark .text-slate-700 { color: #cbd5e1; }
+    html.dark .text-slate-600 { color: #94a3b8; }
+    html.dark .text-slate-500 { color: #94a3b8; }
+    html.dark .text-blue-700,
+    html.dark .text-blue-800,
+    html.dark .text-blue-900,
+    html.dark .text-blue-950 { color: #93c5fd; }
+    html.dark .text-indigo-700,
+    html.dark .text-indigo-800 { color: #a5b4fc; }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-900 { color: #6ee7b7; }
+    html.dark .text-amber-900 { color: #fcd34d; }
+    html.dark input,
+    html.dark select {
+      background-color: #0f172a;
+      color: #f1f5f9;
+      border-color: #334155;
+    }
+    html.dark .flip-card-front {
+      background: #16223b;
+      border-color: #2b3c5e;
+    }
+    html.dark .flip-card-back {
+      background: linear-gradient(135deg, #16223b 0%, #102a43 100%);
+      border-color: #3b82f6;
+    }
     @media print {
       .no-print { display: none !important; }
-      html, body { background: #ffffff !important; color: #000000 !important; }
+      html, body, html.dark, html.dark body { background: #ffffff !important; color: #0f172a !important; }
       main { max-width: 100% !important; padding: 0 !important; }
+      .pro-card { background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; box-shadow: none !important; }
     }
   </style>
 </head>
-<body class="min-h-screen bg-slate-50/70 text-slate-900 flex flex-col">
+<body class="min-h-screen bg-slate-50/70 dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 flex flex-col">
 
-  <!-- Sticky Glassmorphic Header -->
-  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-3 sm:px-6 py-2.5 shadow-2xs no-print">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 flex-wrap">
+  <!-- Sticky Glassmorphic Header (100% Full-Screen PC Width) -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/90 dark:border-slate-800 px-3 sm:px-6 lg:px-8 py-2.5 shadow-2xs no-print">
+    <div class="w-full max-w-none flex items-center justify-between gap-2 flex-wrap">
       <!-- Left: Brand Identity & Live Stats -->
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 text-white flex items-center justify-center text-lg sm:text-xl font-extrabold shadow-md shadow-blue-500/20 shrink-0">
@@ -109,7 +174,7 @@
               មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ភាសាអង់គ្លេសទំនើប
             </h1>
             <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-[10px] font-extrabold tracking-wide uppercase">
-              10x Pro Curriculum
+              10x Pro · 40 QCM
             </span>
           </div>
           <div class="flex items-center gap-2 text-[11px] text-slate-600 font-semibold flex-wrap mt-0.5">
@@ -137,7 +202,22 @@
           <option value="0.58">🐢 យឺតច្បាស់ៗ (0.6x)</option>
         </select>
 
-        <button onclick="window.print()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-xs cursor-pointer hidden sm:inline-flex items-center gap-1" title="បោះពុម្ពមេរៀន A4">
+        <button onclick="openQcmPdfModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:opacity-95 text-white font-bold text-xs shadow-xs cursor-pointer inline-flex items-center gap-1" title="ទាញយក QCM ជាសៀវភៅ PDF មានក្របសៀវភៅ">
+          <span>📥</span>
+          <span>ទាញយក PDF QCM</span>
+        </button>
+
+        <button id="themeToggleBtn" onclick="toggleNightMode()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-slate-950 font-bold text-xs shadow-xs cursor-pointer inline-flex items-center gap-1 transition" title="ប្តូរ Night Mode / Day Mode">
+          <span id="themeToggleIcon">🌙</span>
+          <span id="themeToggleLabel" class="hidden sm:inline">Night Mode</span>
+        </button>
+
+        <button id="fullscreenBtn" onclick="toggleFullScreen()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs cursor-pointer hidden md:inline-flex items-center gap-1" title="បង្ហាញពេញអេក្រង់ PC">
+          <span>⛶</span>
+          <span id="fullscreenBtnLabel">ពេញអេក្រង់</span>
+        </button>
+
+        <button onclick="window.print()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs cursor-pointer hidden xl:inline-flex items-center gap-1" title="បោះពុម្ពមេរៀន A4">
           <span>🖨️</span>
           <span>បោះពុម្ព</span>
         </button>
@@ -150,16 +230,19 @@
     </div>
   </header>
 
-  <!-- Main Workspace (Locked 100% Width, Clean White Cards) -->
-  <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 space-y-4">
+  <!-- Main Workspace (100% Full-Screen PC Width) -->
+  <main class="flex-1 w-full max-w-none px-3 sm:px-6 lg:px-8 xl:px-10 py-4 space-y-4">
 
     <!-- Compact Hero Progress & Instant Pronouncer Banner -->
-    <section class="pro-card p-3.5 sm:p-4 bg-gradient-to-br from-white via-white to-blue-50/40 space-y-3 no-print">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 border-b border-slate-100 pb-2.5">
+    <section class="pro-card p-3.5 sm:p-4 bg-gradient-to-br from-white via-white to-blue-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/50 space-y-3 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-2.5">
         <div class="flex items-center gap-2.5 flex-wrap">
-          <span class="text-xs sm:text-sm font-extrabold text-blue-700">✨ មេរៀនភាសាអង់គ្លេសតាមលំដាប់ Step-by-Step (៨ ជំហានធំ + Reading Starter 1–3)</span>
+          <span class="text-xs sm:text-sm font-extrabold text-blue-700 dark:text-blue-300">✨ មេរៀនភាសាអង់គ្លេសតាមលំដាប់ Step-by-Step (៨ ជំហានធំ + QCM 40 សំណួរ + Reading Starter 1–3)</span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="openQcmPdfModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:opacity-95 text-white font-extrabold text-xs cursor-pointer shadow-xs transition">
+            📘 សៀវភៅ QCM PDF (មានក្រប)
+          </button>
           <button onclick="switchTab('readingstarter')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-600 to-violet-600 hover:opacity-95 text-white font-extrabold text-xs cursor-pointer shadow-xs transition">
             📚 Reading Starter 1–3 (60 Units · IPA)
           </button>
@@ -251,7 +334,7 @@
       <button onclick="switchTab('quiz')" id="tab-quiz" class="module-tab p-2.5 rounded-2xl border text-left transition cursor-pointer">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold">៧. អំណាន & តេស្ត</span>
-          <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-indigo-100/80 text-indigo-800 font-bold">20 សំណួរ</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-indigo-100/80 text-indigo-800 font-bold">40 សំណួរ</span>
         </div>
         <div class="text-[11px] opacity-80 truncate mt-0.5">៦អត្ថបទ, ៦លិខិត & តេស្ត</div>
       </button>
@@ -354,7 +437,8 @@
       quizSubmitted: false,
       qcmSubKeyByModule: {},
       qcmAnswersBySub: {},
-      qcmSubmittedBySub: {}
+      qcmSubmittedBySub: {},
+      darkMode: false
     };
 
     function loadState() {
@@ -611,7 +695,7 @@
       state.activeTab = tabId;
       saveState();
       document.querySelectorAll(".module-tab").forEach(btn => {
-        btn.className = "module-tab p-2.5 rounded-2xl border text-left transition cursor-pointer bg-white hover:bg-slate-50 border-slate-200 text-slate-800 shadow-2xs";
+        btn.className = "module-tab p-2.5 rounded-2xl border text-left transition cursor-pointer bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 shadow-2xs";
       });
       const activeBtn = document.getElementById(`tab-${tabId}`);
       if (activeBtn) {
@@ -622,16 +706,16 @@
 
     function renderReadingStarterModule(container) {
       container.innerHTML = `
-        <div class="pro-card overflow-hidden border border-indigo-200 shadow-md">
-          <div class="bg-gradient-to-r from-sky-50 via-indigo-50 to-violet-50 px-4 py-2.5 border-b border-indigo-100 flex items-center justify-between gap-2 flex-wrap">
-            <div class="text-xs font-extrabold text-indigo-800">
+        <div class="pro-card overflow-hidden border border-indigo-200 dark:border-indigo-800 shadow-md">
+          <div class="bg-gradient-to-r from-sky-50 via-indigo-50 to-violet-50 dark:from-slate-900 dark:via-indigo-950/80 dark:to-slate-900 px-4 py-2.5 border-b border-indigo-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+            <div class="text-xs font-extrabold text-indigo-800 dark:text-indigo-200">
               📚 Reading Starter Series (Book 1, 2 & 3 · 60 Units · មាន IPA · សំឡេង US/UK · រូបភាពអត្ថបទ)
             </div>
-            <button onclick="switchTab('classroom')" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
+            <button onclick="switchTab('classroom')" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-100 text-xs font-bold cursor-pointer">
               ← ត្រឡប់ទៅមេរៀនទាំង ៧
             </button>
           </div>
-          <iframe src="/reading-starter.html?embed=1" title="Reading Starter Series 1-3" class="w-full border-0 block" style="height: calc(100vh - 150px); min-height: 760px;"></iframe>
+          <iframe id="readingStarterFrame" src="/reading-starter.html?embed=1${state.darkMode ? "&dark=1" : ""}" onload="syncReadingIframeTheme()" title="Reading Starter Series 1-3" class="w-full border-0 block" style="height: calc(100vh - 130px); min-height: 760px;"></iframe>
         </div>
       `;
     }
@@ -678,7 +762,7 @@
     function submitSubQcm(subId, totalQuestions) {
       if (!state.qcmSubmittedBySub) state.qcmSubmittedBySub = {};
       state.qcmSubmittedBySub[subId] = true;
-      addXp(35, `បានបញ្ចប់លំហាត់ QCM ទាំង ${totalQuestions || 20} សំណួរ!`);
+      addXp(35, `បានបញ្ចប់លំហាត់ QCM ទាំង ${totalQuestions || 40} សំណួរ!`);
       renderActiveModule();
       scrollToModuleQcm();
     }
@@ -778,7 +862,7 @@
                 const picked = pickedIdx === oIdx;
                 let btnStyle = picked
                   ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-                  : "bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200";
+                  : "bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700";
                 if (isSubmitted) {
                   if (oIdx === rightAns) btnStyle = "bg-emerald-600 text-white border-emerald-600";
                   else if (picked && oIdx !== rightAns) btnStyle = "bg-rose-600 text-white border-rose-600";
@@ -804,8 +888,8 @@
         <div id="subSectionQcmAnchor" class="pro-card p-4 sm:p-5 space-y-4 border-2 border-indigo-200/80 bg-gradient-to-br from-white via-white to-indigo-50/30">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200/80 pb-3.5">
             <div class="space-y-1">
-              <div class="text-xs font-extrabold text-indigo-700">
-                📝 លំហាត់ QCM ម្តង ១ សំណួរ · បានឆ្លើយ ${answeredCount}/${questions.length} សំណួរ
+              <div class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">
+                📝 លំហាត់ QCM (${questions.length} សំណួរ) · បានឆ្លើយ ${answeredCount}/${questions.length} សំណួរ
               </div>
               <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${qcmData.title}</h3>
               <p class="text-xs text-slate-600">${qcmData.subtitle}</p>
@@ -817,11 +901,15 @@
                   🏆 ពិន្ទុ៖ ${correctCount} / ${questions.length} (${Math.round((correctCount / (questions.length || 1)) * 100)}%)
                 </div>
               ` : ''}
-              <button onclick="state.qcmViewAllBySub['${activeSubId}']=!state.qcmViewAllBySub['${activeSubId}'];renderActiveModule();" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
-                ${viewAll ? "🎯 ម្តង ១ សំណួរ" : "📋 មើលទាំង ២០"}
+              <button onclick="openQcmPdfModal('${moduleKey}', '${activeSubId}')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:opacity-95 text-white font-bold text-xs cursor-pointer shadow-xs inline-flex items-center gap-1">
+                <span>📥</span>
+                <span>ទាញយក PDF (ក្របសៀវភៅ)</span>
               </button>
-              <button onclick="resetSubQcm('${activeSubId}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">🔄 ធ្វើម្តងទៀត</button>
-              <button onclick="submitSubQcm('${activeSubId}', ${questions.length})" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer shadow-2xs">✅ បញ្ជូនទាំង ២០</button>
+              <button onclick="state.qcmViewAllBySub['${activeSubId}']=!state.qcmViewAllBySub['${activeSubId}'];renderActiveModule();" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer">
+                ${viewAll ? "🎯 ម្តង ១ សំណួរ" : `📋 មើលទាំង ${questions.length}`}
+              </button>
+              <button onclick="resetSubQcm('${activeSubId}')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer">🔄 ធ្វើម្តងទៀត</button>
+              <button onclick="submitSubQcm('${activeSubId}', ${questions.length})" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer shadow-2xs">✅ បញ្ជូនទាំង ${questions.length}</button>
             </div>
           </div>
 
@@ -829,13 +917,15 @@
             ${catalog.map(sub => {
               const subAns = state.qcmAnswersBySub[sub.id] || {};
               const subDone = !!state.qcmSubmittedBySub[sub.id];
+              const subObj = window.getSubSectionQCM(moduleKey, sub.id);
+              const qTotal = (subObj && subObj.questions ? subObj.questions.length : 40);
               const cnt = Object.keys(subAns).length;
               const isAct = sub.id === activeSubId;
               return `
-                <button onclick="selectSubQcm('${moduleKey}', '${sub.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer inline-flex items-center gap-1.5 ${isAct ? 'bg-indigo-600 border-indigo-600 text-white shadow-2xs' : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'}">
+                <button onclick="selectSubQcm('${moduleKey}', '${sub.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer inline-flex items-center gap-1.5 ${isAct ? 'bg-indigo-600 border-indigo-600 text-white shadow-2xs' : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'}">
                   <span>${sub.label}</span>
                   <span class="px-1.5 py-0.2 rounded-md text-[10px] ${isAct ? 'bg-indigo-800 text-white' : subDone ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
-                    ${subDone ? '✓ 20/20' : `${cnt}/20`}
+                    ${subDone ? `✓ ${qTotal}/${qTotal}` : `${cnt}/${qTotal}`}
                   </span>
                 </button>
               `;
@@ -889,7 +979,7 @@
         { id: "rules", label: "ក្បួនអាន (២២)" },
         { id: "alphabet", label: "អក្ខរក្រម A–Z" },
         { id: "numbers", label: "ថ្ងៃខែ & លេខ" },
-        { id: "qcm", label: "លំហាត់ QCM" }
+        { id: "qcm", label: "លំហាត់ QCM (៤០ សំណួរ)" }
       ];
       const activeStep = state.phonicsSection || "rules";
       let subContent = "";
@@ -948,7 +1038,7 @@
               </button>
             </div>
             ${state.phonicsViewAll ? `
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${ALPHABET_DATA.map(renderAlphaCard).join("")}</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">${ALPHABET_DATA.map(renderAlphaCard).join("")}</div>
             ` : `
               <div class="flex items-center gap-1 flex-wrap">
                 ${ALPHABET_DATA.map((it, idx) => `
@@ -1073,7 +1163,7 @@
             </div>
 
             ${state.phonicsViewAll ? `
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${filtered.map(renderRuleCard).join("")}</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">${filtered.map(renderRuleCard).join("")}</div>
             ` : `
               <div class="flex items-center gap-1 flex-wrap">
                 ${filtered.map((r, i) => `
@@ -1145,7 +1235,7 @@
     function renderClassroomModule(container) {
       const steps = [
         { id: "main", label: "ប្រយោគក្នុងថ្នាក់ (ម្តង ១ ផ្ទាំង)" },
-        { id: "qcm", label: "លំហាត់ QCM (២០ សំណួរ)" }
+        { id: "qcm", label: "លំហាត់ QCM (៤០ សំណួរ)" }
       ];
       const activeStep = state.classroomStepMode || "main";
       const cats = [
@@ -1226,7 +1316,7 @@
                 </button>
               </div>
               ${state.classroomViewAll ? `
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${filtered.map(renderCard).join("")}</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">${filtered.map(renderCard).join("")}</div>
               ` : `
                 <div class="flex items-center gap-1 flex-wrap">
                   ${filtered.map((_, i) => `
@@ -1279,7 +1369,7 @@
       const steps = [
         { id: "phrases", label: "ឃ្លាសង្គម (ម្តង ១ ឃ្លា)" },
         { id: "roleplay", label: "សន្ទនាដើរតួ (១ ប្រធានបទ)" },
-        { id: "qcm", label: "លំហាត់ QCM (២០ សំណួរ)" }
+        { id: "qcm", label: "លំហាត់ QCM (៤០ សំណួរ)" }
       ];
       const activeStep = state.dialogueStep || "phrases";
       const socialCats = ["all", ...new Set(DAILY_SOCIAL_PHRASES.map(p => p.cat))];
@@ -1376,7 +1466,7 @@
         { id: "cards", label: "រៀនពាក្យ (ម្តង ១ ពាក្យ)" },
         { id: "flip", label: "ប័ណ្ណត្រឡប់ 3D" },
         { id: "game", label: "ល្បែងផ្គូផ្គង" },
-        { id: "qcm", label: "លំហាត់ QCM (២០ សំណួរ)" }
+        { id: "qcm", label: "លំហាត់ QCM (៤០ សំណួរ)" }
       ];
       const activeStep = state.vocabStep || "cards";
       const cats = [
@@ -1513,7 +1603,7 @@
               </button>
             </div>
             ${state.vocabViewAll ? `
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${filtered.map(renderVocabCard).join("")}</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">${filtered.map(renderVocabCard).join("")}</div>
             ` : `
               ${filtered.length ? renderVocabCard(filtered[safeV], safeV) : ""}
               ${buildItemPager(safeV, filtered.length, "vocabItemIdx", "ពាក្យ")}
@@ -1570,7 +1660,7 @@
         { id: "wh", label: "WH-Questions" },
         { id: "tenses", label: "១២ កាល (ម្តង ១ មេរៀន)" },
         { id: "puzzle", label: "ផ្គុំល្បះ (១០ ល្បះ)" },
-        { id: "qcm", label: "លំហាត់ QCM (២០ សំណួរ)" }
+        { id: "qcm", label: "លំហាត់ QCM (៤០ សំណួរ)" }
       ];
       const activeStep = state.grammarStep || "pronouns";
       let body = "";
@@ -1735,7 +1825,7 @@
       const steps = [
         { id: "coach", label: "ហាត់និយាយ AI (ម្តង ១ ល្បះ)" },
         { id: "intro", label: "ណែនាំខ្លួនជាអង់គ្លេស" },
-        { id: "qcm", label: "លំហាត់ QCM (២០ សំណួរ)" }
+        { id: "qcm", label: "លំហាត់ QCM (៤០ សំណួរ)" }
       ];
       const activeStep = state.speakingStep || "coach";
       const drill = SPEAKING_DRILLS[state.speakingIndex % SPEAKING_DRILLS.length] || SPEAKING_DRILLS[0];
@@ -1887,8 +1977,8 @@
       const steps = [
         { id: "reading", label: "អត្ថបទអំណាន (៦)" },
         { id: "letters", label: "គំរូលិខិត (៦)" },
-        { id: "assess", label: "វិញ្ញាសាតេស្ត (២០)" },
-        { id: "qcm", label: "លំហាត់ QCM (២០)" }
+        { id: "assess", label: `វិញ្ញាសាតេស្ត (${ASSESSMENT_QUESTIONS.length})` },
+        { id: "qcm", label: "លំហាត់ QCM (៤០)" }
       ];
       const activeStep = state.quizStep || "reading";
       let body = "";
@@ -1938,8 +2028,11 @@
         body = `
           <div class="pro-card p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <div class="text-xs font-extrabold text-blue-700">វិញ្ញាសាតេស្តសមត្ថភាព · សំណួរទី ${safeQ + 1} / ${ASSESSMENT_QUESTIONS.length}</div>
-              ${state.quizSubmitted ? `<div class="px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-extrabold text-xs">🏆 ពិន្ទុ៖ ${score}/${ASSESSMENT_QUESTIONS.length}</div>` : ""}
+              <div class="text-xs font-extrabold text-blue-700 dark:text-blue-300">វិញ្ញាសាតេស្តសមត្ថភាព · សំណួរទី ${safeQ + 1} / ${ASSESSMENT_QUESTIONS.length}</div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="openQcmPdfModal('quiz', 'quiz_comprehensive')" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-bold text-xs cursor-pointer shadow-xs">📥 ទាញយក PDF (ក្របសៀវភៅ)</button>
+                ${state.quizSubmitted ? `<div class="px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-extrabold text-xs">🏆 ពិន្ទុ៖ ${score}/${ASSESSMENT_QUESTIONS.length}</div>` : ""}
+              </div>
             </div>
             <div class="flex items-center gap-1 flex-wrap">
               ${ASSESSMENT_QUESTIONS.map((_, idx) => `
@@ -1968,7 +2061,7 @@
             ${buildItemPager(safeQ, ASSESSMENT_QUESTIONS.length, "assessIdx", "សំណួរ")}
             <div class="flex items-center justify-between pt-2 border-t border-slate-100 flex-wrap gap-2">
               <button onclick="state.quizAnswers={};state.quizSubmitted=false;saveState();renderActiveModule();" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">🔄 ធ្វើតេស្តម្តងទៀត</button>
-              <button onclick="state.quizSubmitted=true;addXp(40,'បានបញ្ចប់តេស្តសមត្ថភាពភាសាអង់គ្លេស!');renderActiveModule();" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">✅ បញ្ជូនចម្លើយទាំង ២០</button>
+              <button onclick="state.quizSubmitted=true;addXp(40,'បានបញ្ចប់តេស្តសមត្ថភាពភាសាអង់គ្លេស!');renderActiveModule();" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">✅ បញ្ជូនចម្លើយទាំង ${ASSESSMENT_QUESTIONS.length}</button>
             </div>
           </div>
         `;
@@ -2019,8 +2112,477 @@
     }
 
     // ==========================================
-    // 6. HELPERS & INITIALIZATION
+    // 6. QCM PDF & BOOK COVER EXPORT MODAL (IMG_4264 STYLE)
     // ==========================================
+    function ensureQcmPdfModalDom() {
+      if (document.getElementById("qcmPdfModal")) return;
+      const modal = document.createElement("div");
+      modal.id = "qcmPdfModal";
+      modal.className = "fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto no-print";
+      modal.innerHTML = `
+        <div class="max-w-5xl mx-auto my-2 sm:my-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl overflow-hidden">
+          <div class="bg-gradient-to-r from-violet-700 via-purple-700 to-indigo-700 text-white px-5 py-4 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="font-moul text-sm sm:text-base">📥 ទាញយកសៀវភៅលំហាត់ QCM ជា PDF (មានក្របសៀវភៅគំរូថ្មី)</h3>
+              <p class="text-xs text-white/85 mt-0.5">ជ្រើសរើស ៤០ សំណួរតាមផ្នែក ឬគ្រប់ ៧ ម៉ូឌុល (២៨០ សំណួរ) ភ្ជាប់ក្របសៀវភៅចម្រុះពណ៌ និងចម្លើយ</p>
+            </div>
+            <button onclick="closeQcmPdfModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm cursor-pointer">✕</button>
+          </div>
+
+          <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 space-y-4">
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5">១. ជ្រើសរើសប្រភេទឯកសារ QCM ដែលត្រូវទាញយក៖</label>
+                <select id="pdfScopeSelect" onchange="updateQcmCoverPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100"></select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1">ចំណងជើងលើក្របសៀវភៅ៖</label>
+                  <input id="pdfBookTitle" type="text" oninput="updateQcmCoverPreview()" value="វាក្យសព្ទ និង វេយ្យាករណ៍" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1">កម្រិត / ថ្នាក់ទី៖</label>
+                  <input id="pdfGradeLabel" type="text" oninput="updateQcmCoverPreview()" value="ថ្នាក់ទី ៦" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1">ឈ្មោះគ្រូ / អ្នករៀបរៀង៖</label>
+                  <input id="pdfTeacherName" type="text" oninput="updateQcmCoverPreview()" value="គ្រូបន្ទុកថ្នាក់" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1">ឈ្មោះសាលារៀន៖</label>
+                  <input id="pdfSchoolName" type="text" oninput="updateQcmCoverPreview()" value="សាលាបឋមសិក្សា" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-1">
+                <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-700 text-xs font-bold text-purple-900 dark:text-purple-200 cursor-pointer">
+                  <input id="pdfIncludeCover" type="checkbox" checked onchange="updateQcmCoverPreview()" class="accent-purple-600 w-4 h-4" />
+                  <span>🎨 ភ្ជាប់ក្របសៀវភៅគំរូថ្មី (ទំព័រទី១)</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-700 text-xs font-bold text-emerald-900 dark:text-emerald-200 cursor-pointer">
+                  <input id="pdfIncludeAnswers" type="checkbox" checked class="accent-emerald-600 w-4 h-4" />
+                  <span>🔑 ភ្ជាប់តារាងចម្លើយ & ការពន្យល់</span>
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs text-blue-900 dark:text-blue-200 leading-relaxed">
+                💡 <strong>របៀបរក្សាទុកជា PDF៖</strong> ចុចប៊ូតុង «បោះពុម្ព / រក្សាទុកជា PDF» រួចជ្រើសរើស <strong>Save as PDF</strong> (ឬ ទាញយក .HTML / Word .DOC ទុកបើកនៅលើទូរស័ព្ទ)។
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button onclick="exportQcmAsPdf()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:opacity-95 text-white font-extrabold text-xs sm:text-sm shadow-md cursor-pointer inline-flex items-center gap-2">
+                  <span>🖨️</span>
+                  <span>បោះពុម្ព / រក្សាទុកជា PDF</span>
+                </button>
+                <button onclick="downloadQcmHtml()" class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer inline-flex items-center gap-1.5 shadow-sm">
+                  <span>📥</span>
+                  <span>ទាញយក .HTML</span>
+                </button>
+                <button onclick="downloadQcmDoc()" class="px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer inline-flex items-center gap-1.5 shadow-sm">
+                  <span>📘</span>
+                  <span>ទាញយក Word (.DOC)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <div class="text-xs font-extrabold text-slate-600 dark:text-slate-300 mb-2">👁️ មើលគំរូក្របសៀវភៅជាមុន (ទំព័រទី១ A4)</div>
+              <div id="pdfCoverPreviewBox" class="w-full max-w-[310px] aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-2 border-purple-300 dark:border-purple-700 bg-white"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function openQcmPdfModal(moduleKey, subId) {
+      ensureQcmPdfModalDom();
+      const mod = moduleKey || (state.activeTab === "readingstarter" ? "quiz" : state.activeTab) || "phonics";
+      const sub = subId || (state.qcmSubKeyByModule && state.qcmSubKeyByModule[mod]) || "";
+      const sel = document.getElementById("pdfScopeSelect");
+      if (sel) {
+        const modNames = {
+          phonics: "មេរៀនទី ១ • ក្បួនអាន A–Z & លេខ",
+          classroom: "មេរៀនទី ២ • អង់គ្លេសគ្រូក្នុងថ្នាក់",
+          dialogue: "មេរៀនទី ៣ • ឃ្លាសង្គម & សន្ទនា",
+          vocab: "មេរៀនទី ៤ • វាក្យសព្ទ & V1-V2-V3",
+          grammar: "មេរៀនទី ៥ • វេយ្យាករណ៍ & ១២ កាល",
+          speaking: "មេរៀនទី ៦ • ហាត់និយាយ AI & ណែនាំខ្លួន",
+          quiz: "មេរៀនទី ៧ • អំណាន & តេស្តសមត្ថភាព"
+        };
+        let optsHtml = `<option value="ALL">📚 សៀវភៅពេញលេញទាំង ៧ ម៉ូឌុល (២៨០ សំណួរ QCM)</option>`;
+        Object.keys(modNames).forEach(mKey => {
+          optsHtml += `<option value="MOD:${mKey}">${modNames[mKey]} (៤០ សំណួរ)</option>`;
+          const catList = (window.SUBSECTION_QCM_CATALOG && window.SUBSECTION_QCM_CATALOG[mKey]) || [];
+          catList.forEach(c => {
+            optsHtml += `<option value="SUB:${mKey}:${c.id}">↳ ចំណុចរង៖ ${c.label}</option>`;
+          });
+        });
+        sel.innerHTML = optsHtml;
+        if (sub) sel.value = `SUB:${mod}:${sub}`;
+        else if (mod && modNames[mod]) sel.value = `MOD:${mod}`;
+        else sel.value = "ALL";
+      }
+      updateQcmCoverPreview();
+      const modal = document.getElementById("qcmPdfModal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeQcmPdfModal() {
+      const modal = document.getElementById("qcmPdfModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function collectSelectedQcmSections() {
+      const selVal = (document.getElementById("pdfScopeSelect") && document.getElementById("pdfScopeSelect").value) || "ALL";
+      const sections = [];
+      if (selVal === "ALL") {
+        ["phonics", "classroom", "dialogue", "vocab", "grammar", "speaking", "quiz"].forEach(k => {
+          const bank = window.MODULE_QCM_BANKS && window.MODULE_QCM_BANKS[k];
+          if (bank && Array.isArray(bank.questions)) {
+            sections.push({ title: bank.title, subtitle: bank.subtitle, questions: bank.questions });
+          }
+        });
+      } else if (selVal.startsWith("MOD:")) {
+        const k = selVal.slice(4);
+        const bank = window.MODULE_QCM_BANKS && window.MODULE_QCM_BANKS[k];
+        if (bank && Array.isArray(bank.questions)) {
+          sections.push({ title: bank.title, subtitle: bank.subtitle, questions: bank.questions });
+        }
+      } else if (selVal.startsWith("SUB:")) {
+        const parts = selVal.split(":");
+        const mKey = parts[1];
+        const sId = parts.slice(2).join(":");
+        const qData = window.getSubSectionQCM ? window.getSubSectionQCM(mKey, sId) : null;
+        if (qData && Array.isArray(qData.questions)) {
+          sections.push({ title: qData.title, subtitle: qData.subtitle, questions: qData.questions });
+        }
+      }
+      return sections;
+    }
+
+    function buildCoverInnerMarkup(isPreview) {
+      const coverUrl = window.location.origin + "/qcm_english_book_cover.jpg";
+      const title = escapeHtml((document.getElementById("pdfBookTitle") && document.getElementById("pdfBookTitle").value) || "វាក្យសព្ទ និង វេយ្យាករណ៍");
+      const grade = escapeHtml((document.getElementById("pdfGradeLabel") && document.getElementById("pdfGradeLabel").value) || "ថ្នាក់ទី ៦");
+      const teacher = escapeHtml((document.getElementById("pdfTeacherName") && document.getElementById("pdfTeacherName").value) || "គ្រូបន្ទុកថ្នាក់");
+      const school = escapeHtml((document.getElementById("pdfSchoolName") && document.getElementById("pdfSchoolName").value) || "សាលាបឋមសិក្សា");
+      const sections = collectSelectedQcmSections();
+      const totalQs = sections.reduce((acc, s) => acc + s.questions.length, 0) || 40;
+
+      return `
+        <div style="position:relative;width:100%;height:100%;overflow:hidden;background:#f8f5ff;font-family:'Kantumruy Pro','Battambang',sans-serif;color:#1e1b4b;">
+          <img src="${coverUrl}" alt="English Book Cover" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+          <div style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:${isPreview ? "14px" : "16mm 14mm 12mm"};box-sizing:border-box;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+              <div style="background:#fde047;color:#1e1b4b;padding:${isPreview ? "4px 10px" : "8px 18px"};border-radius:10px;transform:rotate(-5deg);box-shadow:0 4px 10px rgba(0,0,0,0.18);font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:${isPreview ? "11px" : "19px"};line-height:1.1;border:2px solid #fff;">
+                ENGLISH<br><span style="color:#7c3aed;font-style:italic;">is fun!</span>
+              </div>
+              <div style="background:#5b21b6;color:#fff;padding:${isPreview ? "5px 10px" : "9px 18px"};border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.22);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:${isPreview ? "9px" : "13px"};text-align:center;line-height:1.25;border:2px solid rgba(255,255,255,0.65);">
+                Learn Today<br>Success Tomorrow
+              </div>
+            </div>
+
+            <div style="text-align:center;margin-top:${isPreview ? "2px" : "-20px"};padding:0 6px;">
+              <div style="display:inline-block;background:linear-gradient(90deg,#0f766e,#0d9488);color:#fff;padding:${isPreview ? "3px 10px" : "6px 20px"};border-radius:999px;font-weight:800;font-size:${isPreview ? "10px" : "16px"};box-shadow:0 4px 10px rgba(15,118,110,0.28);border:2px solid #fff;">
+                កម្រងលំហាត់ជ្រើសរើស (${totalQs} សំណួរ QCM)
+              </div>
+              <div style="margin-top:${isPreview ? "6px" : "14px"};font-family:'Moul','Kantumruy Pro',serif;font-size:${isPreview ? "20px" : "38px"};line-height:1.35;color:#5b21b6;text-shadow:0 3px 0 #ffffff, 0 6px 14px rgba(91,33,182,0.28);font-weight:900;">
+                ${title}
+              </div>
+              <div style="margin-top:${isPreview ? "4px" : "8px"};font-family:'Plus Jakarta Sans',sans-serif;font-size:${isPreview ? "13px" : "24px"};font-weight:900;color:#0f766e;text-shadow:0 2px 0 #ffffff;">
+                VOCABULARY &amp; GRAMMAR QCM
+              </div>
+              <div style="margin-top:${isPreview ? "8px" : "16px"};display:inline-flex;align-items:center;gap:${isPreview ? "6px" : "12px"};background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:${isPreview ? "4px 14px" : "8px 26px"};border-radius:16px;box-shadow:0 6px 16px rgba(109,40,217,0.35);border:3px solid #fde047;">
+                <span style="font-weight:800;font-size:${isPreview ? "12px" : "22px"};">${grade}</span>
+                <span style="background:#facc15;color:#1e1b4b;padding:${isPreview ? "1px 7px" : "2px 12px"};border-radius:999px;font-weight:900;font-size:${isPreview ? "10px" : "16px"};">NEW</span>
+              </div>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.93);backdrop-filter:blur(6px);border-radius:${isPreview ? "12px" : "16px"};padding:${isPreview ? "7px 8px" : "12px 16px"};box-shadow:0 6px 20px rgba(15,23,42,0.14);border:1.5px solid rgba(167,139,250,0.45);">
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:${isPreview ? "4px" : "8px"};text-align:center;font-size:${isPreview ? "7.5px" : "11px"};font-weight:800;color:#1e293b;border-bottom:1px solid #e2e8f0;padding-bottom:${isPreview ? "4px" : "8px"};margin-bottom:${isPreview ? "4px" : "8px"};">
+                <div><span style="color:#7c3aed;">📖 វាក្យសព្ទ</span><br><span style="font-weight:600;color:#475569;">សូរអានច្បាស់</span></div>
+                <div><span style="color:#0d9488;">⚙️ វេយ្យាករណ៍</span><br><span style="font-weight:600;color:#475569;">ងាយយល់ ចាំលឿន</span></div>
+                <div><span style="color:#2563eb;">📝 លំហាត់ QCM</span><br><span style="font-weight:600;color:#475569;">៤០ សំណួរ/ផ្នែក</span></div>
+                <div><span style="color:#d97706;">🎯 អភិវឌ្ឍន៍</span><br><span style="font-weight:600;color:#475569;">គ្រប់ជំនាញ</span></div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:${isPreview ? "8.5px" : "12.5px"};font-weight:700;color:#334155;">
+                <span>👩‍🏫 រៀបរៀង៖ <strong style="color:#1e1b4b;">${teacher}</strong></span>
+                <span>🏫 <strong style="color:#5b21b6;">${school}</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateQcmCoverPreview() {
+      const box = document.getElementById("pdfCoverPreviewBox");
+      if (!box) return;
+      const showCover = !document.getElementById("pdfIncludeCover") || document.getElementById("pdfIncludeCover").checked;
+      if (!showCover) {
+        box.innerHTML = `<div class="h-full flex flex-col items-center justify-center p-6 text-center text-slate-500 text-xs font-bold">បានដោះធីកក្របសៀវភៅ • នឹងបោះពុម្ពតែសន្លឹកវិញ្ញាសា QCM</div>`;
+        return;
+      }
+      box.innerHTML = buildCoverInnerMarkup(true);
+    }
+
+    function buildQcmBookHtml(forWord) {
+      const showCover = !document.getElementById("pdfIncludeCover") || document.getElementById("pdfIncludeCover").checked;
+      const showAns = !document.getElementById("pdfIncludeAnswers") || document.getElementById("pdfIncludeAnswers").checked;
+      const title = escapeHtml((document.getElementById("pdfBookTitle") && document.getElementById("pdfBookTitle").value) || "វាក្យសព្ទ និង វេយ្យាករណ៍");
+      const grade = escapeHtml((document.getElementById("pdfGradeLabel") && document.getElementById("pdfGradeLabel").value) || "ថ្នាក់ទី ៦");
+      const teacher = escapeHtml((document.getElementById("pdfTeacherName") && document.getElementById("pdfTeacherName").value) || "គ្រូបន្ទុកថ្នាក់");
+      const school = escapeHtml((document.getElementById("pdfSchoolName") && document.getElementById("pdfSchoolName").value) || "សាលាបឋមសិក្សា");
+      const sections = collectSelectedQcmSections();
+      const totalQs = sections.reduce((acc, s) => acc + s.questions.length, 0);
+
+      let coverHtml = "";
+      if (showCover) {
+        if (forWord) {
+          coverHtml = `
+            <div style="border:3px solid #6d28d9;padding:24px;text-align:center;margin-bottom:24px;background:#faf5ff;">
+              <p style="font-weight:bold;color:#7c3aed;font-size:14pt;">ENGLISH IS FUN! • NEW</p>
+              <h1 style="font-size:22pt;color:#4c1d95;margin:8px 0;">${title}</h1>
+              <p style="font-size:13pt;color:#0f766e;font-weight:bold;">កម្រងលំហាត់ QCM (${totalQs} សំណួរ) • ${grade}</p>
+              <p style="font-size:11pt;color:#334155;">រៀបរៀងដោយ៖ ${teacher} • ${school}</p>
+            </div>
+            <br clear="all" style="page-break-before:always" />
+          `;
+        } else {
+          coverHtml = `<section class="cover-page">${buildCoverInnerMarkup(false)}</section>`;
+        }
+      }
+
+      let bodyHtml = "";
+      let ansHtml = "";
+      sections.forEach((sec, sIdx) => {
+        bodyHtml += `
+          <div style="margin-bottom:18px;${sIdx > 0 ? "page-break-before:always;" : ""}">
+            <div style="background:#f5f3ff;border-left:5px solid #6d28d9;padding:10px 14px;border-radius:8px;margin-bottom:12px;">
+              <div style="font-weight:800;font-size:13.5pt;color:#4c1d95;">${escapeHtml(sec.title)}</div>
+              <div style="font-size:9.5pt;color:#475569;margin-top:2px;">${escapeHtml(sec.subtitle || "")}</div>
+            </div>
+            <div>
+              ${sec.questions.map((qItem, qIdx) => {
+                const opts = qItem.options || qItem.opts || [];
+                return `
+                  <div style="border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;margin-bottom:8px;break-inside:avoid;">
+                    <div style="font-weight:700;font-size:10.5pt;color:#0f172a;margin-bottom:5px;">
+                      <span style="color:#5b21b6;font-weight:800;">${qIdx + 1}.</span> ${escapeHtml(qItem.q)}
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:9.8pt;color:#1e293b;">
+                      ${opts.map((opt, oIdx) => `<div><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${escapeHtml(opt)}</div>`).join("")}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+
+        if (showAns) {
+          ansHtml += `
+            <div style="margin-bottom:14px;break-inside:avoid;">
+              <div style="font-weight:800;font-size:11.5pt;color:#065f46;background:#ecfdf5;border-left:4px solid #059669;padding:6px 10px;margin-bottom:8px;">
+                🔑 ចម្លើយគន្លឹះ៖ ${escapeHtml(sec.title)}
+              </div>
+              <table style="width:100%;border-collapse:collapse;font-size:9.3pt;">
+                <thead>
+                  <tr style="background:#f1f5f9;">
+                    <th style="border:1px solid #cbd5e1;padding:4px 6px;width:44px;text-align:center;">ល.រ</th>
+                    <th style="border:1px solid #cbd5e1;padding:4px 6px;width:54px;text-align:center;">ចម្លើយ</th>
+                    <th style="border:1px solid #cbd5e1;padding:4px 8px;text-align:left;">ចម្លើយពេញ និង ការពន្យល់សង្ខេប</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${sec.questions.map((qItem, qIdx) => {
+                    const opts = qItem.options || qItem.opts || [];
+                    const right = qItem.correct !== undefined ? qItem.correct : (qItem.ans || 0);
+                    const letter = String.fromCharCode(65 + right);
+                    return `
+                      <tr>
+                        <td style="border:1px solid #cbd5e1;padding:4px 6px;text-align:center;font-weight:700;">${qIdx + 1}</td>
+                        <td style="border:1px solid #cbd5e1;padding:4px 6px;text-align:center;font-weight:800;color:#059669;">${letter}</td>
+                        <td style="border:1px solid #cbd5e1;padding:4px 8px;"><strong>${escapeHtml(opts[right] || "")}</strong>${qItem.exp ? ` — ${escapeHtml(qItem.exp)}` : ""}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+      });
+
+      const fullAnsPage = showAns ? `
+        <section class="content-page" style="page-break-before:always;">
+          <h2 style="font-family:'Moul','Kantumruy Pro',serif;font-size:14pt;color:#065f46;text-align:center;margin-bottom:12px;">
+            🔑 តារាងចម្លើយត្រឹមត្រូវ និងការពន្យល់ (${totalQs} សំណួរ)
+          </h2>
+          ${ansHtml}
+        </section>
+      ` : "";
+
+      return `<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <title>${title} - ${grade} (${totalQs} QCM)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;600;700;800&family=Moul&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 12mm; }
+    @page cover { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; font-family: 'Kantumruy Pro', 'Battambang', sans-serif; color: #0f172a; background: #fff; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .cover-page { page: cover; width: 210mm; height: 297mm; margin: 0 auto; page-break-after: always; overflow: hidden; }
+    .content-page { padding: 4mm 2mm; max-width: 210mm; margin: 0 auto; }
+    .print-toolbar { position: sticky; top: 0; z-index: 99; background: #1e1b4b; color: #fff; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .print-toolbar button { background: #fde047; color: #1e1b4b; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; font-family: inherit; }
+    @media print {
+      .print-toolbar { display: none !important; }
+      .content-page { padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  ${forWord ? "" : `
+  <div class="print-toolbar">
+    <span>📘 ${title} (${grade} • ${totalQs} សំណួរ QCM)</span>
+    <button onclick="window.print()">🖨️ បោះពុម្ព / រក្សាទុកជា PDF</button>
+  </div>`}
+  ${coverHtml}
+  <section class="content-page">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #cbd5e1;padding-bottom:6px;margin-bottom:12px;font-size:10pt;">
+      <span>🏫 <strong>${school}</strong> • 👨‍🏫 ${teacher}</span>
+      <span>📚 ${grade} • <strong>${totalQs} សំណួរ QCM</strong></span>
+    </div>
+    ${bodyHtml}
+  </section>
+  ${fullAnsPage}
+</body>
+</html>`;
+    }
+
+    function exportQcmAsPdf() {
+      const html = buildQcmBookHtml(false);
+      const win = window.open("", "_blank");
+      if (win) {
+        win.document.open();
+        win.document.write(html);
+        win.document.close();
+        win.onload = () => {
+          setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 600);
+        };
+        showToast("បានបើកទំព័រសៀវភៅ QCM រួចរាល់! សូមជ្រើស Save as PDF ។");
+        return;
+      }
+      let frame = document.getElementById("__qcmPrintFrame");
+      if (frame) frame.remove();
+      frame = document.createElement("iframe");
+      frame.id = "__qcmPrintFrame";
+      frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
+      document.body.appendChild(frame);
+      const doc = frame.contentDocument || frame.contentWindow.document;
+      doc.open();
+      doc.write(html);
+      doc.close();
+      setTimeout(() => {
+        try {
+          frame.contentWindow.focus();
+          frame.contentWindow.print();
+          showToast("កំពុងបើកផ្ទាំងរក្សាទុកជា PDF...");
+        } catch (e) {
+          downloadQcmHtml();
+        }
+      }, 700);
+    }
+
+    function downloadQcmHtml() {
+      const html = buildQcmBookHtml(false);
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "English_QCM_40_Questions_Book.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("បានទាញយកឯកសារសៀវភៅ QCM (.html) រួចរាល់!");
+    }
+
+    function downloadQcmDoc() {
+      const html = buildQcmBookHtml(true);
+      const blob = new Blob(["\ufeff" + html], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "English_QCM_40_Questions_Book.doc";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("បានទាញយកឯកសារ Word (.doc) រួចរាល់!");
+    }
+
+    // ==========================================
+    // 7. NIGHT MODE, FULLSCREEN & INITIALIZATION
+    // ==========================================
+    function applyNightMode(isDark, persist = true) {
+      state.darkMode = !!isDark;
+      document.documentElement.classList.toggle("dark", state.darkMode);
+      const icon = document.getElementById("themeToggleIcon");
+      const label = document.getElementById("themeToggleLabel");
+      if (icon) icon.textContent = state.darkMode ? "☀️" : "🌙";
+      if (label) label.textContent = state.darkMode ? "Day Mode" : "Night Mode";
+      if (persist) {
+        try { localStorage.setItem("english_self_dev_dark_mode", state.darkMode ? "1" : "0"); } catch (e) {}
+        saveState();
+      }
+      syncReadingIframeTheme();
+    }
+
+    function toggleNightMode() {
+      applyNightMode(!state.darkMode, true);
+      showToast(state.darkMode ? "បានបើក Night Mode (ពណ៌ងងឹតការពារភ្នែក)" : "បានបើក Day Mode (ពណ៌ភ្លឺ)");
+    }
+
+    function syncReadingIframeTheme() {
+      const iframe = document.getElementById("readingStarterFrame");
+      if (iframe && iframe.contentWindow) {
+        try {
+          iframe.contentWindow.postMessage({ type: "set-dark-mode", dark: !!state.darkMode }, "*");
+        } catch (e) {}
+      }
+    }
+
+    function toggleFullScreen() {
+      const target = document.documentElement;
+      const lbl = document.getElementById("fullscreenBtnLabel");
+      if (!document.fullscreenElement) {
+        if (target.requestFullscreen) {
+          target.requestFullscreen().then(() => {
+            if (lbl) lbl.textContent = "បិទពេញអេក្រង់";
+          }).catch(() => {
+            showToast("ផ្ទាំងកំពុងបង្ហាញពេញទំហំអេក្រង់ PC ហើយ!");
+          });
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().then(() => {
+            if (lbl) lbl.textContent = "ពេញអេក្រង់";
+          }).catch(() => {});
+        }
+      }
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      const lbl = document.getElementById("fullscreenBtnLabel");
+      if (lbl) lbl.textContent = document.fullscreenElement ? "បិទពេញអេក្រង់" : "ពេញអេក្រង់";
+    });
+
     function escapeHtml(str) {
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
@@ -2030,6 +2592,9 @@
 
     function closeStudio() {
       if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (document.fullscreenElement && document.exitFullscreen) {
+        try { document.exitFullscreen(); } catch (e) {}
+      }
       if (window.parent && typeof window.parent.closeEnglishSelfDevModal === "function") {
         window.parent.closeEnglishSelfDevModal();
       } else {
@@ -2039,6 +2604,16 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
+      try {
+        const storedDark = localStorage.getItem("english_self_dev_dark_mode");
+        let initialDark = state.darkMode;
+        if (storedDark === "1") initialDark = true;
+        else if (storedDark === "0") initialDark = false;
+        else if (window.parent && window.parent.document && window.parent.document.documentElement.classList.contains("dark")) {
+          initialDark = true;
+        }
+        applyNightMode(initialDark, false);
+      } catch (e) {}
       updateHeaderStats();
       switchTab(state.activeTab || "classroom");
     });
