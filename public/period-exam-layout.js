@@ -83,8 +83,13 @@
       twoCol: false
     },
     essay: {
-      title: "សំណួរសំណេរពិចារណា និងតែងសេចក្តី (Essay)",
-      instruction: "ចូរសរសេររៀបរាប់ឱ្យបានក្បោះក្បាយ និងត្រឹមត្រូវ ៖",
+      title: "សំណួរសរសេរកថាខណ្ឌ ឬ តែងសេចក្តី (Paragraph / Composition)",
+      instruction: "ចូរសរសេររៀបចំគំនិត (ដើម-តួ-ចប់) ដោយប្រុងប្រយ័ត្នអក្ខរាវិរុទ្ធ និងវណ្ណយុត្ត ៖",
+      twoCol: false
+    },
+    problem_solving: {
+      title: "លំហាត់គណនា និងចំណោទ (Math & Science Problem Solving)",
+      instruction: "ចូរអានប្រធានចំណោទ ជ្រើសរើសប្រមាណវិធី ដោះស្រាយជាជំហានៗ និងបញ្ជាក់ខ្នាត ៖",
       twoCol: false
     }
   };
@@ -99,6 +104,12 @@
     var rounded = Math.round(pts * 10) / 10;
     return Number.isInteger(rounded) ? toKh(rounded) : toKh(rounded.toFixed(1));
   }
+
+  var READING_LEVEL_LABELS = {
+    literal: "កម្រិតងាយ • ស្រង់ព័ត៌មាន",
+    inferential: "កម្រិតវិភាគ • សន្និដ្ឋាន",
+    moral: "សីលធម៌ • អត្ថន័យបង្កប់"
+  };
 
   function getContinuationInfo(prevQuestions, curQuestions) {
     var prev = Array.isArray(prevQuestions) ? prevQuestions : [];
@@ -270,7 +281,10 @@
     var numStr = toKh(item.num);
     var fsQ = compact ? "8.6pt" : "9.4pt";
     var fsOpt = compact ? "8.2pt" : "8.9pt";
-    var head = '<div style="font-weight:700;color:#0f172a;font-size:' + fsQ + ';margin-bottom:5px;">' + numStr + '. ' + escHtml(q.question) + '</div>';
+    var ptsTag = opts.showPoints
+      ? ' <span style="font-size:7.6pt;font-weight:400;color:#64748b;">(' + formatPtsKh(getQuestionPts(q)) + 'ព.)</span>'
+      : "";
+    var head = '<div style="font-weight:700;color:#0f172a;font-size:' + fsQ + ';margin-bottom:5px;word-break:break-word;">' + numStr + '. ' + escHtml(q.question) + ptsTag + '</div>';
     var body = "";
 
     if (tp === "matching") {
@@ -289,13 +303,53 @@
           '</tr>';
         }).join("") +
         '</tbody></table>';
+    } else if (tp === "problem_solving") {
+      var steps = Array.isArray(q.problemSteps) && q.problemSteps.length
+        ? q.problemSteps
+        : [
+            { label: "សរសេរប្រមាណវិធី / គំនិតដោះស្រាយ", pts: getQuestionPts(q) / 2 },
+            { label: "គណនា និងលទ្ធផលចុងក្រោយ + ខ្នាត", pts: getQuestionPts(q) / 2 }
+          ];
+      var givenHtml = q.givenInfo
+        ? '<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:4px 8px;margin-bottom:5px;font-size:' + fsOpt + ';color:#0c4a6e;"><strong>ទិន្នន័យប្រធាន ៖</strong> ' + escHtml(q.givenInfo) + '</div>'
+        : '';
+      var rubricBar = '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px;font-size:7.6pt;color:#334155;">' +
+        '<span style="font-weight:700;color:#0369a1;">ពិន្ទុតាមជំហាន ៖</span>' +
+        steps.map(function (st, si) {
+          return '<span style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:5px;padding:1px 6px;">' +
+            toKh(si + 1) + '. ' + escHtml(st.label || "") + ' (' + formatPtsKh(Number(st.pts || 0.5)) + 'ព.)</span>';
+        }).join("") +
+        '</div>';
+
+      if (opts.showAnswerKey) {
+        body = givenHtml + rubricBar +
+          '<div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:6px;padding:6px 9px;font-size:' + fsOpt + ';color:#065f46;">' +
+            steps.map(function (st, si) {
+              return '<div style="margin-bottom:3px;"><strong>ជំហាន ' + toKh(si + 1) + ' (' + formatPtsKh(Number(st.pts || 0.5)) + 'ព.) ៖</strong> ' +
+                escHtml(st.label || "") + (st.formula ? ' ➜ <code>' + escHtml(st.formula) + '</code>' : '') + (st.unit ? ' (' + escHtml(st.unit) + ')' : '') + '</div>';
+            }).join("") +
+            (q.correctAnswer ? '<div style="margin-top:4px;border-top:1px dashed #34d399;padding-top:3px;font-weight:700;">✔ ឆ្លើយថា ៖ ' + escHtml(q.correctAnswer) + '</div>' : '') +
+          '</div>';
+      } else {
+        body = givenHtml + rubricBar +
+          '<div style="border:1px dashed #94a3b8;border-radius:6px;padding:6px 9px;background:#fcfdfe;">' +
+            '<div style="font-size:7.8pt;font-weight:700;color:#475569;margin-bottom:4px;">ដំណោះស្រាយ និងប្រមាណវិធី (Solution Steps) ៖</div>' +
+            '<div style="border-bottom:1px dotted #94a3b8;height:17px;"></div>' +
+            '<div style="border-bottom:1px dotted #94a3b8;height:17px;"></div>' +
+            '<div style="border-bottom:1px dotted #94a3b8;height:17px;"></div>' +
+            '<div style="margin-top:6px;font-size:' + fsOpt + ';font-weight:700;color:#0f172a;">ឆ្លើយថា ៖ ............................................................................ (កុំភ្លេចខ្នាត)</div>' +
+          '</div>';
+      }
     } else if (tp === "reading_comprehension") {
       body = '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:6px 9px;margin-bottom:5px;font-size:' + fsOpt + ';line-height:1.5;">' +
         (q.passageTitle ? '<div style="font-weight:700;text-align:center;margin-bottom:3px;">' + escHtml(q.passageTitle) + '</div>' : '') +
         '<div>' + escHtml(q.passageText || "") + '</div></div>' +
         (q.passageQuestions || []).map(function (pq, pi) {
-          return '<div style="margin-bottom:4px;font-size:' + fsOpt + ';"><strong>' + toKh(pi + 1) + '.</strong> ' + escHtml(pq.question) +
-            (opts.showAnswerKey ? ' <span style="color:#065f46;font-weight:700;">(' + escHtml(pq.answer || "") + ')</span>' : '<div style="border-bottom:1px dotted #94a3b8;height:14px;"></div>') +
+          var lvlText = pq.level && READING_LEVEL_LABELS[pq.level]
+            ? ' <span style="font-size:7.2pt;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:4px;padding:0 5px;font-weight:600;">' + escHtml(READING_LEVEL_LABELS[pq.level]) + '</span>'
+            : '';
+          return '<div style="margin-bottom:4px;font-size:' + fsOpt + ';"><strong>' + toKh(pi + 1) + '.</strong> ' + escHtml(pq.question) + lvlText +
+            (opts.showAnswerKey ? ' <span style="color:#065f46;font-weight:700;">(' + escHtml(pq.answer || "") + ')</span>' : '<div style="border-bottom:1px dotted #94a3b8;height:15px;"></div>') +
           '</div>';
         }).join("");
     } else if (tp === "pisa") {
@@ -311,9 +365,20 @@
           ? '<div style="font-size:' + fsOpt + ';color:#065f46;font-weight:700;">' + escHtml(q.correctSentence || "") + '</div>'
           : '<div style="border-bottom:1px dotted #94a3b8;height:15px;"></div>');
     } else {
-      body = opts.showAnswerKey
+      var rubricBox = q.essayRubric
+        ? '<div style="background:#f8fafc;border-left:3px solid #059669;padding:3px 7px;margin-bottom:5px;font-size:7.7pt;color:#334155;"><strong>លក្ខណៈវិនិច្ឆ័យ ៖</strong> ' + escHtml(q.essayRubric) + '</div>'
+        : '';
+      var lineCnt = Math.max(3, Math.min(12, Number(q.writingLines) || 4));
+      var linesHtml = "";
+      for (var li = 0; li < lineCnt; li++) {
+        linesHtml += '<div style="border-bottom:1px dotted #94a3b8;height:16px;"></div>';
+      }
+      body = rubricBox + (opts.showAnswerKey
         ? '<div style="font-size:' + fsOpt + ';color:#065f46;background:#ecfdf5;padding:5px 8px;border-radius:6px;"><strong>គន្លឹះចម្លើយ ៖</strong> ' + escHtml(q.correctAnswer || "") + '</div>'
-        : '<div style="border-bottom:1px dotted #94a3b8;height:16px;"></div><div style="border-bottom:1px dotted #94a3b8;height:16px;"></div><div style="border-bottom:1px dotted #94a3b8;height:16px;"></div>';
+        : linesHtml);
+    }
+    if (opts.showAnswerKey && q.explanation && tp !== "problem_solving") {
+      body += '<div style="margin-top:4px;padding:3px 7px;background:#fffbeb;border:1px solid #fde68a;border-radius:4px;font-size:7.6pt;color:#78350f;"><strong>💡</strong> ' + escHtml(q.explanation) + '</div>';
     }
     return head + body;
   }
@@ -516,11 +581,29 @@
     var q = item.q;
     var tp = q.type || "matching";
     var numStr = toKh(item.num);
+    var pSteps = Array.isArray(q.problemSteps) && q.problemSteps.length
+      ? q.problemSteps
+      : [
+          { label: "សរសេរប្រមាណវិធី / គំនិតដោះស្រាយ", pts: getQuestionPts(q) / 2 },
+          { label: "គណនា និងលទ្ធផលចុងក្រោយ + ខ្នាត", pts: getQuestionPts(q) / 2 }
+        ];
+    var eLinesCount = Math.max(3, Math.min(12, Number(q.writingLines) || 4));
+    var eLinesArr = [];
+    for (var li = 0; li < eLinesCount; li++) eLinesArr.push(li);
 
     return e.jsxs("div", {
-      className: "space-y-2",
+      className: "space-y-2 break-words",
       children: [
-        e.jsxs("div", { className: "font-bold text-slate-900 text-xs leading-relaxed", children: [numStr, ". ", q.question] }),
+        e.jsxs("div", {
+          className: "font-bold text-slate-900 text-xs leading-relaxed",
+          children: [
+            numStr, ". ", q.question,
+            opts.showPoints && e.jsxs("span", {
+              className: "ml-1.5 text-[10px] font-normal text-slate-500",
+              children: ["(", formatPtsKh(getQuestionPts(q)), "ព.)"]
+            })
+          ]
+        }),
         tp === "matching" && e.jsx("div", {
           className: "overflow-x-auto",
           children: e.jsxs("table", {
@@ -551,6 +634,57 @@
             ]
           })
         }),
+        tp === "problem_solving" && e.jsxs("div", {
+          className: "space-y-2",
+          children: [
+            q.givenInfo && e.jsxs("div", {
+              className: "bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-1.5 text-[11px] text-sky-950",
+              children: [e.jsx("strong", { children: "ទិន្នន័យប្រធាន ៖ " }), q.givenInfo]
+            }),
+            e.jsxs("div", {
+              className: "flex flex-wrap items-center gap-1.5 text-[10.5px]",
+              children: [
+                e.jsx("span", { className: "font-bold text-sky-800", children: "ពិន្ទុតាមជំហាន ៖" }),
+                pSteps.map(function (st, si) {
+                  return e.jsxs("span", {
+                    className: "bg-slate-50 border border-slate-300 rounded px-2 py-0.5 text-slate-700",
+                    children: [toKh(si + 1), ". ", st.label || "", " (", formatPtsKh(Number(st.pts || 0.5)), "ព.)"]
+                  }, si);
+                })
+              ]
+            }),
+            opts.showAnswerKey
+              ? e.jsxs("div", {
+                  className: "bg-emerald-50 border border-emerald-300 rounded-lg p-2.5 text-[11px] text-emerald-950 space-y-1",
+                  children: [
+                    pSteps.map(function (st, si) {
+                      return e.jsxs("div", {
+                        children: [
+                          e.jsxs("strong", { children: ["ជំហាន ", toKh(si + 1), " (", formatPtsKh(Number(st.pts || 0.5)), "ព.) ៖ "] }),
+                          st.label || "",
+                          st.formula && e.jsxs("span", { className: "ml-1 font-mono bg-white px-1.5 py-0.5 rounded border border-emerald-200", children: ["➜ ", st.formula] }),
+                          st.unit && e.jsxs("span", { className: "ml-1 text-emerald-800", children: ["(", st.unit, ")"] })
+                        ]
+                      }, si);
+                    }),
+                    q.correctAnswer && e.jsxs("div", {
+                      className: "pt-1 mt-1 border-t border-dashed border-emerald-300 font-bold",
+                      children: ["✔ ឆ្លើយថា ៖ ", q.correctAnswer]
+                    })
+                  ]
+                })
+              : e.jsxs("div", {
+                  className: "border border-dashed border-slate-400 rounded-lg p-2.5 bg-slate-50/40 space-y-2",
+                  children: [
+                    e.jsx("div", { className: "text-[10.5px] font-bold text-slate-600", children: "ដំណោះស្រាយ និងប្រមាណវិធី (Solution Steps) ៖" }),
+                    e.jsx("div", { className: "border-b border-dotted border-slate-400 h-4" }),
+                    e.jsx("div", { className: "border-b border-dotted border-slate-400 h-4" }),
+                    e.jsx("div", { className: "border-b border-dotted border-slate-400 h-4" }),
+                    e.jsx("div", { className: "text-[11px] font-bold text-slate-900 pt-1", children: "ឆ្លើយថា ៖ ............................................................................ (កុំភ្លេចខ្នាត)" })
+                  ]
+                })
+          ]
+        }),
         tp === "reading_comprehension" && e.jsxs("div", {
           className: "space-y-2",
           children: [
@@ -562,10 +696,18 @@
               ]
             }),
             (q.passageQuestions || []).map(function (pq, pi) {
+              var lvl = pq.level && READING_LEVEL_LABELS[pq.level];
               return e.jsxs("div", {
                 className: "text-[11.5px] space-y-1",
                 children: [
-                  e.jsxs("div", { children: [e.jsxs("strong", { children: [toKh(pi + 1), ". "] }), pq.question] }),
+                  e.jsxs("div", {
+                    className: "flex flex-wrap items-center gap-1.5",
+                    children: [
+                      e.jsxs("strong", { children: [toKh(pi + 1), ". "] }),
+                      e.jsx("span", { children: pq.question }),
+                      lvl && e.jsx("span", { className: "text-[10px] bg-indigo-50 text-indigo-800 border border-indigo-200 rounded px-1.5 py-0.5 font-semibold", children: lvl })
+                    ]
+                  }),
                   opts.showAnswerKey
                     ? e.jsx("div", { className: "text-emerald-800 font-bold pl-3", children: pq.answer || "" })
                     : e.jsx("div", { className: "border-b border-dotted border-slate-400 h-4" })
@@ -600,9 +742,27 @@
               : e.jsx("div", { className: "border-b border-dotted border-slate-400 h-5" })
           ]
         }),
-        tp === "essay" && (opts.showAnswerKey
-          ? e.jsxs("div", { className: "text-[11.5px] bg-emerald-50 border border-emerald-300 p-2 rounded-lg text-emerald-900", children: [e.jsx("strong", { children: "គន្លឹះចម្លើយ ៖ " }), q.correctAnswer || ""] })
-          : e.jsxs("div", { className: "space-y-2 pt-1", children: [e.jsx("div", { className: "border-b border-dotted border-slate-400 h-5" }), e.jsx("div", { className: "border-b border-dotted border-slate-400 h-5" }), e.jsx("div", { className: "border-b border-dotted border-slate-400 h-5" })] }))
+        tp === "essay" && e.jsxs("div", {
+          className: "space-y-1.5",
+          children: [
+            q.essayRubric && e.jsxs("div", {
+              className: "bg-slate-50 border-l-4 border-emerald-600 px-2.5 py-1 text-[10.5px] text-slate-700",
+              children: [e.jsx("strong", { children: "លក្ខណៈវិនិច្ឆ័យ ៖ " }), q.essayRubric]
+            }),
+            opts.showAnswerKey
+              ? e.jsxs("div", { className: "text-[11.5px] bg-emerald-50 border border-emerald-300 p-2 rounded-lg text-emerald-900", children: [e.jsx("strong", { children: "គន្លឹះចម្លើយ ៖ " }), q.correctAnswer || ""] })
+              : e.jsx("div", {
+                  className: "space-y-2 pt-1",
+                  children: eLinesArr.map(function (li) {
+                    return e.jsx("div", { className: "border-b border-dotted border-slate-400 h-5" }, li);
+                  })
+                })
+          ]
+        }),
+        opts.showAnswerKey && q.explanation && tp !== "problem_solving" && e.jsxs("div", {
+          className: "mt-1 px-2 py-1 bg-amber-50 border border-amber-200 rounded text-[10.5px] text-amber-900",
+          children: [e.jsx("strong", { children: "💡 " }), q.explanation]
+        })
       ]
     });
   }
