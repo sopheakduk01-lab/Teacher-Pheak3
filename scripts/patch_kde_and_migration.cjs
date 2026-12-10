@@ -17,8 +17,8 @@ if (kdeStart === -1 || kdeEnd === -1) {
   process.exit(1);
 }
 
-code = code.slice(0, kdeStart) + kde46Str + code.slice(kdeEnd);
-console.log("Successfully replaced kde with 46 students!");
+code = code.slice(0, kdeStart) + kde46Str + ',eP=new Date().toISOString().split("T")[0]' + code.slice(kdeEnd);
+console.log("Successfully replaced kde with 46 students and preserved eP!");
 
 // 2. Update Zl migration:
 // Find the migration in Zl
