@@ -2,12 +2,12 @@
   "use strict";
 
   var DEFAULT_HEADER = {
-    province: "មន្ទីរអប់រំ យុវជន និងកីឡា ខេត្តសៀមរាប",
-    district: "ការិយាល័យអប់រំ យុវជន និងកីឡា ក្រុងសៀមរាប",
-    school: "សាលាបឋមសិក្សា វត្តបូព៌",
+    province: "មន្ទីរអប់រំ យុវជន និងកីឡា ខេត្តស្ទឹងត្រែង",
+    district: "ការិយាល័យអប់រំ យុវជន និងកីឡា ស្រុកសៀមបូក",
+    school: "សាលាបឋមសិក្សាហ៊ុនសែនអូរឫស្សីកណ្តាល",
     academicYear: "ឆ្នាំសិក្សា៖ ២០២៥ - ២០២៦",
     examTitle: "កាលវិភាគប្រឡងប្រចាំឆមាសទី ១",
-    dateLocation: "ធ្វើនៅសៀមរាប ថ្ងៃទី...... ខែ.......... ឆ្នាំ២០២៦"
+    dateLocation: "ធ្វើនៅអូរឫស្សីកណ្តាល ថ្ងៃទី...... ខែ.......... ឆ្នាំ២០២៦"
   };
 
   var DEFAULT_SCHEDULES = {
@@ -63,7 +63,7 @@
     materials: "ប៊ិចពណ៌ខៀវ ខ្មៅដៃ បន្ទាត់ ជ័រលុប និងស្លៀកពាក់ឯកសណ្ឋានសិស្សឱ្យបានត្រឹមត្រូវ។",
     extraNote: "អាស្រ័យហេតុនេះ សូមលោក លោកស្រី ជាមាតាបិតា ឬអ្នកអាណាព្យាបាលសិស្ស មេត្តាជួយជំរុញ និងរំលឹកកូនចៅឱ្យខិតខំរៀនសូត្រ រំលឹកមេរៀនឡើងវិញ និងអញ្ជើញមកចូលរួមប្រឡងឱ្យបានគ្រប់ៗគ្នា និងទាន់ពេលវេលាកំណត់ កុំបីអាក់ខានឡើយ។",
     lunarDate: "ថ្ងៃពុធ ១០កើត ខែជេស្ឋ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស.២៥៧០",
-    solarDate: "ធ្វើនៅសៀមរាប ថ្ងៃទី១០ ខែមិថុនា ឆ្នាំ២០២៦"
+    solarDate: "ធ្វើនៅអូរឫស្សីកណ្តាល ថ្ងៃទី១០ ខែមិថុនា ឆ្នាំ២០២៦"
   };
 
   var KHMER_NUMBERS = { "1": "១", "2": "២", "3": "៣", "4": "៤", "5": "៥", "6": "៦" };
@@ -192,18 +192,48 @@
     return m ? m[0] : "6";
   }
 
+  function getSyncFromTeacher(teacher) {
+    var t = teacher || (typeof window !== "undefined" && window.__khmActiveTeacher) || {};
+    if (typeof window !== "undefined" && typeof window.__khmGetTeacherSync === "function") {
+      return window.__khmGetTeacherSync(t);
+    }
+    var prov = String(t.province || "ខេត្តស្ទឹងត្រែង").trim();
+    var dist = String(t.district || "ស្រុកសៀមបូក").trim();
+    var sch = String(t.school || DEFAULT_HEADER.school).trim();
+    var loc = String(t.location || "").trim() || sch.replace(/^(សាលាបឋមសិក្សា|បឋមសិក្សា|សាលា)\s*(ហ៊ុន\s*សែន)?\s*/i, "").trim() || "អូរឫស្សីកណ្តាល";
+    return {
+      provinceOffice: prov.indexOf("មន្ទីរ") !== -1 ? prov : "មន្ទីរអប់រំ យុវជន និងកីឡា " + prov,
+      districtOffice: dist.indexOf("ការិយាល័យ") !== -1 ? dist : "ការិយាល័យអប់រំ យុវជន និងកីឡា " + dist,
+      schoolName: sch,
+      academicYear: String(t.academicYear || "២០២៥ - ២០២៦").trim(),
+      location: loc,
+      teacherName: String(t.name || "លោកគ្រូ ឌុក សុភ័ក្រ").trim(),
+      principalName: String(t.principalName || "ហាស់ សាវ៉ានី").trim()
+    };
+  }
+
+  function applyTeacherToHeader(baseHdr, teacher) {
+    var s = getSyncFromTeacher(teacher);
+    var h = Object.assign({}, DEFAULT_HEADER, baseHdr || {});
+    h.province = s.provinceOffice;
+    h.district = s.districtOffice;
+    h.school = s.schoolName;
+    h.academicYear = "ឆ្នាំសិក្សា៖ " + s.academicYear;
+    if (/^ធ្វើនៅ/.test(String(h.dateLocation || ""))) {
+      h.dateLocation = String(h.dateLocation).replace(/^ធ្វើនៅ[^\s]*/, "ធ្វើនៅ" + s.location);
+    } else {
+      h.dateLocation = "ធ្វើនៅ" + s.location + " ថ្ងៃទី...... ខែ.......... ឆ្នាំ២០២៦";
+    }
+    return h;
+  }
+
   function buildInitialHeader(teacher) {
+    var savedHdr = null;
     try {
       var saved = localStorage.getItem("primaryExamHeader");
-      if (saved) return JSON.parse(saved);
+      if (saved) savedHdr = JSON.parse(saved);
     } catch (e) {}
-    var t = teacher || {};
-    var h = Object.assign({}, DEFAULT_HEADER);
-    if (t.province) h.province = String(t.province).indexOf("មន្ទីរ") !== -1 ? t.province : "មន្ទីរអប់រំ យុវជន និងកីឡា " + t.province;
-    if (t.district) h.district = String(t.district).indexOf("ការិយាល័យ") !== -1 ? t.district : "ការិយាល័យអប់រំ យុវជន និងកីឡា " + t.district;
-    if (t.school) h.school = t.school;
-    if (t.academicYear) h.academicYear = "ឆ្នាំសិក្សា៖ " + t.academicYear;
-    return h;
+    return applyTeacherToHeader(savedHdr, teacher);
   }
 
   function loadJson(key, fallback) {
@@ -279,7 +309,8 @@
     }
   }
 
-  function buildSchedulePrintHtml(headerData, gradeDigit, items) {
+  function buildSchedulePrintHtml(headerData, gradeDigit, items, teacher) {
+    var sInfo = getSyncFromTeacher(teacher);
     var rows = groupItemsWithRowspan(items);
     var totalScore = items.reduce(function (sum, it) { return sum + Number(it.score || 0); }, 0);
     var rowsHtml = rows.map(function (r) {
@@ -312,13 +343,14 @@
         '<ul style="margin:0;padding-left:20px;"><li>សិស្សានុសិស្សត្រូវមកដល់បន្ទប់ប្រឡងឱ្យបានមុន ១៥ នាទី។</li><li>ត្រូវភ្ជាប់មកជាមួយនូវសម្ភារៈសិក្សាឱ្យបានគ្រប់គ្រាន់ (ប៊ិច ខ្មៅដៃ បន្ទាត់ ជ័រលុប...)។</li></ul>' +
       "</div>" +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px;text-align:center;font-size:10.5pt;">' +
-        '<div><div>បានឃើញ និងឯកភាព</div><div style="font-weight:700;margin-top:4px;">នាយក/នាយិកា សាលា</div></div>' +
-        '<div><div>' + escHtml(headerData.dateLocation) + '</div><div style="font-weight:700;margin-top:4px;">គ្រូបន្ទុកថ្នាក់</div></div>' +
+        '<div><div>បានឃើញ និងឯកភាព</div><div style="font-weight:700;margin-top:4px;">នាយក/នាយិកា សាលា</div><div style="height:42px;"></div><div style="font-weight:700;">' + escHtml(sInfo.principalName) + '</div></div>' +
+        '<div><div>' + escHtml(headerData.dateLocation) + '</div><div style="font-weight:700;margin-top:4px;">គ្រូបន្ទុកថ្នាក់</div><div style="height:42px;"></div><div style="font-weight:700;">' + escHtml(sInfo.teacherName) + '</div></div>' +
       "</div>"
     );
   }
 
-  function buildNoticePrintHtml(headerData, gradeDigit, noticeData) {
+  function buildNoticePrintHtml(headerData, gradeDigit, noticeData, teacher) {
+    var sInfo = getSyncFromTeacher(teacher);
     return (
       '<div style="text-align:center;margin-bottom:14px;">' +
         '<div class="font-moul" style="font-size:13pt;">ព្រះរាជាណាចក្រកម្ពុជា</div>' +
@@ -341,8 +373,8 @@
         '<p style="text-indent:28px;margin:10px 0;font-weight:600;">សេចក្តីដូចបានជម្រាបជូនខាងលើ សូមមាតាបិតា អ្នកអាណាព្យាបាល និងសិស្សានុសិស្សទាំងអស់ ជ្រាបជាព័ត៌មាន។</p>' +
       "</div>" +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px;text-align:center;font-size:10.2pt;">' +
-        '<div><div>បានឃើញ និងឯកភាព</div><div style="font-weight:700;margin-top:4px;">នាយក/នាយិកា សាលា</div></div>' +
-        '<div><div>' + escHtml(noticeData.lunarDate) + "</div><div>" + escHtml(noticeData.solarDate) + '</div><div style="font-weight:700;margin-top:4px;">គ្រូបន្ទុកថ្នាក់</div></div>' +
+        '<div><div>បានឃើញ និងឯកភាព</div><div style="font-weight:700;margin-top:4px;">នាយក/នាយិកា សាលា</div><div style="height:42px;"></div><div style="font-weight:700;">' + escHtml(sInfo.principalName) + '</div></div>' +
+        '<div><div>' + escHtml(noticeData.lunarDate) + "</div><div>" + escHtml(noticeData.solarDate) + '</div><div style="font-weight:700;margin-top:4px;">គ្រូបន្ទុកថ្នាក់</div><div style="height:42px;"></div><div style="font-weight:700;">' + escHtml(sInfo.teacherName) + '</div></div>' +
       "</div>"
     );
   }
@@ -416,6 +448,36 @@
       var pdfGenerating = _pdfGen[0], setPdfGenerating = _pdfGen[1];
       var _noticeForm = y.useState(noticeData);
       var noticeForm = _noticeForm[0], setNoticeForm = _noticeForm[1];
+
+      y.useEffect(function () {
+        function syncTeacherNow(srcTeacher) {
+          var t = srcTeacher || teacher;
+          var nextGrade = detectGradeDigit(t);
+          setCurrentGrade(nextGrade);
+          setHeaderData(function (prev) {
+            var updated = applyTeacherToHeader(prev, t);
+            setHdrForm(updated);
+            try { localStorage.setItem("primaryExamHeader", JSON.stringify(updated)); } catch (err) {}
+            return updated;
+          });
+          var syncInfo = getSyncFromTeacher(t);
+          setNoticeData(function (prev) {
+            var nextSolar = /^ធ្វើនៅ/.test(String(prev.solarDate || ""))
+              ? String(prev.solarDate).replace(/^ធ្វើនៅ[^\s]*/, "ធ្វើនៅ" + syncInfo.location)
+              : ("ធ្វើនៅ" + syncInfo.location + " ថ្ងៃទី១០ ខែមិថុនា ឆ្នាំ២០២៦");
+            var updatedNotice = Object.assign({}, prev, { solarDate: nextSolar });
+            setNoticeForm(updatedNotice);
+            try { localStorage.setItem("primaryExamNotice", JSON.stringify(updatedNotice)); } catch (err) {}
+            return updatedNotice;
+          });
+        }
+        syncTeacherNow(teacher);
+        function onEvt(ev) {
+          if (ev && ev.detail) syncTeacherNow(ev.detail);
+        }
+        window.addEventListener("khm-teacher-updated", onEvt);
+        return function () { window.removeEventListener("khm-teacher-updated", onEvt); };
+      }, [teacher && teacher.school, teacher && teacher.province, teacher && teacher.district, teacher && teacher.location, teacher && teacher.academicYear, teacher && teacher.grade, teacher && teacher.name]);
 
       var items = schedulesData[currentGrade] || [];
       var groupedRows = y.useMemo(function () { return groupItemsWithRowspan(items); }, [items]);
@@ -558,9 +620,9 @@
 
       function handlePrint() {
         if (currentView === "schedule") {
-          printOfficialHtml(buildSchedulePrintHtml(headerData, currentGrade, items), headerData.examTitle);
+          printOfficialHtml(buildSchedulePrintHtml(headerData, currentGrade, items, teacher), headerData.examTitle);
         } else if (currentView === "notice") {
-          printOfficialHtml(buildNoticePrintHtml(headerData, currentGrade, noticeData), "សេចក្តីជូនដំណឹងប្រឡង");
+          printOfficialHtml(buildNoticePrintHtml(headerData, currentGrade, noticeData, teacher), "សេចក្តីជូនដំណឹងប្រឡង");
         } else {
           window.print();
         }
@@ -572,10 +634,10 @@
         var htmlStr = "";
         var filename = "កាលវិភាគប្រឡង_ថ្នាក់ទី" + currentGrade;
         if (currentView === "schedule") {
-          htmlStr = buildSchedulePrintHtml(headerData, currentGrade, items);
+          htmlStr = buildSchedulePrintHtml(headerData, currentGrade, items, teacher);
           filename = "កាលវិភាគប្រឡង_ថ្នាក់ទី" + currentGrade;
         } else if (currentView === "notice") {
-          htmlStr = buildNoticePrintHtml(headerData, currentGrade, noticeData);
+          htmlStr = buildNoticePrintHtml(headerData, currentGrade, noticeData, teacher);
           filename = "សេចក្តីជូនដំណឹងប្រឡង";
         } else {
           htmlStr = "<!DOCTYPE html><html><head><meta charset='utf-8'><title>ប្លង់តុសិស្ស</title></head><body>" + document.body.innerHTML + "</body></html>";
@@ -610,8 +672,9 @@
         if (!val) return;
         var parts = val.split("-").map(Number);
         var yNum = parts[0], mNum = parts[1], dNum = parts[2];
+        var syncLoc = getSyncFromTeacher(teacher).location || "អូរឫស្សីកណ្តាល";
         var cityMatch = String(headerData.dateLocation || "").match(/^ធ្វើនៅ([^\s]+)/);
-        var placePrefix = cityMatch ? "ធ្វើនៅ" + cityMatch[1] : "ធ្វើនៅសៀមរាប";
+        var placePrefix = cityMatch ? "ធ្វើនៅ" + cityMatch[1] : "ធ្វើនៅ" + syncLoc;
         setNoticeForm(function (prev) {
           return Object.assign({}, prev, {
             solarDate: placePrefix + " ថ្ងៃទី" + toKhmerDigits(String(dNum).padStart(2, "0")) + " ខែ" + KHMER_MONTHS[mNum - 1] + " ឆ្នាំ" + toKhmerDigits(yNum),
@@ -957,11 +1020,12 @@
                           e.jsx("p", { className: "font-bold text-slate-900 mt-1", children: "នាយក/នាយិកា សាលា" })
                         ]
                       }),
-                      e.jsx("p", { className: "text-slate-400 text-xs", children: "(ហត្ថលេខា និងត្រា)" })
+                      e.jsx("p", { className: "text-slate-400 text-xs", children: "(ហត្ថលេខា និងត្រា)" }),
+                      e.jsx("p", { className: "font-bold text-slate-900 text-xs sm:text-sm pt-2", children: getSyncFromTeacher(teacher).principalName })
                     ]
                   }),
                   e.jsxs("div", {
-                    className: "space-y-12",
+                    className: "space-y-10",
                     children: [
                       e.jsxs("div", {
                         children: [
@@ -969,7 +1033,8 @@
                           e.jsx("p", { className: "font-bold text-slate-900 mt-1", children: "គ្រូបន្ទុកថ្នាក់" })
                         ]
                       }),
-                      e.jsx("p", { className: "text-slate-400 text-xs", children: "(ហត្ថលេខា)" })
+                      e.jsx("p", { className: "text-slate-400 text-xs", children: "(ហត្ថលេខា)" }),
+                      e.jsx("p", { className: "font-bold text-slate-900 text-xs sm:text-sm pt-2", children: getSyncFromTeacher(teacher).teacherName })
                     ]
                   })
                 ]
@@ -1100,11 +1165,12 @@
                           e.jsx("p", { className: "font-bold text-slate-900 mt-1", children: "នាយក/នាយិកា សាលា" })
                         ]
                       }),
-                      e.jsx("p", { className: "text-slate-400 text-xs", children: "(ហត្ថលេខា និងត្រា)" })
+                      e.jsx("p", { className: "text-slate-400 text-xs", children: "(ហត្ថលេខា និងត្រា)" }),
+                      e.jsx("p", { className: "font-bold text-slate-900 text-xs sm:text-sm pt-2", children: getSyncFromTeacher(teacher).principalName })
                     ]
                   }),
                   e.jsxs("div", {
-                    className: "space-y-12 order-1 sm:order-2",
+                    className: "space-y-10 order-1 sm:order-2",
                     children: [
                       e.jsxs("div", {
                         className: "space-y-1",
@@ -1114,7 +1180,8 @@
                           e.jsx("p", { className: "font-bold text-slate-900 pt-1", children: "គ្រូបន្ទុកថ្នាក់" })
                         ]
                       }),
-                      e.jsx("p", { className: "text-slate-400 text-xs", children: "(ហត្ថលេខា)" })
+                      e.jsx("p", { className: "text-slate-400 text-xs", children: "(ហត្ថលេខា)" }),
+                      e.jsx("p", { className: "font-bold text-slate-900 text-xs sm:text-sm pt-2", children: getSyncFromTeacher(teacher).teacherName })
                     ]
                   })
                 ]
@@ -1650,7 +1717,7 @@
                     }),
                     e.jsx("div", {
                       className: "p-3 bg-sky-50 border border-sky-200 rounded-xl text-sky-950 text-[11px] leading-relaxed",
-                      children: "💡 ប្រព័ន្ធនឹងរៀបចំទម្រង់ក្រដាស A4/A5 ស្វ័យប្រវត្តិតាមស្ដង់ដារក្រសួងអប់រំ យុវជន និងកីឡា ພ້ອមរក្សាគុណភាពច្បាស់ក្រឡែត។"
+                      children: "💡 ប្រព័ន្ធនឹងរៀបចំទម្រង់ក្រដាស A4/A5 ស្វ័យប្រវត្តិតាមស្ដង់ដារក្រសួងអប់រំ យុវជន និងកីឡា ព្រមទាំងរក្សាគុណភាពច្បាស់ក្រឡែត។"
                     })
                   ]
                 }),

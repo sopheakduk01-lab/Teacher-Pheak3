@@ -191,6 +191,10 @@ async function startServer() {
     fullName: string;
     salt: string;
     passwordHash: string;
+    telegramId?: string;
+    telegramUsername?: string;
+    telegramLinkedAt?: number;
+    authProvider?: "password" | "telegram";
     createdAt: number;
     updatedAt: number;
     lastSyncedAt: number | null;
@@ -265,6 +269,11 @@ async function startServer() {
     identifier: u.identifier,
     email: u.email,
     fullName: u.fullName,
+    hasPassword: Boolean(u.passwordHash && u.salt),
+    telegramId: u.telegramId || null,
+    telegramUsername: u.telegramUsername || null,
+    telegramLinkedAt: u.telegramLinkedAt || null,
+    authProvider: u.authProvider || (u.telegramId && !u.passwordHash ? "telegram" : "password"),
     createdAt: u.createdAt,
     updatedAt: u.updatedAt,
     lastSyncedAt: u.lastSyncedAt
@@ -514,7 +523,19 @@ async function startServer() {
         const nameMatches = users.filter((u) => u.fullName.trim().toLowerCase() === cleanId);
         if (nameMatches.length === 1) user = nameMatches[0];
       }
-      if (!user || !verifyPassword(cleanPassword, user.salt, user.passwordHash)) {
+      if (!user) {
+        return res.status(401).json({
+          success: false,
+          error: "ឈ្មោះគណនី / Email ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ!"
+        });
+      }
+      if (!user.passwordHash || !user.salt) {
+        return res.status(401).json({
+          success: false,
+          error: "គណនីនេះត្រូវបានបង្កើតតាម Telegram Bot និងមិនទាន់បានកំណត់ពាក្យសម្ងាត់ទេ។ សូមចុចចូលប្រើតាម Telegram!"
+        });
+      }
+      if (!verifyPassword(cleanPassword, user.salt, user.passwordHash)) {
         return res.status(401).json({
           success: false,
           error: "ឈ្មោះគណនី / Email ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ!"
@@ -565,6 +586,630 @@ async function startServer() {
     }
     clearSessionCookie(req, res);
     return res.json({ success: true });
+  });
+
+  // =========================================================================
+  // TELEGRAM BOT AUTHENTICATION, ACCOUNT CREATION & LINKING
+  // =========================================================================
+  interface TelegramProfileInfo {
+    id: string;
+    username: string;
+    firstName: string;
+    lastName: string;
+    chatId?: string;
+  }
+
+  interface TelegramChallenge {
+    mode: "login" | "link";
+    expectedUserId?: string;
+    status: "pending" | "verified";
+    createdAt: number;
+    expiresAt: number;
+    telegramUser?: TelegramProfileInfo;
+  }
+
+  const telegramChallenges = new Map<string, TelegramChallenge>();
+  let cachedTelegramBotUsername = String(process.env.TELEGRAM_BOT_USERNAME || "").trim().replace(/^@/, "");
+  let cachedBotTokenForUsername = "";
+  let telegramUpdateOffset = 0;
+  let lastTelegramPollAt = 0;
+  let telegramPollInFlight: Promise<void> | null = null;
+
+  const getTelegramBotToken = (): string => String(process.env.TELEGRAM_BOT_TOKEN || "").trim();
+
+  const pruneExpiredTelegramChallenges = () => {
+    const now = Date.now();
+    for (const [key, ch] of telegramChallenges.entries()) {
+      if (!ch || ch.expiresAt <= now) {
+        telegramChallenges.delete(key);
+      }
+    }
+  };
+
+  const getTelegramBotUsername = async (): Promise<string> => {
+    const token = getTelegramBotToken();
+    const envUsername = String(process.env.TELEGRAM_BOT_USERNAME || "").trim().replace(/^@/, "");
+    if (envUsername) {
+      cachedTelegramBotUsername = envUsername;
+      cachedBotTokenForUsername = token;
+      return envUsername;
+    }
+    if (!token) return "";
+    if (cachedTelegramBotUsername && cachedBotTokenForUsername === token) {
+      return cachedTelegramBotUsername;
+    }
+    try {
+      const resp = await fetch(`https://api.telegram.org/bot${token}/getMe`);
+      const data: any = await resp.json().catch(() => null);
+      const uname = String(data?.result?.username || "").trim().replace(/^@/, "");
+      if (data?.ok && uname) {
+        cachedTelegramBotUsername = uname;
+        cachedBotTokenForUsername = token;
+        return uname;
+      }
+    } catch (err) {
+      console.error("Telegram getMe failed:", err);
+    }
+    return "";
+  };
+
+  const sendTelegramBotMessage = async (chatId: string | number, text: string) => {
+    const token = getTelegramBotToken();
+    if (!token || !chatId) return;
+    try {
+      await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: chatId, text })
+      });
+    } catch (err) {
+      console.error("Telegram sendMessage failed:", err);
+    }
+  };
+
+  const handleTelegramUpdate = async (update: any): Promise<boolean> => {
+    const msg = update?.message || update?.edited_message;
+    if (!msg || !msg.from) return false;
+    const text = String(msg.text || "").trim();
+    if (!text.startsWith("/start")) return false;
+    const parts = text.split(/\s+/);
+    const payload = (parts[1] || "").trim();
+    if (!/^tg_[a-f0-9]{24,48}$/.test(payload)) {
+      if (msg.chat?.id) {
+        await sendTelegramBotMessage(
+          msg.chat.id,
+          "សួស្តីលោកគ្រូ/អ្នកគ្រូ! សូមចុចប៊ូតុង «ភ្ជាប់តាម Telegram» ឬស្កេន QR Code នៅក្នុងកម្មវិធីសិន ដើម្បីចូលប្រើ ឬបង្កើតគណនីដោយស្វ័យប្រវត្តិ។"
+        );
+      }
+      return false;
+    }
+
+    pruneExpiredTelegramChallenges();
+    const challenge = telegramChallenges.get(payload);
+    if (!challenge || challenge.expiresAt <= Date.now()) {
+      if (msg.chat?.id) {
+        await sendTelegramBotMessage(
+          msg.chat.id,
+          "តំណភ្ជាប់នេះផុតកំណត់ហើយ។ សូមចុចបង្កើត QR / តំណភ្ជាប់ថ្មីនៅក្នុងកម្មវិធីម្តងទៀត។"
+        );
+      }
+      return false;
+    }
+
+    const from = msg.from;
+    challenge.telegramUser = {
+      id: String(from.id),
+      username: String(from.username || "").trim().replace(/^@/, ""),
+      firstName: String(from.first_name || "").trim(),
+      lastName: String(from.last_name || "").trim(),
+      chatId: msg.chat?.id ? String(msg.chat.id) : undefined
+    };
+    challenge.status = "verified";
+
+    if (msg.chat?.id) {
+      const displayName = [from.first_name, from.last_name].filter(Boolean).join(" ").trim() || (from.username ? `@${from.username}` : "លោកគ្រូ/អ្នកគ្រូ");
+      await sendTelegramBotMessage(
+        msg.chat.id,
+        `បានផ្ទៀងផ្ទាត់ជោគជ័យសម្រាប់ ${displayName}!\nសូមត្រឡប់ទៅផ្ទាំងកម្មវិធីវិញ កម្មវិធីនឹងភ្ជាប់គណនីជូនលោកអ្នកដោយស្វ័យប្រវត្តិ។`
+      );
+    }
+    return true;
+  };
+
+  const pollTelegramUpdatesOnce = async () => {
+    const token = getTelegramBotToken();
+    if (!token) return;
+    if (telegramPollInFlight) return telegramPollInFlight;
+    if (Date.now() - lastTelegramPollAt < 1000) return;
+
+    telegramPollInFlight = (async () => {
+      try {
+        lastTelegramPollAt = Date.now();
+        const url = `https://api.telegram.org/bot${token}/getUpdates?offset=${telegramUpdateOffset}&limit=25&timeout=0`;
+        const resp = await fetch(url);
+        if (resp.status === 409) {
+          // Webhook is configured externally; rely on webhook endpoint without failing
+          return;
+        }
+        const data: any = await resp.json().catch(() => null);
+        if (data?.ok && Array.isArray(data.result)) {
+          for (const upd of data.result) {
+            if (typeof upd.update_id === "number" && upd.update_id >= telegramUpdateOffset) {
+              telegramUpdateOffset = upd.update_id + 1;
+            }
+            await handleTelegramUpdate(upd);
+          }
+        }
+      } catch (err) {
+        console.error("Telegram getUpdates error:", err);
+      } finally {
+        telegramPollInFlight = null;
+      }
+    })();
+
+    return telegramPollInFlight;
+  };
+
+  const timingSafeCompare = (a: string, b: string): boolean => {
+    try {
+      const bufA = Buffer.from(a, "utf8");
+      const bufB = Buffer.from(b, "utf8");
+      if (bufA.length !== bufB.length) return false;
+      return crypto.timingSafeEqual(bufA, bufB);
+    } catch {
+      return false;
+    }
+  };
+
+  const completeTelegramAccountFlow = (opts: {
+    req: express.Request;
+    res: express.Response;
+    mode: "login" | "link";
+    existingUserId?: string;
+    telegramUser: TelegramProfileInfo;
+    rememberMe: boolean;
+    initialBundle?: unknown;
+  }) => {
+    const { req, res, mode, existingUserId, telegramUser, rememberMe, initialBundle } = opts;
+    const tgId = String(telegramUser.id || "").trim();
+    if (!tgId) {
+      return res.status(400).json({ success: false, error: "ព័ត៌មាន Telegram ID មិនត្រឹមត្រូវ!" });
+    }
+
+    const users = readAccounts();
+    const now = Date.now();
+    const tgUsername = String(telegramUser.username || "").trim().replace(/^@/, "");
+    const tgDisplayName = [telegramUser.firstName, telegramUser.lastName].filter(Boolean).join(" ").trim()
+      || (tgUsername ? `@${tgUsername}` : "គ្រូបង្រៀន Telegram");
+
+    if (mode === "link") {
+      if (!existingUserId) {
+        return res.status(401).json({ success: false, error: "សូមចូលគណនីជាមុនសិន មុននឹងភ្ជាប់ Telegram!" });
+      }
+      const conflict = users.find((u) => u.telegramId === tgId && u.id !== existingUserId);
+      if (conflict) {
+        return res.status(409).json({
+          success: false,
+          error: "គណនី Telegram នេះត្រូវបានភ្ជាប់ជាមួយគណនីផ្សេងរួចហើយ!"
+        });
+      }
+      const idx = users.findIndex((u) => u.id === existingUserId);
+      if (idx === -1) {
+        return res.status(404).json({ success: false, error: "រកមិនឃើញគណនីបច្ចុប្បន្នទេ!" });
+      }
+      users[idx].telegramId = tgId;
+      users[idx].telegramUsername = tgUsername || users[idx].telegramUsername || "";
+      users[idx].telegramLinkedAt = now;
+      users[idx].updatedAt = now;
+      writeAccounts(users);
+      return res.json({
+        success: true,
+        linked: true,
+        user: sanitizeUser(users[idx])
+      });
+    }
+
+    // Login or auto-create new teacher account
+    const existing = users.find((u) => u.telegramId === tgId);
+    if (existing) {
+      if (tgUsername && existing.telegramUsername !== tgUsername) {
+        existing.telegramUsername = tgUsername;
+        existing.updatedAt = now;
+        writeAccounts(users);
+      }
+      const rawToken = createSessionForUser(existing.id, Boolean(rememberMe));
+      setSessionCookie(req, res, rawToken, Boolean(rememberMe));
+      const ws = readWorkspaceBundle(existing.id);
+      return res.json({
+        success: true,
+        isNewAccount: false,
+        token: rawToken,
+        user: sanitizeUser(existing),
+        bundle: ws.bundle,
+        lastSyncedAt: ws.updatedAt || existing.lastSyncedAt
+      });
+    }
+
+    // Auto-create new teacher account from Telegram profile
+    const baseIdentifier = tgUsername ? `tg_${tgUsername.toLowerCase()}` : `tg_${tgId}`;
+    let finalIdentifier = baseIdentifier.slice(0, 100);
+    if (users.some((u) => u.identifier === finalIdentifier)) {
+      finalIdentifier = `tg_${tgId}_${crypto.randomBytes(2).toString("hex")}`;
+    }
+
+    const newUser: StoredAccount = {
+      id: `usr_${crypto.randomBytes(12).toString("hex")}`,
+      identifier: finalIdentifier,
+      email: "",
+      fullName: tgDisplayName.slice(0, 120),
+      salt: "",
+      passwordHash: "",
+      telegramId: tgId,
+      telegramUsername: tgUsername,
+      telegramLinkedAt: now,
+      authProvider: "telegram",
+      createdAt: now,
+      updatedAt: now,
+      lastSyncedAt: null
+    };
+
+    let savedBundle: string | null = null;
+    if (initialBundle !== undefined && initialBundle !== null) {
+      const bundleStr = typeof initialBundle === "string" ? initialBundle : JSON.stringify(initialBundle);
+      if (bundleStr.length > 2 && bundleStr.length < 30 * 1024 * 1024) {
+        try {
+          const parsed = JSON.parse(bundleStr);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.bundles && parsed.activeYear && parsed.bundles[parsed.activeYear]?.teacher) {
+              const t = parsed.bundles[parsed.activeYear].teacher;
+              if (!t.name || !String(t.name).trim()) {
+                t.name = newUser.fullName;
+              }
+            }
+            savedBundle = JSON.stringify(parsed, null, 2);
+            newUser.lastSyncedAt = writeWorkspaceBundle(newUser.id, savedBundle);
+          }
+        } catch {}
+      }
+    }
+
+    users.push(newUser);
+    writeAccounts(users);
+
+    const rawToken = createSessionForUser(newUser.id, Boolean(rememberMe));
+    setSessionCookie(req, res, rawToken, Boolean(rememberMe));
+
+    return res.status(201).json({
+      success: true,
+      isNewAccount: true,
+      token: rawToken,
+      user: sanitizeUser(newUser),
+      bundle: savedBundle,
+      lastSyncedAt: newUser.lastSyncedAt
+    });
+  };
+
+  app.get("/api/auth/telegram/config", async (req, res) => {
+    const token = getTelegramBotToken();
+    if (!token) {
+      return res.json({ configured: false, botUsername: null });
+    }
+    const botUsername = await getTelegramBotUsername();
+    return res.json({
+      configured: Boolean(botUsername),
+      botUsername: botUsername || null
+    });
+  });
+
+  app.post("/api/auth/telegram/challenge", async (req, res) => {
+    try {
+      const mode = req.body?.mode === "link" ? "link" : "login";
+      let expectedUserId: string | undefined;
+
+      if (mode === "link") {
+        const ctx = resolveAuthContext(req);
+        if (!ctx) {
+          return res.status(401).json({ success: false, error: "សូមចូលគណនីជាមុនសិន!" });
+        }
+        if (ctx.viaCookie && !verifyCookieCsrf(req)) {
+          return res.status(403).json({ success: false, error: "Invalid request origin" });
+        }
+        expectedUserId = ctx.user.id;
+      }
+
+      const token = getTelegramBotToken();
+      if (!token) {
+        return res.status(503).json({
+          success: false,
+          code: "TELEGRAM_NOT_CONFIGURED",
+          error: "មិនទាន់បានកំណត់ TELEGRAM_BOT_TOKEN នៅក្នុង Secrets ទេ។ សូមបង្កើត Bot នៅ @BotFather រួចបញ្ចូល Token ជាមុនសិន។"
+        });
+      }
+
+      const botUsername = await getTelegramBotUsername();
+      if (!botUsername) {
+        return res.status(503).json({
+          success: false,
+          code: "TELEGRAM_BOT_INVALID",
+          error: "មិនអាចផ្ទៀងផ្ទាត់ Telegram Bot បានទេ។ សូមពិនិត្យ TELEGRAM_BOT_TOKEN ម្តងទៀត!"
+        });
+      }
+
+      pruneExpiredTelegramChallenges();
+      const challengeId = `tg_${crypto.randomBytes(16).toString("hex")}`;
+      const createdAt = Date.now();
+      const expiresAt = createdAt + 10 * 60 * 1000;
+
+      telegramChallenges.set(challengeId, {
+        mode,
+        expectedUserId,
+        status: "pending",
+        createdAt,
+        expiresAt
+      });
+
+      return res.json({
+        success: true,
+        challengeId,
+        botUsername,
+        deepLink: `https://t.me/${botUsername}?start=${challengeId}`,
+        expiresAt
+      });
+    } catch (err) {
+      console.error("Telegram challenge error:", err);
+      return res.status(500).json({ success: false, error: "បរាជ័យក្នុងការបង្កើតតំណភ្ជាប់ Telegram!" });
+    }
+  });
+
+  app.get("/api/auth/telegram/challenge/:challengeId", async (req, res) => {
+    const challengeId = String(req.params.challengeId || "").trim();
+    if (!/^tg_[a-f0-9]{24,48}$/.test(challengeId)) {
+      return res.status(400).json({ success: false, error: "លេខកូដផ្ទៀងផ្ទាត់មិនត្រឹមត្រូវ!" });
+    }
+
+    pruneExpiredTelegramChallenges();
+    const challenge = telegramChallenges.get(challengeId);
+    if (!challenge) {
+      return res.status(404).json({ success: false, status: "expired", error: "តំណភ្ជាប់ផុតកំណត់ហើយ។ សូមបង្កើតថ្មី!" });
+    }
+
+    if (challenge.status === "pending") {
+      await pollTelegramUpdatesOnce();
+    }
+
+    const updated = telegramChallenges.get(challengeId);
+    if (!updated) {
+      return res.status(404).json({ success: false, status: "expired", error: "តំណភ្ជាប់ផុតកំណត់ហើយ!" });
+    }
+
+    return res.json({
+      success: true,
+      status: updated.status,
+      expiresAt: updated.expiresAt,
+      telegramUser: updated.telegramUser
+        ? {
+            id: updated.telegramUser.id,
+            username: updated.telegramUser.username,
+            firstName: updated.telegramUser.firstName,
+            lastName: updated.telegramUser.lastName
+          }
+        : null
+    });
+  });
+
+  app.post("/api/auth/telegram/complete", (req, res) => {
+    try {
+      const { challengeId, rememberMe = true, initialBundle } = req.body || {};
+      const cleanId = String(challengeId || "").trim();
+      if (!/^tg_[a-f0-9]{24,48}$/.test(cleanId)) {
+        return res.status(400).json({ success: false, error: "លេខកូដផ្ទៀងផ្ទាត់មិនត្រឹមត្រូវ!" });
+      }
+
+      pruneExpiredTelegramChallenges();
+      const challenge = telegramChallenges.get(cleanId);
+      if (!challenge) {
+        return res.status(404).json({ success: false, error: "តំណភ្ជាប់ផុតកំណត់ ឬត្រូវបានប្រើរួចហើយ!" });
+      }
+      if (challenge.status !== "verified" || !challenge.telegramUser) {
+        return res.status(409).json({
+          success: false,
+          status: challenge.status,
+          error: "សូមបើក Telegram ហើយចុច Start នៅក្នុង Bot ជាមុនសិន!"
+        });
+      }
+
+      if (challenge.mode === "link") {
+        const ctx = resolveAuthContext(req);
+        if (!ctx || ctx.user.id !== challenge.expectedUserId) {
+          return res.status(401).json({ success: false, error: "គណនីមិនត្រូវគ្នា ឬសម័យប្រើប្រាស់ផុតកំណត់!" });
+        }
+        if (ctx.viaCookie && !verifyCookieCsrf(req)) {
+          return res.status(403).json({ success: false, error: "Invalid request origin" });
+        }
+      }
+
+      telegramChallenges.delete(cleanId);
+      return completeTelegramAccountFlow({
+        req,
+        res,
+        mode: challenge.mode,
+        existingUserId: challenge.expectedUserId,
+        telegramUser: challenge.telegramUser,
+        rememberMe: Boolean(rememberMe),
+        initialBundle
+      });
+    } catch (err) {
+      console.error("Telegram complete error:", err);
+      return res.status(500).json({ success: false, error: "បរាជ័យក្នុងការភ្ជាប់គណនី Telegram!" });
+    }
+  });
+
+  app.post("/api/auth/telegram/widget", (req, res) => {
+    try {
+      const token = getTelegramBotToken();
+      if (!token) {
+        return res.status(503).json({
+          success: false,
+          code: "TELEGRAM_NOT_CONFIGURED",
+          error: "មិនទាន់បានកំណត់ TELEGRAM_BOT_TOKEN នៅក្នុង Secrets ទេ!"
+        });
+      }
+
+      const { authData, mode = "login", rememberMe = true, initialBundle } = req.body || {};
+      const cleanMode = mode === "link" ? "link" : "login";
+      let existingUserId: string | undefined;
+
+      if (cleanMode === "link") {
+        const ctx = resolveAuthContext(req);
+        if (!ctx) {
+          return res.status(401).json({ success: false, error: "សូមចូលគណនីជាមុនសិន!" });
+        }
+        if (ctx.viaCookie && !verifyCookieCsrf(req)) {
+          return res.status(403).json({ success: false, error: "Invalid request origin" });
+        }
+        existingUserId = ctx.user.id;
+      }
+
+      if (!authData || typeof authData !== "object" || !authData.id || !authData.hash || !authData.auth_date) {
+        return res.status(400).json({ success: false, error: "ទិន្នន័យ Telegram Login មិនត្រឹមត្រូវ!" });
+      }
+
+      const authDateSec = Number(authData.auth_date);
+      if (!Number.isFinite(authDateSec) || Math.abs(Math.floor(Date.now() / 1000) - authDateSec) > 300) {
+        return res.status(401).json({ success: false, error: "ទិន្នន័យ Telegram ផុតកំណត់ហើយ។ សូមសាកល្បងម្តងទៀត!" });
+      }
+
+      const allowedKeys = ["auth_date", "first_name", "id", "last_name", "photo_url", "username"];
+      const checkParts: string[] = [];
+      for (const k of allowedKeys.sort()) {
+        if (authData[k] !== undefined && authData[k] !== null && authData[k] !== "") {
+          checkParts.push(`${k}=${String(authData[k])}`);
+        }
+      }
+      const dataCheckString = checkParts.join("\n");
+      const secretKey = crypto.createHash("sha256").update(token).digest();
+      const computedHash = crypto.createHmac("sha256", secretKey).update(dataCheckString).digest("hex");
+
+      if (!timingSafeCompare(computedHash.toLowerCase(), String(authData.hash).toLowerCase())) {
+        return res.status(401).json({ success: false, error: "ហត្ថលេខា Telegram មិនត្រឹមត្រូវ!" });
+      }
+
+      return completeTelegramAccountFlow({
+        req,
+        res,
+        mode: cleanMode,
+        existingUserId,
+        telegramUser: {
+          id: String(authData.id),
+          username: String(authData.username || "").trim(),
+          firstName: String(authData.first_name || "").trim(),
+          lastName: String(authData.last_name || "").trim()
+        },
+        rememberMe: Boolean(rememberMe),
+        initialBundle
+      });
+    } catch (err) {
+      console.error("Telegram widget auth error:", err);
+      return res.status(500).json({ success: false, error: "មានបញ្ហាក្នុងការផ្ទៀងផ្ទាត់ Telegram!" });
+    }
+  });
+
+  app.post("/api/auth/telegram/unlink", (req, res) => {
+    const ctx = resolveAuthContext(req);
+    if (!ctx) {
+      return res.status(401).json({ success: false, error: "សូមចូលគណនីជាមុនសិន!" });
+    }
+    if (ctx.viaCookie && !verifyCookieCsrf(req)) {
+      return res.status(403).json({ success: false, error: "Invalid request origin" });
+    }
+
+    const users = readAccounts();
+    const idx = users.findIndex((u) => u.id === ctx.user.id);
+    if (idx === -1) {
+      return res.status(404).json({ success: false, error: "រកមិនឃើញគណនីទេ!" });
+    }
+    if (!users[idx].passwordHash || !users[idx].salt) {
+      return res.status(400).json({
+        success: false,
+        error: "មិនអាចផ្តាច់ Telegram បានទេ ព្រោះគណនីនេះមិនទាន់មានពាក្យសម្ងាត់។ សូមកំណត់ Username និងពាក្យសម្ងាត់ជាមុនសិន!"
+      });
+    }
+
+    delete users[idx].telegramId;
+    delete users[idx].telegramUsername;
+    delete users[idx].telegramLinkedAt;
+    users[idx].updatedAt = Date.now();
+    writeAccounts(users);
+
+    return res.json({ success: true, user: sanitizeUser(users[idx]) });
+  });
+
+  app.post("/api/auth/set-password", (req, res) => {
+    const ctx = resolveAuthContext(req);
+    if (!ctx) {
+      return res.status(401).json({ success: false, error: "សូមចូលគណនីជាមុនសិន!" });
+    }
+    if (ctx.viaCookie && !verifyCookieCsrf(req)) {
+      return res.status(403).json({ success: false, error: "Invalid request origin" });
+    }
+
+    try {
+      const { identifier, password } = req.body || {};
+      const cleanPassword = String(password || "");
+      if (cleanPassword.length < 6 || cleanPassword.length > 200) {
+        return res.status(400).json({ success: false, error: "ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ!" });
+      }
+
+      const users = readAccounts();
+      const idx = users.findIndex((u) => u.id === ctx.user.id);
+      if (idx === -1) {
+        return res.status(404).json({ success: false, error: "រកមិនឃើញគណនីទេ!" });
+      }
+
+      if (identifier !== undefined && String(identifier).trim()) {
+        const cleanId = normalizeIdentifier(identifier);
+        if (cleanId.length < 3 || cleanId.length > 120) {
+          return res.status(400).json({ success: false, error: "Username ឬ Email ត្រូវមានយ៉ាងតិច ៣ តួអក្សរ!" });
+        }
+        const conflict = users.find((u) => u.id !== ctx.user.id && (u.identifier === cleanId || (u.email && u.email === cleanId)));
+        if (conflict) {
+          return res.status(409).json({ success: false, error: "Username ឬ Email នេះមានអ្នកប្រើរួចហើយ!" });
+        }
+        users[idx].identifier = cleanId;
+        if (cleanId.includes("@")) {
+          users[idx].email = cleanId;
+        }
+      }
+
+      const salt = crypto.randomBytes(16).toString("hex");
+      users[idx].salt = salt;
+      users[idx].passwordHash = hashPassword(cleanPassword, salt);
+      users[idx].updatedAt = Date.now();
+      writeAccounts(users);
+
+      return res.json({ success: true, user: sanitizeUser(users[idx]) });
+    } catch (err) {
+      console.error("Set password error:", err);
+      return res.status(500).json({ success: false, error: "បរាជ័យក្នុងការកំណត់ពាក្យសម្ងាត់!" });
+    }
+  });
+
+  app.post("/api/telegram/webhook", async (req, res) => {
+    const expectedSecret = String(process.env.TELEGRAM_WEBHOOK_SECRET || "").trim();
+    if (!expectedSecret) {
+      return res.status(503).json({ ok: false, error: "Telegram webhook secret is not configured" });
+    }
+    const providedSecret = String(req.headers["x-telegram-bot-api-secret-token"] || "").trim();
+    if (!providedSecret || !timingSafeCompare(providedSecret, expectedSecret)) {
+      return res.status(403).json({ ok: false, error: "Forbidden" });
+    }
+    try {
+      await handleTelegramUpdate(req.body);
+      return res.json({ ok: true });
+    } catch (err) {
+      console.error("Telegram webhook processing error:", err);
+      return res.status(500).json({ ok: false });
+    }
   });
 
   app.get("/api/account/data", (req, res) => {

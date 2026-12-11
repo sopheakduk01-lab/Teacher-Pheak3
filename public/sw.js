@@ -1,4 +1,4 @@
-const CACHE_NAME = "primary-teacher-pwa-v158";
+const CACHE_NAME = "primary-teacher-pwa-v159";
 const CORE_ASSETS = [
   "/manifest.json",
   "/apple-touch-icon.png",
@@ -13,7 +13,8 @@ const CORE_ASSETS = [
   "/english-self-dev-qcm.js",
   "/curriculum-question-bank.js",
   "/period-exam-layout.js",
-  "/exam-organizer-ui.js"
+  "/exam-organizer-ui.js",
+  "/telegram-auth-ui.js"
 ];
 
 self.addEventListener("install", (event) => {
